@@ -4,10 +4,16 @@
  */
 package database;
 
+import java.sql.Connection;
+
 /**
  *
  * @author grgyo
  */
-public class test {
-    
+public interface DataConnection {
+
+    /**
+     *
+     * @return  */
+    Connection OpenConnection();   
 }
