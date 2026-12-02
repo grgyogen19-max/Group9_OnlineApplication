@@ -1,1 +1,19 @@
-/build/
+
+# NetBeans private settings
+nbproject/private/
+
+# Build folders
+build/
+dist/
+nbbuild/
+nbdist/
+
+# Temporary files
+*.log
+*.tmp
+
+# Unnecessary screenshots
+src/image/Screenshot*.png
+
+# Windows files
+Thumbs.db
