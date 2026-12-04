@@ -1,41 +1,50 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package database;
-import java.sql.*;
 
-/**
- *
- * @author grgyo
- */
-public class MySQLConnection implements DataConnection {
-    @Override
-    public Connection OpenConnection() {
-        try{
-            String Database = "group9_onlineapplication";
-            String username = "root";
-            String password = "02@saleena";
-            Connection connection;
-            connection = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/" + Database, username, password
+package database;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class MySQLConnection {
+
+    private static final String URL =
+        "jdbc:mysql://localhost:3306/group9_onlineapplication";
+
+    private static final String USER = "root";
+    private static final String PASSWORD = "";
+
+    public static Connection getConnection() {
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            Connection con = DriverManager.getConnection(
+                URL, USER, PASSWORD
             );
-            if (connection == null){
-                System.out.println("Not Connected");
-            }
-            else{
-                System.out.println("Connection Successful");
-            }
-            return connection;
-        } catch(Exception e){
-            System.out.println(e);
+
+            System.out.println("MySQL Connected Successfully!");
+            return con;
+
+        } catch (ClassNotFoundException | SQLException e) {
+
+            System.out.println("MySQL Connection Failed!");
+            e.printStackTrace();
+            return null;
         }
-        return null;
     }
-    
-    public static void main(String[] args){
-        MySQLConnection obj = new MySQLConnection();
-        obj.OpenConnection();
+
+    public static void main(String[] args) {
+
+        try (Connection con = getConnection()) {
+
+            if (con != null) {
+                System.out.println("Connection Successful!");
+            } else {
+                System.out.println("Connection Failed!");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }
-
