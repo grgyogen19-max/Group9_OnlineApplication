@@ -4,6 +4,7 @@ package database;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import database.DataConnection;
 
 public class MySQLConnection {
 
@@ -11,7 +12,7 @@ public class MySQLConnection {
         "jdbc:mysql://localhost:3306/group9_onlineapplication";
 
     private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static final String PASSWORD = "Aj981580@7637";
 
     public static Connection getConnection() {
 

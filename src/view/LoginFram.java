@@ -31,6 +31,7 @@ import javax.swing.JOptionPane;
                rememberMe = !rememberMe;
                 tickButton.setText(rememberMe ? "✓" : "");
            });
+           
         }
         
         //initcomponents() comes here
@@ -174,19 +175,22 @@ import javax.swing.JOptionPane;
     }//GEN-LAST:event_loginButtonActionPerformed
 
     private void ContinuewithgoggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ContinuewithgoggleButton1ActionPerformed
-        // TODO add your handling code here:
+        new ContinuewithGooglefram().setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ContinuewithgoggleButton1ActionPerformed
 
     private void forgrtButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_forgrtButton1ActionPerformed
-        // TODO add your handling code here:
+        new ForgotpasswordwithemailFram().setVisible(true);
+         this.dispose();
     }//GEN-LAST:event_forgrtButton1ActionPerformed
     // TODO add your handling code here:
 
 
     private void signupButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signupButton1ActionPerformed
-         SingnUpFram signup = new SingnUpFram();
-         signup.setVisible(true);
+
+         new SingnUpFram().setVisible(true);
          this.dispose();
+         
     }//GEN-LAST:event_signupButton1ActionPerformed
 
     private void PasswordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFieldActionPerformed

@@ -108,4 +108,86 @@ public class UserDAO {
 
         return false;
     }
+    
+    // UPDATE PASSWORD
+    public boolean updatePassword(String email, String newPassword) {
+
+        String sql = "UPDATE users SET password = ? WHERE email = ?";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+           if (con == null) {
+              return false;
+           }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+               pst.setString(1, newPassword);
+               pst.setString(2, email);
+
+               return pst.executeUpdate() > 0;
+           }
+
+        } catch (SQLException e) {
+           e.printStackTrace();
+           return false;
+       }
+    
+    }
+    // CHECK PHONE NUMBER
+public boolean phoneExists(String phone) {
+
+    String sql = "SELECT id FROM users WHERE phone = ?";
+
+    try (Connection con = DataConnection.getConnection()) {
+
+        if (con == null) {
+            return false;
+        }
+
+        try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+            pst.setString(1, phone);
+
+            try (ResultSet rs = pst.executeQuery()) {
+                return rs.next();
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return false;
+   }
+   // GET EMAIL USING PHONE NUMBER
+public String getEmailByPhone(String phone) {
+
+    String sql = "SELECT email FROM users WHERE phone = ?";
+
+    try (Connection con = DataConnection.getConnection()) {
+
+        if (con == null) {
+            return null;
+        }
+
+        try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+            pst.setString(1, phone);
+
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("email");
+                }
+            }
+        }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+          return null;
+      }
+    
 }
+

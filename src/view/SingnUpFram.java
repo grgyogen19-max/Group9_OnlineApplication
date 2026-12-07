@@ -19,25 +19,40 @@ public class SingnUpFram extends javax.swing.JFrame {
     /**
      * Creates new form SingnUpFram
      */
-    public SingnUpFram() {
+      public SingnUpFram() {
         initComponents();
         setLocationRelativeTo(null);
-         
+
+         // This is a child window
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+          // Hide passwords
         PasswordField.setEchoChar('*');
         ConfirmPasswordField.setEchoChar('*');
-        
 
-       tickbutton.addActionListener(evt -> {
-          termsAccepted = !termsAccepted;
-          tickbutton.setText(termsAccepted ? "✓" : "");
-       });
+        // Remove placeholder text from password fields
+        PasswordField.setText("");
+        ConfirmPasswordField.setText("");
 
-        LoginButton.addActionListener(evt -> {
-           new LoginFram().setVisible(true);
-           this.dispose();
+        // Terms and conditions checkbox
+         tickbutton.addActionListener(evt -> {
+             termsAccepted = !termsAccepted;
+              tickbutton.setText(termsAccepted ? "✓" : "");
         });
+
+        // Go to Login page
+         LoginButton.addActionListener(evt -> {
+             new LoginFram().setVisible(true);
+             this.dispose();
+        });
+
+       // Go to Google account selection design
+        ContinuewithGoogleButton.addActionListener(evt -> {
+             new ContinuewithGooglefram().setVisible(true);
+             this.dispose();
+       });
+      }
         
-    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -134,50 +149,60 @@ public class SingnUpFram extends javax.swing.JFrame {
     }//GEN-LAST:event_FullNameFieldActionPerformed
 
     private void SignUpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignUpButtonActionPerformed
-        
-        String name = FullNameField.getText().trim();
-        String email = EmailAddressField.getText().trim();
-        String phone = PhoneNumberField.getText().trim();
+           String name = FullNameField.getText().trim();
+           String email = EmailAddressField.getText().trim();
+           String phone = PhoneNumberField.getText().trim();
 
-        String password = new String(PasswordField.getPassword());
+           String password = new String(PasswordField.getPassword());
+           String confirmPassword = new String(ConfirmPasswordField.getPassword());
 
-        String confirmPassword = new String(ConfirmPasswordField.getPassword());
+          if (name.isEmpty() || name.equals("Full Name")
+                  || email.isEmpty() || email.equals("Email Address")
+                  || phone.isEmpty() || phone.equals("Phone Number")
+                  || password.isEmpty()
+                  || confirmPassword.isEmpty()) {
 
-        if (name.isEmpty() || name.equals("Full Name")
-               || email.isEmpty() || email.equals("Email Address")
-               || phone.isEmpty() || phone.equals("Phone Number")
-               || password.isEmpty()
-               || confirmPassword.isEmpty()) {
+               JOptionPane.showMessageDialog(
+                      this,
+                      "Please fill in all fields!"
+               );
+               return;
+         }
 
-              JOptionPane.showMessageDialog(
-                    this, "Please fill in all fields!"
-             );
-                return;
-           }
+         String result = controller.register(
+              name,
+              email,
+              phone,
+              password,
+              confirmPassword,
+              termsAccepted
+        );
 
-        String result = controller.register(
-            name, email, phone,
-            password, confirmPassword, termsAccepted
+        if ("SUCCESS".equals(result)) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Account Created Successfully!\nWelcome to NexaCart."
             );
 
-         if (result.equals("SUCCESS")) {
-
-                JOptionPane.showMessageDialog(
-                    this,
-                     "Account Created Successfully!\nWelcome to NexaCart."
-                );
-
              new LoginFram().setVisible(true);
-              this.dispose();
+             this.dispose();
 
-           } else {
+        } else {
 
-              JOptionPane.showMessageDialog(
+            JOptionPane.showMessageDialog(
                 this,
                 result,
                 "Registration Failed",
                 JOptionPane.ERROR_MESSAGE
             );
+        }
+        // 2. Username must contain letters only
+        if (!name.matches("[a-zA-Z]+")) {
+                JOptionPane.showMessageDialog(this,
+                "Username must contain letters only. Numbers are not allowed!");
+                 FullNameField.requestFocus();
+             return;
         }
     }//GEN-LAST:event_SignUpButtonActionPerformed
 
