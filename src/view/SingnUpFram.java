@@ -5,6 +5,10 @@
 package view;
 import controller.SignUpController;
 import javax.swing.JOptionPane;
+import javax.swing.text.AbstractDocument;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.DocumentFilter;
 /**
  *
  * @author ASUS
@@ -21,8 +25,11 @@ public class SingnUpFram extends javax.swing.JFrame {
      */
     public SingnUpFram() {
         initComponents();
+         setFullNameValidation();
         setLocationRelativeTo(null);
+         PhoneNumberField.setText("+977 ");
          
+PhoneNumberField.setEditable(false);
         PasswordField.setEchoChar('*');
         ConfirmPasswordField.setEchoChar('*');
         
@@ -31,6 +38,11 @@ public class SingnUpFram extends javax.swing.JFrame {
           termsAccepted = !termsAccepted;
           tickbutton.setText(termsAccepted ? "✓" : "");
        });
+       
+       ContinuewithGoogleButton.addActionListener(evt -> {
+         new ContinuewithGooglefram().setVisible(true);
+          this.dispose();
+      });
 
         LoginButton.addActionListener(evt -> {
            new LoginFram().setVisible(true);
@@ -64,6 +76,11 @@ public class SingnUpFram extends javax.swing.JFrame {
         sideimageLabel = new javax.swing.JLabel();
         PasswordField = new javax.swing.JPasswordField();
         ConfirmPasswordField = new javax.swing.JPasswordField();
+        ComfirmpasswordLabel = new javax.swing.JLabel();
+        PasswordLabel = new javax.swing.JLabel();
+        PhoneNumberLabel = new javax.swing.JLabel();
+        EmailAddressLabel = new javax.swing.JLabel();
+        FullNameLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
@@ -73,58 +90,64 @@ public class SingnUpFram extends javax.swing.JFrame {
 
         createaccountLabel.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         createaccountLabel.setText("Create Your account");
-        getContentPane().add(createaccountLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 30, -1, -1));
+        getContentPane().add(createaccountLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 20, -1, -1));
 
         notejLabel3.setText("Join NexaCart and start your shopping journey today! ");
-        getContentPane().add(notejLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 90, -1, -1));
+        getContentPane().add(notejLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 70, -1, -1));
 
         TermsconditionLabel.setText("I agree to the Terms and Condition and Privacy Policy ");
-        getContentPane().add(TermsconditionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 370, 300, 20));
+        getContentPane().add(TermsconditionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 450, 300, 20));
+        getContentPane().add(EmailAddressField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 190, 330, 40));
+        getContentPane().add(PhoneNumberField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 260, 330, 40));
 
-        EmailAddressField.setText("Email Address");
-        getContentPane().add(EmailAddressField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 170, 330, 40));
-
-        PhoneNumberField.setText("Phone Number");
-        getContentPane().add(PhoneNumberField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 220, 330, 40));
-
-        FullNameField.setText("Full Name");
         FullNameField.addActionListener(this::FullNameFieldActionPerformed);
         getContentPane().add(FullNameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 120, 330, 40));
 
         ContinuewithGoogleButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         ContinuewithGoogleButton.setText("Continue with Google ");
-        getContentPane().add(ContinuewithGoogleButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 510, 330, 40));
+        getContentPane().add(ContinuewithGoogleButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 560, 330, 40));
 
         SignUpButton.setBackground(new java.awt.Color(51, 102, 255));
         SignUpButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         SignUpButton.setText("Sign Up");
         SignUpButton.addActionListener(this::SignUpButtonActionPerformed);
-        getContentPane().add(SignUpButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 410, 330, 40));
-        getContentPane().add(tickbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 370, 20, 20));
+        getContentPane().add(SignUpButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 480, 330, 40));
+        getContentPane().add(tickbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 450, 20, 20));
 
         lineLabel.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lineLabel.setText("_______________  Or  ____________________");
-        getContentPane().add(lineLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 470, 340, 20));
+        getContentPane().add(lineLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 530, 340, 20));
 
         AlreadyhaveanaccountLabel.setText("Already have an account ? ");
-        getContentPane().add(AlreadyhaveanaccountLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 570, -1, -1));
+        getContentPane().add(AlreadyhaveanaccountLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 610, -1, -1));
 
         LoginButton.setBackground(new java.awt.Color(204, 204, 204));
         LoginButton.setForeground(new java.awt.Color(51, 102, 255));
         LoginButton.setText("Login");
         LoginButton.setBorder(null);
-        getContentPane().add(LoginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 570, -1, 20));
+        getContentPane().add(LoginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 610, 50, 20));
 
         sideimageLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Screenshot 2026-10-28 221042 - Copy.png"))); // NOI18N
         sideimageLabel.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         sideimageLabel.setRequestFocusEnabled(false);
         getContentPane().add(sideimageLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 390, 700));
+        getContentPane().add(PasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 330, 330, 40));
+        getContentPane().add(ConfirmPasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 400, 330, 40));
 
-        PasswordField.setText("Password");
-        getContentPane().add(PasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 272, 330, 40));
+        ComfirmpasswordLabel.setText("Comfirm password");
+        getContentPane().add(ComfirmpasswordLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 380, -1, -1));
 
-        ConfirmPasswordField.setText("jPasswordField1");
-        getContentPane().add(ConfirmPasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 320, 330, 40));
+        PasswordLabel.setText("Password");
+        getContentPane().add(PasswordLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 310, -1, -1));
+
+        PhoneNumberLabel.setText("Phone Number");
+        getContentPane().add(PhoneNumberLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 240, -1, -1));
+
+        EmailAddressLabel.setText("Email Address");
+        getContentPane().add(EmailAddressLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 170, -1, -1));
+
+        FullNameLabel.setText("Full Name");
+        getContentPane().add(FullNameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 100, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -137,7 +160,10 @@ public class SingnUpFram extends javax.swing.JFrame {
         
         String name = FullNameField.getText().trim();
         String email = EmailAddressField.getText().trim();
-        String phone = PhoneNumberField.getText().trim();
+        String phone = PhoneNumberField.getText()
+        .replace("+977", "")
+        .replaceAll("[^0-9]", "")
+        .trim();
 
         String password = new String(PasswordField.getPassword());
 
@@ -208,13 +234,18 @@ public class SingnUpFram extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AlreadyhaveanaccountLabel;
+    private javax.swing.JLabel ComfirmpasswordLabel;
     private javax.swing.JPasswordField ConfirmPasswordField;
     private javax.swing.JButton ContinuewithGoogleButton;
     private javax.swing.JTextField EmailAddressField;
+    private javax.swing.JLabel EmailAddressLabel;
     private javax.swing.JTextField FullNameField;
+    private javax.swing.JLabel FullNameLabel;
     private javax.swing.JButton LoginButton;
     private javax.swing.JPasswordField PasswordField;
+    private javax.swing.JLabel PasswordLabel;
     private javax.swing.JTextField PhoneNumberField;
+    private javax.swing.JLabel PhoneNumberLabel;
     private javax.swing.JButton SignUpButton;
     private javax.swing.JLabel TermsconditionLabel;
     private javax.swing.JLabel createaccountLabel;
@@ -224,6 +255,33 @@ public class SingnUpFram extends javax.swing.JFrame {
     private javax.swing.JLabel sideimageLabel;
     private javax.swing.JButton tickbutton;
     // End of variables declaration//GEN-END:variables
+private void setFullNameValidation() {
 
+    ((AbstractDocument) FullNameField.getDocument())
+            .setDocumentFilter(new DocumentFilter() {
+
+        @Override
+        public void insertString(FilterBypass fb, int offset,
+                String text, AttributeSet attr)
+                throws BadLocationException {
+
+            if (text != null && text.matches("[a-zA-Z ]+")) {
+                fb.insertString(offset, text, attr);
+            }
+        }
+
+        @Override
+        public void replace(FilterBypass fb, int offset,
+                int length, String text, AttributeSet attr)
+                throws BadLocationException {
+
+            if (text == null || text.isEmpty()) {
+                fb.replace(offset, length, text, attr);
+            } else if (text.matches("[a-zA-Z ]+")) {
+                fb.replace(offset, length, text, attr);
+            }
+        }
+    });
+}
 }
 
