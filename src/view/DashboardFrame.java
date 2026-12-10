@@ -42,6 +42,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         notificationButton = new javax.swing.JButton();
         AccountButton = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
 
         jButton1.setText("jButton1");
 
@@ -143,6 +144,9 @@ public class DashboardFrame extends javax.swing.JFrame {
 
         getContentPane().add(headPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 860, 60));
 
+        jLabel2.setText("jLabel2");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 230, -1, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -203,6 +207,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel logoLabel;
     private javax.swing.JButton notificationButton;
     private javax.swing.JTextField searchField;
