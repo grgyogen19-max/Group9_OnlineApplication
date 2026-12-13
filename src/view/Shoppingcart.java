@@ -50,8 +50,8 @@ public Shoppingcart() {
         topsearchpanel = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
         jButton12 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
@@ -176,13 +176,13 @@ public Shoppingcart() {
         jLabel1.setName("logo"); // NOI18N
         topsearchpanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 160, 40));
 
-        jButton2.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\Person g.jpeg")); // NOI18N
-        jButton2.setText("Person");
-        topsearchpanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 10, 30, 40));
-
         jButton12.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\love g.jpeg")); // NOI18N
-        jButton12.setText("jButton12");
-        topsearchpanel.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 20, 30, 30));
+        jButton12.addActionListener(this::jButton12ActionPerformed);
+        topsearchpanel.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 40, 40));
+
+        jButton2.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\Person g.jpeg")); // NOI18N
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+        topsearchpanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 10, 40, 40));
 
         getContentPane().add(topsearchpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 60));
 
@@ -460,6 +460,20 @@ cartController.increaseEarbuds();    }//GEN-LAST:event_jButton6ActionPerformed
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
    cartController.decreaseWatch();
     }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+       controller.ProductDetailsController c =
+        new controller.ProductDetailsController();
+
+c.openWishlist();
+    }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+     controller.ProductDetailsController c =
+        new controller.ProductDetailsController();
+
+c.openProfile();
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
