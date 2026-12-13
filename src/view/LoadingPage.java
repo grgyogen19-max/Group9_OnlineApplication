@@ -53,7 +53,6 @@ public class LoadingPage extends javax.swing.JFrame {
         headPanel.setBackground(new java.awt.Color(255, 255, 255));
         headPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        logoLabel.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart_logo_154x50.png")); // NOI18N
         logoLabel.setRequestFocusEnabled(false);
 
         homeButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
@@ -78,12 +77,7 @@ public class LoadingPage extends javax.swing.JFrame {
         cartButton.setText("jButton2");
         cartButton.addActionListener(this::cartButtonActionPerformed);
 
-        notificationButton.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/Unknown-4.jpg")); // NOI18N
-
-        AccountButton.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/Account.jpg")); // NOI18N
         AccountButton.addActionListener(this::AccountButtonActionPerformed);
-
-        jButton2.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/cart1.jpg")); // NOI18N
 
         javax.swing.GroupLayout headPanelLayout = new javax.swing.GroupLayout(headPanel);
         headPanel.setLayout(headPanelLayout);

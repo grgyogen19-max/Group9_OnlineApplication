@@ -3,8 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import controller.PasswordResetSession;
-import javax.swing.JOptionPane;
+import controller.VerifyEmailOTPController;
 import javax.swing.JTextField;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
@@ -14,14 +13,13 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
-import controller.EmailService;
 
 /**
  *
  * @author ASUS
  */
 public class Verifycodeinemailfram extends javax.swing.JFrame {
-    
+    private VerifyEmailOTPController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Verifycodeinemailfram.class.getName());
 
     /**
@@ -29,74 +27,10 @@ public class Verifycodeinemailfram extends javax.swing.JFrame {
      */
     public Verifycodeinemailfram() {
         initComponents();
-           setupOTPFields();
+        controller = new VerifyEmailOTPController(this);
           setLocationRelativeTo(null);
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-
-    String email = PasswordResetSession.getEmail();
-
-    if (email != null) {
-        Wesenta6digitcodeto_Email_EnteritbelowtocontinueLabel.setText(
-                "We sent a 6-digit code to " + email
-                + ". Enter it below to continue."
-        );
-    }
-
-   // Resend OTP through Gmail
-ResendcodeButton.addActionListener(evt -> {
-
-    String currentEmail = PasswordResetSession.getEmail();
-
-    if (currentEmail == null) {
-        JOptionPane.showMessageDialog(this,
-                "Please enter your email again.");
-        return;
-    }
-
-    // Generate a new OTP
-    String newOTP =
-            PasswordResetSession.generateEmailOTP(currentEmail);
-
-    // Send the new OTP to Gmail
-    boolean sent = EmailService.sendOTP(currentEmail, newOTP);
-
-    if (sent) {
-
-        // Clear previous digits
-        code1Field.setText("");
-        code2Field.setText("");
-        code3Field.setText("");
-        code4Field.setText("");
-        code5Field.setText("");
-        code6Field.setText("");
-
-        code1Field.requestFocusInWindow();
-
-        JOptionPane.showMessageDialog(this,
-                "A new verification code has been sent to your email."
-                + "\nThe previous code is no longer valid.");
-
-    } else {
-
-        JOptionPane.showMessageDialog(this,
-                "Unable to resend the code."
-                + "\nPlease check your internet connection and try again.");
-    }
-});
-
-    // Change email
-    ChangeemailButton.addActionListener(evt -> {
-        new ForgotpasswordwithemailFram().setVisible(true);
-        this.dispose();
-    });
-
-    // Back to login
-    LoginButton.addActionListener(evt -> {
-        PasswordResetSession.clear();
-        new LoginFram().setVisible(true);
-        this.dispose();
-    });
-    }
+ }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -210,32 +144,7 @@ ResendcodeButton.addActionListener(evt -> {
 
     private void VerifyCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VerifyCodeButtonActionPerformed
         // TODO add your handling code here:
-          String enteredOTP =
-            code1Field.getText().trim()
-            + code2Field.getText().trim()
-            + code3Field.getText().trim()
-            + code4Field.getText().trim()
-            + code5Field.getText().trim()
-            + code6Field.getText().trim();
-
-    if (!enteredOTP.matches("[0-9]{6}")) {
-        JOptionPane.showMessageDialog(this,
-                "Please enter all 6 digits!");
-        return;
-    }
-
-    if (PasswordResetSession.verifyOTP(enteredOTP)) {
-
-        JOptionPane.showMessageDialog(this,
-                "Email OTP verified successfully!");
-
-        new Createnewpasswordfram().setVisible(true);
-        this.dispose();
-
-    } else {
-        JOptionPane.showMessageDialog(this,
-                "Invalid or expired OTP. Please try again.");
-    }
+       
     }//GEN-LAST:event_VerifyCodeButtonActionPerformed
 
     private void code4FieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_code4FieldActionPerformed
@@ -288,10 +197,49 @@ ResendcodeButton.addActionListener(evt -> {
     private javax.swing.JLabel logoLabel;
     // End of variables declaration//GEN-END:variables
 
+public javax.swing.JButton getVerifyCodeButton() {
+    return VerifyCodeButton;
+}
 
-private void setupOTPFields() {
+public javax.swing.JButton getResendCodeButton() {
+    return ResendcodeButton;
+}
 
-    JTextField[] fields = {
+public javax.swing.JButton getChangeEmailButton() {
+    return ChangeemailButton;
+}
+
+public javax.swing.JButton getLoginButton() {
+    return LoginButton;
+}
+
+public String getEnteredOTP() {
+    return code1Field.getText()
+            + code2Field.getText()
+            + code3Field.getText()
+            + code4Field.getText()
+            + code5Field.getText()
+            + code6Field.getText();
+}
+
+public void clearOTPFields() {
+    code1Field.setText("");
+    code2Field.setText("");
+    code3Field.setText("");
+    code4Field.setText("");
+    code5Field.setText("");
+    code6Field.setText("");
+
+    code1Field.requestFocusInWindow();
+}
+public void setEmailMessage(String email) {
+    Wesenta6digitcodeto_Email_EnteritbelowtocontinueLabel.setText(
+            "We sent a 6-digit code to " + email
+            + ". Enter it below to continue."
+    );
+}
+public JTextField[] getOTPFields() {
+    return new JTextField[] {
         code1Field,
         code2Field,
         code3Field,
@@ -299,84 +247,7 @@ private void setupOTPFields() {
         code5Field,
         code6Field
     };
-
-    for (int i = 0; i < fields.length; i++) {
-
-        final int index = i;
-        JTextField field = fields[i];
-
-        // Allow only one digit in each box
-        ((AbstractDocument) field.getDocument())
-                .setDocumentFilter(new DocumentFilter() {
-
-            @Override
-            public void insertString(FilterBypass fb, int offset,
-                    String text, AttributeSet attr)
-                    throws BadLocationException {
-
-                if (text != null && text.matches("[0-9]")
-                        && fb.getDocument().getLength() == 0) {
-
-                    fb.insertString(offset, text, attr);
-                }
-            }
-
-            @Override
-            public void replace(FilterBypass fb, int offset,
-                    int length, String text, AttributeSet attr)
-                    throws BadLocationException {
-
-                if (text == null || text.isEmpty()) {
-                    fb.replace(offset, length, text, attr);
-                    return;
-                }
-
-                if (text.matches("[0-9]")
-                        && (fb.getDocument().getLength() - length) == 0) {
-
-                    fb.replace(offset, length, text, attr);
-                }
-            }
-        });
-
-        // Select existing digit when clicking a box
-        field.addFocusListener(new FocusAdapter() {
-            @Override
-            public void focusGained(FocusEvent e) {
-                field.selectAll();
-            }
-        });
-
-        field.addKeyListener(new KeyAdapter() {
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-
-                // Move to next box automatically
-                if (field.getText().length() == 1
-                        && index < fields.length - 1) {
-
-                    fields[index + 1].requestFocusInWindow();
-                }
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-
-                // Backspace moves to previous box if empty
-                if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE
-                        && field.getText().isEmpty()
-                        && index > 0) {
-
-                    fields[index - 1].requestFocusInWindow();
-                }
-            }
-        });
-    }
-
-    // Start typing in the first box
-    code1Field.requestFocusInWindow();
-  }
+}
 }
 
 

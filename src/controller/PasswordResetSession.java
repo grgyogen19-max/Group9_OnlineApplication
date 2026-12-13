@@ -15,7 +15,10 @@ public class PasswordResetSession {
     private static final SecureRandom random =
             new SecureRandom();
 
-    // Generate OTP for phone number
+    private static final long OTP_VALIDITY =
+            5 * 60 * 1000;
+
+    // GENERATE OTP FOR PHONE
     public static String generatePhoneOTP(String phoneNumber) {
 
         phone = phoneNumber;
@@ -24,7 +27,7 @@ public class PasswordResetSession {
         return generateOTP();
     }
 
-    // Generate OTP for email
+    // GENERATE OTP FOR EMAIL
     public static String generateEmailOTP(String emailAddress) {
 
         email = emailAddress;
@@ -33,42 +36,42 @@ public class PasswordResetSession {
         return generateOTP();
     }
 
-    // Generate secure six-digit OTP
+    // GENERATE SECURE SIX-DIGIT OTP
     private static String generateOTP() {
 
         otp = String.format("%06d",
                 random.nextInt(1000000));
 
         expiryTime = System.currentTimeMillis()
-                + (5 * 60 * 1000);
+                + OTP_VALIDITY;
 
         verified = false;
 
         return otp;
     }
 
-    // Verify OTP
+    // VERIFY OTP
     public static boolean verifyOTP(String enteredOTP) {
 
         if (otp == null || enteredOTP == null) {
             return false;
         }
 
-        // Check expiration
-        if (System.currentTimeMillis() > expiryTime) {
-
-            otp = null;
-            verified = false;
-
+        if (!enteredOTP.matches("[0-9]{6}")) {
             return false;
         }
 
-        // Check OTP
+        // CHECK OTP EXPIRATION
+        if (System.currentTimeMillis() > expiryTime) {
+
+            clear();
+            return false;
+        }
+
+        // CHECK OTP MATCH
         if (otp.equals(enteredOTP)) {
 
-            // OTP can only be used once
             otp = null;
-
             verified = true;
 
             return true;
@@ -77,19 +80,22 @@ public class PasswordResetSession {
         return false;
     }
 
+    // GET PHONE NUMBER
     public static String getPhone() {
         return phone;
     }
 
+    // GET EMAIL
     public static String getEmail() {
         return email;
     }
 
+    // CHECK VERIFICATION
     public static boolean isVerified() {
         return verified;
     }
 
-    // Clear password reset session
+    // CLEAR PASSWORD RESET SESSION
     public static void clear() {
 
         phone = null;
@@ -97,7 +103,6 @@ public class PasswordResetSession {
         otp = null;
 
         expiryTime = 0;
-
         verified = false;
     }
 }

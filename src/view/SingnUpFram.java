@@ -4,52 +4,29 @@
  */
 package view;
 import controller.SignUpController;
-import javax.swing.JOptionPane;
-import javax.swing.text.AbstractDocument;
-import javax.swing.text.AttributeSet;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.DocumentFilter;
+
 /**
  *
  * @author ASUS
  */
 public class SingnUpFram extends javax.swing.JFrame {
-      private final SignUpController controller =
-            new SignUpController();
+      private SignUpController controller;
 
-    private boolean termsAccepted = false;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SingnUpFram.class.getName());
 
     /**
      * Creates new form SingnUpFram
      */
-    public SingnUpFram() {
-        initComponents();
-         setFullNameValidation();
-        setLocationRelativeTo(null);
-         PhoneNumberField.setText("+977 ");
-         
-PhoneNumberField.setEditable(false);
-        PasswordField.setEchoChar('*');
-        ConfirmPasswordField.setEchoChar('*');
-        
+ public SingnUpFram() {
+    initComponents();
 
-       tickbutton.addActionListener(evt -> {
-          termsAccepted = !termsAccepted;
-          tickbutton.setText(termsAccepted ? "✓" : "");
-       });
-       
-       ContinuewithGoogleButton.addActionListener(evt -> {
-         new ContinuewithGooglefram().setVisible(true);
-          this.dispose();
-      });
+    controller = new SignUpController(this);
 
-        LoginButton.addActionListener(evt -> {
-           new LoginFram().setVisible(true);
-           this.dispose();
-        });
-        
-    }
+    setLocationRelativeTo(null);
+
+    PasswordField.setEchoChar('*');
+    ConfirmPasswordField.setEchoChar('*');
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -157,54 +134,7 @@ PhoneNumberField.setEditable(false);
     }//GEN-LAST:event_FullNameFieldActionPerformed
 
     private void SignUpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignUpButtonActionPerformed
-        
-        String name = FullNameField.getText().trim();
-        String email = EmailAddressField.getText().trim();
-        String phone = PhoneNumberField.getText()
-        .replace("+977", "")
-        .replaceAll("[^0-9]", "")
-        .trim();
-
-        String password = new String(PasswordField.getPassword());
-
-        String confirmPassword = new String(ConfirmPasswordField.getPassword());
-
-        if (name.isEmpty() || name.equals("Full Name")
-               || email.isEmpty() || email.equals("Email Address")
-               || phone.isEmpty() || phone.equals("Phone Number")
-               || password.isEmpty()
-               || confirmPassword.isEmpty()) {
-
-              JOptionPane.showMessageDialog(
-                    this, "Please fill in all fields!"
-             );
-                return;
-           }
-
-        String result = controller.register(
-            name, email, phone,
-            password, confirmPassword, termsAccepted
-            );
-
-         if (result.equals("SUCCESS")) {
-
-                JOptionPane.showMessageDialog(
-                    this,
-                     "Account Created Successfully!\nWelcome to NexaCart."
-                );
-
-             new LoginFram().setVisible(true);
-              this.dispose();
-
-           } else {
-
-              JOptionPane.showMessageDialog(
-                this,
-                result,
-                "Registration Failed",
-                JOptionPane.ERROR_MESSAGE
-            );
-        }
+           // Registration is handled by SignUpController
     }//GEN-LAST:event_SignUpButtonActionPerformed
 
     /**
@@ -255,33 +185,34 @@ PhoneNumberField.setEditable(false);
     private javax.swing.JLabel sideimageLabel;
     private javax.swing.JButton tickbutton;
     // End of variables declaration//GEN-END:variables
-private void setFullNameValidation() {
-
-    ((AbstractDocument) FullNameField.getDocument())
-            .setDocumentFilter(new DocumentFilter() {
-
-        @Override
-        public void insertString(FilterBypass fb, int offset,
-                String text, AttributeSet attr)
-                throws BadLocationException {
-
-            if (text != null && text.matches("[a-zA-Z ]+")) {
-                fb.insertString(offset, text, attr);
-            }
-        }
-
-        @Override
-        public void replace(FilterBypass fb, int offset,
-                int length, String text, AttributeSet attr)
-                throws BadLocationException {
-
-            if (text == null || text.isEmpty()) {
-                fb.replace(offset, length, text, attr);
-            } else if (text.matches("[a-zA-Z ]+")) {
-                fb.replace(offset, length, text, attr);
-            }
-        }
-    });
+      public javax.swing.JTextField getFullNameField() {
+    return FullNameField;
 }
+    public javax.swing.JTextField getEmailField() {
+    return EmailAddressField;
+}
+
+    public javax.swing.JTextField getPhoneNumberField() {
+    return PhoneNumberField;
+    }
+    public javax.swing.JPasswordField getPasswordField() {
+    return PasswordField;
+}
+    public javax.swing.JPasswordField getConfirmPasswordField() {
+    return ConfirmPasswordField;
+}
+    public javax.swing.JButton getTermsButton() {
+    return tickbutton;
+}
+    public javax.swing.JButton getSignUpButton() {
+    return SignUpButton;
+}
+    public javax.swing.JButton getGoogleButton() {
+    return ContinuewithGoogleButton;
+}
+    public javax.swing.JButton getLoginButton() {
+    return LoginButton;
+}
+    
 }
 
