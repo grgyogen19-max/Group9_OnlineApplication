@@ -10,12 +10,14 @@ package view;
  */
 public class UserprofileFrame extends javax.swing.JFrame {
     
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(UserprofileFrame.class.getName());
 
     /**
      * Creates new form UserprofileFrame
      */
         // Paste this block in place of your original constructor.
+       // Paste this block in place of your original constructor.
     private final java.util.prefs.Preferences store =
             java.util.prefs.Preferences.userNodeForPackage(UserprofileFrame.class)
                     .node("NexaCartProfileDemo");
@@ -43,6 +45,8 @@ public class UserprofileFrame extends javax.swing.JFrame {
         installHint(searchtextfield, "Search for products, brands and more");
         restoreProfile();
         setupProfileButtons();
+        setupNepalPhone();
+        setupLiveName();
         javax.swing.SwingUtilities.invokeLater(() -> Profilebutton.requestFocusInWindow());
     }
 
@@ -78,7 +82,7 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private void restoreProfile() {
         setValue(fullnametextfield, store.get("name", ""));
         setValue(emailaddresstextfield, store.get("email", ""));
-        setValue(phonenumbertextfield, store.get("phone", ""));
+        setValue(phonenumbertextfield, localPhone(store.get("phone", "")));
         setValue(jTextField1, store.get("address", ""));
         updateName(store.get("name", ""));
         photoPath = store.get("photo", "");
@@ -101,29 +105,35 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private void saveProfile() {
         String name = value(fullnametextfield);
         String email = value(emailaddresstextfield);
-        String phone = value(phonenumbertextfield).replaceAll("[\\s()-]", "");
+        String phone = value(phonenumbertextfield);
         String address = value(jTextField1);
         if (name.length() > 100 || !name.matches("[\\p{L}][\\p{L}\\p{M} .â€™'-]*")) {
             warnField(fullnametextfield, "Enter a valid full name."); return;
         }
-        if (email.length() > 254 || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+        if (email.length() > 254 || !email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
             warnField(emailaddresstextfield, "Enter a valid email address."); return;
         }
-        if (!phone.matches("\\+?[0-9]{7,15}")) {
-            warnField(phonenumbertextfield, "Enter a valid phone number (7â€“15 digits)."); return;
+        if (!phone.matches("[0-9]{10}")) {
+            warnField(phonenumbertextfield, "Enter exactly 10 digits after +977."); return;
         }
-        if (address.length() < 5 || address.length() > 500) {
+        if (address.length() < 5 || address.length() > 500 || !address.matches(".*\\p{L}.*")) {
             warnField(jTextField1, "Enter a delivery address of 5â€“500 characters."); return;
         }
+        if (!supportedArea(address)) {
+            warnField(jTextField1, "Location not found in our demo delivery areas.\nEnter a supported city or locality in Nepal."); return;
+        }
+        if (!verifyEmailForSave(email)) return;
         try {
             store.put("name", name);
             store.put("email", email);
-            store.put("phone", phone);
+            if (email.equals(verifiedEmail)) store.put("verifiedEmail", email);
+            else store.remove("verifiedEmail");
+            store.put("phone", "+977" + phone);
             store.put("address", address);
             store.put("photo", photoPath);
             store.flush();
             restoreProfile();
-            javax.swing.JOptionPane.showMessageDialog(this, "Profile saved successfully!");
+            javax.swing.JOptionPane.showMessageDialog(this, "Profile saved successfully!" + (email.equals(verifiedEmail) ? "" : "\nDemo only: email ownership not verified."));
         } catch (java.util.prefs.BackingStoreException | RuntimeException ex) {
             javax.swing.JOptionPane.showMessageDialog(this, "Could not save your profile.",
                     "Save error", javax.swing.JOptionPane.ERROR_MESSAGE);
@@ -133,7 +143,7 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private boolean hasChanges() {
         return !value(fullnametextfield).equals(store.get("name", ""))
                 || !value(emailaddresstextfield).equals(store.get("email", ""))
-                || !value(phonenumbertextfield).equals(store.get("phone", ""))
+                || !value(phonenumbertextfield).equals(localPhone(store.get("phone", "")))
                 || !value(jTextField1).equals(store.get("address", ""))
                 || !photoPath.equals(store.get("photo", ""));
     }
@@ -234,8 +244,13 @@ public class UserprofileFrame extends javax.swing.JFrame {
         notificationbutton.addActionListener(e -> showNotifications());
         profileiconbutton.addActionListener(e -> showAccountMenu());
         Logoutbutton.addActionListener(e -> logoutProfile());
-        Dashboardbutton.addActionListener(e -> pendingPage("Dashboard"));
-        Mycartbutton.addActionListener(e -> pendingPage("My Cart"));
+        Dashboardbutton.addActionListener(e -> showDemoPage("Dashboard", "Welcome to NexaCart", "Browse your profile and recent orders."));
+        logolabel.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        logolabel.setToolTipText("Dashboard");
+        logolabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) { Dashboardbutton.doClick(); }
+        });
+        Mycartbutton.addActionListener(e -> showDemoPage("My Cart", "Your cart", "No cart data is connected. Recent orders are not cart items."));
         jButton1.addActionListener(e -> Mycartbutton.doClick());
         Couponsbutton.addActionListener(e -> pendingPage("Coupons"));
         Ordersbutton.addActionListener(e -> { setValue(searchtextfield, ""); filterOrders(); showNotifications(); });
@@ -281,18 +296,159 @@ public class UserprofileFrame extends javax.swing.JFrame {
         }
         if (component instanceof javax.swing.JLabel) {
             javax.swing.JLabel label = (javax.swing.JLabel) component;
-            label.setIcon(icon); label.setText(icon == null ? fallback : "");
+            if (icon == null && validIcon(label.getIcon())) icon = label.getIcon();
+            label.setIcon(icon == null ? drawnIcon(fallback, w, h) : icon); label.setText("");
         } else if (component instanceof javax.swing.AbstractButton) {
             javax.swing.AbstractButton button = (javax.swing.AbstractButton) component;
-            button.setIcon(icon); button.setText(icon == null ? fallback : "");
+            if (icon == null && validIcon(button.getIcon())) icon = button.getIcon();
+            button.setIcon(icon == null ? drawnIcon(fallback, w, h) : icon); button.setText("");
+            button.setMargin(new java.awt.Insets(0,0,0,0));
+            button.setContentAreaFilled(false); button.setBorderPainted(false);
         }
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
+    private boolean validIcon(javax.swing.Icon icon) {
+        return icon != null && icon.getIconWidth() > 0 && icon.getIconHeight() > 0;
+    }
+
+    // Draw built-in icons if the original image files cannot be found.
+    private javax.swing.Icon drawnIcon(String type, int w, int h) {
+        java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(w,h,java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        java.awt.Graphics2D g = image.createGraphics();
+        g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setColor(inputColor);
+        if (type.equals("NexaCart")) {
+            g.translate(5, (h-30)/2); g.setStroke(new java.awt.BasicStroke(2));
+            g.drawLine(0,3,6,3); g.drawLine(6,3,11,20); g.drawLine(11,20,27,20);
+            g.drawLine(9,7,30,7); g.drawLine(30,7,27,20); g.fillOval(11,23,5,5); g.fillOval(23,23,5,5);
+            g.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 21));
+            g.drawString("Nexa", 36, 23); int x=36+g.getFontMetrics().stringWidth("Nexa");
+            g.setColor(new java.awt.Color(34,181,255)); g.drawString("Cart",x,23);
+        } else {
+            g.scale(w/32.0,h/32.0); g.setStroke(new java.awt.BasicStroke(2,1,1));
+            if (type.equals("Bell")) {
+                java.awt.geom.Path2D path=new java.awt.geom.Path2D.Double();
+                path.moveTo(6,23);path.lineTo(9,19);path.lineTo(9,12);path.quadTo(9,5,16,5);path.quadTo(23,5,23,12);path.lineTo(23,19);path.lineTo(26,23);path.closePath();g.draw(path);g.drawArc(12,23,8,6,180,180);g.drawLine(16,3,16,5);
+            } else if (type.equals("Cart")) {
+                g.drawLine(2,5,7,5);g.drawLine(7,5,11,22);g.drawLine(11,22,27,22);g.drawLine(9,9,30,9);g.drawLine(30,9,27,22);g.fillOval(11,25,5,5);g.fillOval(23,25,5,5);
+            } else { g.drawOval(3,3,26,26);g.drawOval(12,7,8,8);g.drawArc(8,16,16,13,0,180); }
+        }
+        g.dispose(); return new javax.swing.ImageIcon(image);
+    }
+
+    private String localPhone(String number) {
+        return number.startsWith("+977") ? number.substring(4) : number;
+    }
+
+    private void setupNepalPhone() {
+        javax.swing.JLabel code = new javax.swing.JLabel("+977", javax.swing.SwingConstants.CENTER);
+        code.setFont(phonenumbertextfield.getFont()); code.setForeground(inputColor);
+        code.setOpaque(true); code.setBackground(new java.awt.Color(227,244,255));
+        code.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.LIGHT_GRAY));
+        userdetailspaanel.remove(phonenumbertextfield);
+        userdetailspaanel.add(code,new org.netbeans.lib.awtextra.AbsoluteConstraints(15,261,55,39));
+        userdetailspaanel.add(phonenumbertextfield,new org.netbeans.lib.awtextra.AbsoluteConstraints(70,261,220,39));
+        phonenumbertextfield.setToolTipText("Enter 10 digits without +977");
+        userdetailspaanel.revalidate(); userdetailspaanel.repaint();
+    }
+
+    private void setupLiveName() {
+        javax.swing.border.Border normal = fullnametextfield.getBorder();
+        fullnametextfield.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            private void check() {
+                javax.swing.SwingUtilities.invokeLater(() -> {
+                    String n=value(fullnametextfield);
+                    boolean bad=!n.isEmpty() && (n.length()>100 || !n.matches("[\\p{L}][\\p{L}\\p{M} .â€™'-]*"));
+                    fullnametextfield.setBorder(bad ? javax.swing.BorderFactory.createLineBorder(java.awt.Color.RED,2) : normal);
+                    fullnametextfield.setToolTipText(bad ? "Invalid name: numbers are not allowed" : "Enter your full name");
+                });
+            }
+            public void insertUpdate(javax.swing.event.DocumentEvent e){check();}
+            public void removeUpdate(javax.swing.event.DocumentEvent e){check();}
+            public void changedUpdate(javax.swing.event.DocumentEvent e){check();}
+        });
+    }
+
+    // Demo coverage list: validates the final locality/city component, not a street or house.
+    private boolean supportedArea(String address) {
+        String[] parts=address.toLowerCase(java.util.Locale.ROOT).trim().split("\\s*,\\s*");
+        int i=parts.length-1;
+        if (parts[i].equals("nepal")) i--;
+        if (i<0) return false;
+        return java.util.Arrays.asList("kathmandu","lalitpur","patan","bhaktapur","pokhara","bharatpur","biratnagar","birgunj","butwal","dharan","hetauda","janakpur","nepalgunj","dhangadhi","thamel","kirtipur","banepa","itahari","damak","boudha","balaju","gongabu").contains(parts[i].trim());
+    }
+
+    private void showDemoPage(String title, String heading, String body) {
+        javax.swing.JOptionPane.showMessageDialog(this, heading+"\n\n"+body,title,javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private String verifiedEmail = "";
+    private long lastOtpRequest = 0;
+
+    private boolean verifyEmailForSave(String email) {
+        if (email.equals(verifiedEmail) || email.equals(store.get("verifiedEmail", ""))) {
+            verifiedEmail=email; return true;
+        }
+        String sender=System.getenv("NEXACART_SMTP_EMAIL");
+        String password=System.getenv("NEXACART_SMTP_PASSWORD");
+        if (sender==null || password==null || sender.isEmpty() || password.isEmpty()) {
+            return javax.swing.JOptionPane.showConfirmDialog(this,
+                "Email verification is not configured.\nSave an UNVERIFIED local demo profile only?\nThis does not create an account.",
+                "Demo mode",javax.swing.JOptionPane.YES_NO_OPTION)==javax.swing.JOptionPane.YES_OPTION;
+        }
+        if (System.currentTimeMillis()-lastOtpRequest<60000) {
+            warnField(emailaddresstextfield,"Wait 60 seconds before requesting another code."); return false;
+        }
+        lastOtpRequest=System.currentTimeMillis();
+        String otp=String.format(java.util.Locale.ROOT,"%06d",new java.security.SecureRandom().nextInt(1000000));
+        javax.swing.JDialog progress=new javax.swing.JDialog(this,"Sending verification code",true);
+        progress.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        progress.add(new javax.swing.JLabel("   Sending email, please wait...   "));
+        progress.setSize(310,100);progress.setLocationRelativeTo(this);
+        javax.swing.SwingWorker<Void,Void> worker=new javax.swing.SwingWorker<Void,Void>() {
+            protected Void doInBackground() throws Exception { sendOtp(sender,password,email,otp); return null; }
+            protected void done(){progress.dispose();}
+        };
+        worker.execute();progress.setVisible(true);
+        try {worker.get();} catch(Exception e) {warnField(emailaddresstextfield,"Verification email could not be sent. Check email and SMTP settings.");return false;}
+        long expires=System.currentTimeMillis()+300000;
+        for(int i=0;i<3;i++) {
+            String entered=javax.swing.JOptionPane.showInputDialog(this,"Enter the six-digit code sent to "+email+" (expires in 5 minutes):");
+            if(entered==null) return false;
+            if(System.currentTimeMillis()>expires) break;
+            if(otp.equals(entered.trim())) {verifiedEmail=email;return true;}
+            javax.swing.JOptionPane.showMessageDialog(this,"Incorrect verification code.");
+        }
+        warnField(emailaddresstextfield,"Email not verified. Profile was not saved.");return false;
+    }
+
+    private void sendOtp(String sender,String password,String recipient,String otp) throws java.io.IOException {
+        String safe="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        if(!sender.matches(safe)||!recipient.matches(safe)) throw new java.io.IOException("Unsupported email format");
+        javax.net.ssl.SSLSocketFactory factory=(javax.net.ssl.SSLSocketFactory)javax.net.ssl.SSLSocketFactory.getDefault();
+        try(java.net.Socket raw=new java.net.Socket()) {
+            raw.connect(new java.net.InetSocketAddress("smtp.gmail.com",465),10000);raw.setSoTimeout(10000);
+            try(javax.net.ssl.SSLSocket socket=(javax.net.ssl.SSLSocket)factory.createSocket(raw,"smtp.gmail.com",465,true)) {
+            socket.setSoTimeout(10000);
+            javax.net.ssl.SSLParameters params=socket.getSSLParameters();params.setEndpointIdentificationAlgorithm("HTTPS");socket.setSSLParameters(params);socket.startHandshake();
+            java.io.BufferedReader in=new java.io.BufferedReader(new java.io.InputStreamReader(socket.getInputStream(),java.nio.charset.StandardCharsets.US_ASCII));
+            java.io.BufferedWriter out=new java.io.BufferedWriter(new java.io.OutputStreamWriter(socket.getOutputStream(),java.nio.charset.StandardCharsets.US_ASCII));
+            smtpReply(in,220);smtpCommand(in,out,"EHLO nexacart.local",250);smtpCommand(in,out,"AUTH LOGIN",334);
+            smtpCommand(in,out,java.util.Base64.getEncoder().encodeToString(sender.getBytes(java.nio.charset.StandardCharsets.UTF_8)),334);
+            smtpCommand(in,out,java.util.Base64.getEncoder().encodeToString(password.getBytes(java.nio.charset.StandardCharsets.UTF_8)),235);
+            smtpCommand(in,out,"MAIL FROM:<"+sender+">",250);smtpCommand(in,out,"RCPT TO:<"+recipient+">",250);smtpCommand(in,out,"DATA",354);
+            out.write("From: "+sender+"\r\nTo: "+recipient+"\r\nSubject: NexaCart verification code\r\n\r\nYour verification code is "+otp+". It expires in 5 minutes.\r\n.\r\n");out.flush();smtpReply(in,250);
+            try {smtpCommand(in,out,"QUIT",221);} catch(java.io.IOException ignored){}
+            }
+        }
+    }
+    private void smtpCommand(java.io.BufferedReader in,java.io.BufferedWriter out,String command,int expected) throws java.io.IOException {
+        out.write(command+"\r\n");out.flush();smtpReply(in,expected);
+    }
+    private void smtpReply(java.io.BufferedReader in,int expected) throws java.io.IOException {
+        String line; do {line=in.readLine();if(line==null||line.length()<4)throw new java.io.IOException("SMTP response invalid");} while(line.charAt(3)=='-');
+        if(!line.startsWith(Integer.toString(expected)+" "))throw new java.io.IOException("SMTP request failed");
+    }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
