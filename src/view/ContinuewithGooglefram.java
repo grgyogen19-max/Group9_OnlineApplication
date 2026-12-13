@@ -3,15 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import javax.swing.JOptionPane;
+import controller.ContinueWithGoogleController;
 import javax.swing.JTextField;
-import dao.UserDAO;
 /**
  *
  * @author ASUS
  */
 public class ContinuewithGooglefram extends javax.swing.JFrame {
-    
+    private ContinueWithGoogleController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ContinuewithGooglefram.class.getName());
     private JTextField anotherEmailField = new JTextField();
     /**
@@ -19,6 +18,7 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
      */
     public ContinuewithGooglefram() {
         initComponents();
+        controller = new ContinueWithGoogleController(this);
          
     setLocationRelativeTo(null);
     setDefaultCloseOperation(
@@ -45,66 +45,11 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
     autogenerteemailLabel1.setVisible(false);
     autogenerteemailLabel2.setVisible(false);
 
-    // USE ANOTHER ACCOUNT BUTTON
-    UseanotheraccountButton.addActionListener(evt -> {
-
-        anotherEmailField.setVisible(true);
-        anotherEmailField.requestFocusInWindow();
-
-        anotherEmailField.setToolTipText(
-                "Enter your email address");
-
-        UseanotheraccountButton.setText("Enter another email");
-    });
-
-    // CONTINUE BUTTON
-    ContinueButton.addActionListener(evt -> {
-
-        String email = anotherEmailField.getText().trim();
-
-        if (email.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter your email address.");
-            anotherEmailField.requestFocusInWindow();
-            return;
-        }
-
-        if (!email.matches(
-                "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Please enter a valid email address.");
-            return;
-        }
-
-        // Check whether this email is registered
-        UserDAO dao = new UserDAO();
-
-        if (dao.emailExists(email)) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Email found! Please log in to your Nexacart account.");
-
-            new LoginFram().setVisible(true);
-            this.dispose();
-
-        } else {
-
-            JOptionPane.showMessageDialog(this,
-                    "This email is not registered. Please create a Nexacart account.");
-
-            new SingnUpFram().setVisible(true);
-            this.dispose();
-        }
-    });
-
-    // LOGIN BUTTON
-    LoginButton.addActionListener(evt -> {
-
-        new LoginFram().setVisible(true);
-        this.dispose();
-    });
+ 
     }
+
+   
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -215,4 +160,27 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
     private javax.swing.JLabel emaladressLabel;
     private javax.swing.JLabel preferemailLabel;
     // End of variables declaration//GEN-END:variables
+public JTextField getAnotherEmailField() {
+    return anotherEmailField;
 }
+
+public javax.swing.JButton getContinueButton() {
+    return ContinueButton;
+}
+
+public javax.swing.JButton getUseAnotherAccountButton() {
+    return UseanotheraccountButton;
+}
+
+public javax.swing.JButton getLoginButton() {
+    return LoginButton;
+}
+public javax.swing.JLabel getAccountLabel1() {
+    return autogenerteemailLabel1;
+}
+
+public javax.swing.JLabel getAccountLabel2() {
+    return autogenerteemailLabel2;
+}
+}
+

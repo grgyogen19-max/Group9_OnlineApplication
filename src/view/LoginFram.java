@@ -7,13 +7,10 @@
 package view;
 
 import controller.LoginController;
-import model.User;
-import javax.swing.JOptionPane;
 
    public class LoginFram extends javax.swing.JFrame {
 
-        private final LoginController controller = new LoginController();
-
+       private LoginController controller;
         private boolean rememberMe = false;
         
         private static final java.util.logging.Logger logger =
@@ -21,6 +18,7 @@ import javax.swing.JOptionPane;
 
         public LoginFram() {
            initComponents();
+               controller = new LoginController(this);
            setLocationRelativeTo(null);
 
              // Hide password
@@ -142,37 +140,7 @@ import javax.swing.JOptionPane;
     }//GEN-LAST:event_UsernameFieldActionPerformed
 
     private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
-
-       String email = UsernameField.getText().trim();
-
-       String password = new String(PasswordField.getPassword());
-
-       if (email.isEmpty() || password.isEmpty()) {
-           JOptionPane.showMessageDialog(
-              this,
-              "Please enter email and password!"
-            );
-            return;
-        }
-
-       User user = controller.login(email, password);
-
-       if (user != null) {
-
-           JOptionPane.showMessageDialog(
-              this,
-              "Login Successful! Welcome to NexaCart."
-           );
-
-       } else {
-
-           JOptionPane.showMessageDialog(
-              this,
-              "Invalid email or password!",
-              "Login Failed",
-              JOptionPane.ERROR_MESSAGE
-            );
-        }
+            controller.actionPerformed(evt);
     }//GEN-LAST:event_loginButtonActionPerformed
 
     private void ContinuewithgoggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ContinuewithgoggleButton1ActionPerformed
@@ -246,4 +214,13 @@ import javax.swing.JOptionPane;
     private javax.swing.JLabel usernamejLabel1;
     // End of variables declaration//GEN-END:variables
 
+    // Get email from GUI
+public String getEmail() {
+    return UsernameField.getText();
+}
+
+// Get password from GUI
+public String getPassword() {
+    return new String(PasswordField.getPassword());
+}
 }
