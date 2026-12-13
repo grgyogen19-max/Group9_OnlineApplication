@@ -330,12 +330,12 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         sidepanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         sidepanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        Dashboardbutton.setBackground(new java.awt.Color(204, 204, 204));
         Dashboardbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Dashboardbutton.setText("Dashboard");
         Dashboardbutton.setBorder(null);
         sidepanel.add(Dashboardbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 150, 39));
 
-        productbutton.setBackground(new java.awt.Color(204, 204, 204));
         productbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         productbutton.setText("Product");
         productbutton.setBorder(null);
