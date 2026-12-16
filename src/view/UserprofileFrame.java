@@ -85,11 +85,9 @@ public class UserprofileFrame extends javax.swing.JFrame {
         topsearchpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        logolabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\NexaCart-logo-medium.png")); // NOI18N
         logolabel.setText("jLabel2");
         topsearchpanel.add(logolabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 60));
 
-        notificationbutton.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\bell-icon-medium.png")); // NOI18N
         notificationbutton.setBorder(null);
         topsearchpanel.add(notificationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 0, 31, 50));
         topsearchpanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 20, 23, 20));
@@ -101,11 +99,9 @@ public class UserprofileFrame extends javax.swing.JFrame {
         searchtextfield.addActionListener(this::searchtextfieldActionPerformed);
         topsearchpanel.add(searchtextfield, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 10, 248, 40));
 
-        profileiconbutton.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\account-profile-icon-medium.png")); // NOI18N
         profileiconbutton.setBorder(null);
         topsearchpanel.add(profileiconbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(727, 0, 60, 50));
 
-        jButton1.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\cart-icon-medium.png")); // NOI18N
         jButton1.setBorder(null);
         topsearchpanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 0, 30, 50));
 

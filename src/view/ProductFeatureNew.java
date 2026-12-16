@@ -124,19 +124,19 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
         headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        logoLabel4.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/nexacart_logo_154x50.png")); // NOI18N
+        logoLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_logo_154x50(Gaurav).png"))); // NOI18N
         logoLabel4.setRequestFocusEnabled(false);
 
         searchField4.setText("Search for products,brands and more");
         searchField4.addActionListener(this::searchField4ActionPerformed);
 
-        notificationButton1.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/notification.jpg")); // NOI18N
+        notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/notification(Gaurav).jpg"))); // NOI18N
         notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
 
-        AccountButton1.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/Account.jpg")); // NOI18N
+        AccountButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Account(Gaurav).jpg"))); // NOI18N
         AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
 
-        jButton3.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/cart1.jpg")); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/cart1 (Gaurav).jpg"))); // NOI18N
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
         javax.swing.GroupLayout headPanel4Layout = new javax.swing.GroupLayout(headPanel4);

@@ -28,7 +28,25 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanelcenter = new javax.swing.JPanel();
+        headPanel = new javax.swing.JPanel();
+        logoLabel = new javax.swing.JLabel();
+        searchField = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        notificationButton = new javax.swing.JButton();
+        AccountButton = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        sidepanel = new javax.swing.JPanel();
+        Dashboardbutton = new javax.swing.JButton();
+        productbutton = new javax.swing.JButton();
+        Mycartbutton = new javax.swing.JButton();
+        Wishlistbutton = new javax.swing.JButton();
+        Ordersbutton = new javax.swing.JButton();
+        Couponsbutton = new javax.swing.JButton();
+        Profilebutton = new javax.swing.JButton();
+        Settingsbutton = new javax.swing.JButton();
+        Logoutbutton = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        scrollPanelDFUF = new javax.swing.JPanel();
         lblWelcome = new javax.swing.JLabel();
         panelCategory = new javax.swing.JPanel();
         lblCategoryIcon = new javax.swing.JLabel();
@@ -63,222 +81,27 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         lblOffers = new javax.swing.JLabel();
         btnCheckOffers = new javax.swing.JButton();
         lblStar = new javax.swing.JLabel();
-        headPanel = new javax.swing.JPanel();
-        logoLabel = new javax.swing.JLabel();
-        searchField = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        notificationButton = new javax.swing.JButton();
-        AccountButton = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        sidepanel = new javax.swing.JPanel();
-        Dashboardbutton = new javax.swing.JButton();
-        productbutton = new javax.swing.JButton();
-        Mycartbutton = new javax.swing.JButton();
-        Wishlistbutton = new javax.swing.JButton();
-        Ordersbutton = new javax.swing.JButton();
-        Couponsbutton = new javax.swing.JButton();
-        Profilebutton = new javax.swing.JButton();
-        Settingsbutton = new javax.swing.JButton();
-        Logoutbutton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(780, 680));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanelcenter.setBackground(new java.awt.Color(227, 244, 255));
-        jPanelcenter.setAutoscrolls(true);
-        jPanelcenter.setPreferredSize(new java.awt.Dimension(649, 639));
-        jPanelcenter.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        lblWelcome.setFont(new java.awt.Font("Georgia", 0, 26)); // NOI18N
-        lblWelcome.setText("Welcome to NexaCart!");
-        jPanelcenter.add(lblWelcome, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
-
-        panelCategory.setBackground(new java.awt.Color(255, 255, 255));
-        panelCategory.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        lblCategoryIcon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/category_tag_icon_57x57.png")); // NOI18N
-        lblCategoryIcon.setToolTipText("");
-        lblCategoryIcon.setPreferredSize(new java.awt.Dimension(60, 60));
-        panelCategory.add(lblCategoryIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 60, 60));
-
-        lblCategory.setBackground(new java.awt.Color(23, 43, 67));
-        lblCategory.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        lblCategory.setText("Categories");
-        panelCategory.add(lblCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 50, 90, -1));
-
-        jPanelcenter.add(panelCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 150, 130));
-
-        panelMyorder.setBackground(new java.awt.Color(255, 255, 255));
-        panelMyorder.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        myorderLabelicon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/Unknown-5.jpg")); // NOI18N
-        panelMyorder.add(myorderLabelicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 50, 50));
-
-        jLabel1.setBackground(new java.awt.Color(23, 43, 67));
-        jLabel1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(23, 47, 67));
-        jLabel1.setText("My Order");
-        panelMyorder.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, -1, -1));
-
-        jPanelcenter.add(panelMyorder, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 70, 150, 130));
-
-        wishlistPanel.setBackground(new java.awt.Color(255, 255, 255));
-        wishlistPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        wishlistLabelIcon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/wishlist_heart_icon_57x57.png")); // NOI18N
-        wishlistPanel.add(wishlistLabelIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 60, 70));
-
-        wishlistlabel.setBackground(new java.awt.Color(23, 43, 67));
-        wishlistlabel.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        wishlistlabel.setText("WishList");
-        wishlistPanel.add(wishlistlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, -1, -1));
-
-        jPanelcenter.add(wishlistPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 70, 150, 130));
-
-        cuponPanel.setBackground(new java.awt.Color(255, 255, 255));
-        cuponPanel.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                cuponPanelMouseClicked(evt);
-            }
-        });
-        cuponPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        CuponLabelIcon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/coupon_ticket_icon_57x57.png")); // NOI18N
-        cuponPanel.add(CuponLabelIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 60, 70));
-
-        CuponLabel.setBackground(new java.awt.Color(23, 43, 67));
-        CuponLabel.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        CuponLabel.setText("Coupon");
-        cuponPanel.add(CuponLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, -1, -1));
-
-        jPanelcenter.add(cuponPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 70, 150, 130));
-
-        LabelPopularproduct.setFont(new java.awt.Font("Georgia", 0, 23)); // NOI18N
-        LabelPopularproduct.setText("Popular Product");
-        jPanelcenter.add(LabelPopularproduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, -1, -1));
-
-        PanelProduct1.setBackground(new java.awt.Color(255, 255, 255));
-        PanelProduct1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        btnWishlist1.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
-        btnWishlist1.setForeground(new java.awt.Color(235, 135, 110));
-        btnWishlist1.setText("♡");
-        btnWishlist1.addActionListener(this::btnWishlist1ActionPerformed);
-        PanelProduct1.add(btnWishlist1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 10, -1, -1));
-
-        lblPPImage1.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/iphone_180x140.png")); // NOI18N
-        PanelProduct1.add(lblPPImage1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 190, -1));
-
-        lblProduct1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblProduct1.setForeground(new java.awt.Color(55, 125, 195));
-        lblProduct1.setText("Apple iPhone 15");
-        PanelProduct1.add(lblProduct1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
-
-        btnPhonePrice.setBackground(new java.awt.Color(25, 65, 115));
-        btnPhonePrice.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        btnPhonePrice.setForeground(new java.awt.Color(255, 255, 255));
-        btnPhonePrice.setText("$799");
-        PanelProduct1.add(btnPhonePrice, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 172, 60, 30));
-
-        jPanelcenter.add(PanelProduct1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 200, 210));
-
-        PanelProduct2.setBackground(new java.awt.Color(255, 255, 255));
-        PanelProduct2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        btnWishlist2.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
-        btnWishlist2.setForeground(new java.awt.Color(235, 135, 110));
-        btnWishlist2.setText("♡");
-        btnWishlist2.addActionListener(this::btnWishlist2ActionPerformed);
-        PanelProduct2.add(btnWishlist2, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 10, -1, -1));
-
-        lblProduct2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblProduct2.setForeground(new java.awt.Color(55, 125, 195));
-        lblProduct2.setText("Wireless Earbuds");
-        PanelProduct2.add(lblProduct2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
-
-        btnPhonePrice1.setBackground(new java.awt.Color(25, 65, 115));
-        btnPhonePrice1.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        btnPhonePrice1.setForeground(new java.awt.Color(255, 255, 255));
-        btnPhonePrice1.setText("$129");
-        btnPhonePrice1.addActionListener(this::btnPhonePrice1ActionPerformed);
-        PanelProduct2.add(btnPhonePrice1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 172, 60, 30));
-
-        lblPPImage2.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/earbuds_180x140.png")); // NOI18N
-        PanelProduct2.add(lblPPImage2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
-
-        jPanelcenter.add(PanelProduct2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 250, 200, 210));
-
-        PanelProduct3.setBackground(new java.awt.Color(255, 255, 255));
-        PanelProduct3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        btnWishlist3.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
-        btnWishlist3.setForeground(new java.awt.Color(235, 135, 110));
-        btnWishlist3.setText("♡");
-        btnWishlist3.addActionListener(this::btnWishlist3ActionPerformed);
-        PanelProduct3.add(btnWishlist3, new org.netbeans.lib.awtextra.AbsoluteConstraints(162, 10, 30, -1));
-
-        btnPrice3.setBackground(new java.awt.Color(25, 65, 115));
-        btnPrice3.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        btnPrice3.setForeground(new java.awt.Color(255, 255, 255));
-        btnPrice3.setText("$89.99");
-        btnPrice3.addActionListener(this::btnPrice3ActionPerformed);
-        PanelProduct3.add(btnPrice3, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 170, 70, 30));
-
-        lblProduct3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblProduct3.setForeground(new java.awt.Color(55, 125, 195));
-        lblProduct3.setText("Smart Watch S-9");
-        PanelProduct3.add(lblProduct3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
-
-        lblPPImage3.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/smartwatch_180x140.png")); // NOI18N
-        PanelProduct3.add(lblPPImage3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -20, 210, 190));
-
-        jPanelcenter.add(PanelProduct3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 250, 200, 210));
-
-        pnlOffers.setBackground(new java.awt.Color(20, 57, 105));
-        pnlOffers.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        lblBestOffers.setBackground(new java.awt.Color(255, 195, 75));
-        lblBestOffers.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        lblBestOffers.setForeground(new java.awt.Color(51, 153, 255));
-        lblBestOffers.setText(" BEST OFFERS");
-        pnlOffers.add(lblBestOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 110, 30));
-
-        lblOffers.setFont(new java.awt.Font("Arial", 1, 65)); // NOI18N
-        lblOffers.setForeground(new java.awt.Color(255, 255, 255));
-        lblOffers.setText("OFFERS");
-        pnlOffers.add(lblOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 30, -1, -1));
-
-        btnCheckOffers.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnCheckOffers.setText("Check it now");
-        btnCheckOffers.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        pnlOffers.add(btnCheckOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 50, -1, -1));
-
-        lblStar.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        lblStar.setForeground(new java.awt.Color(255, 255, 255));
-        lblStar.setText("✦");
-        pnlOffers.add(lblStar, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 10, -1, -1));
-
-        jPanelcenter.add(pnlOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 480, 620, 130));
-
-        getContentPane().add(jPanelcenter, new org.netbeans.lib.awtextra.AbsoluteConstraints(149, 60, 650, 639));
-
         headPanel.setBackground(new java.awt.Color(255, 255, 255));
         headPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        logoLabel.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/nexacart_logo_154x50.png")); // NOI18N
+        logoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_logo_154x50(Gaurav).png"))); // NOI18N
         logoLabel.setRequestFocusEnabled(false);
 
         searchField.setText("Search for products,brands and more");
         searchField.addActionListener(this::searchFieldActionPerformed);
 
-        notificationButton.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/notification.jpg")); // NOI18N
+        notificationButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/notification(Gaurav).jpg"))); // NOI18N
         notificationButton.addActionListener(this::notificationButtonActionPerformed);
 
-        AccountButton.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/Account.jpg")); // NOI18N
+        AccountButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Account(Gaurav).jpg"))); // NOI18N
         AccountButton.addActionListener(this::AccountButtonActionPerformed);
 
-        jButton2.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/cart1.jpg")); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/cart1 (Gaurav).jpg"))); // NOI18N
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
         javax.swing.GroupLayout headPanelLayout = new javax.swing.GroupLayout(headPanel);
@@ -288,15 +111,15 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
             .addGroup(headPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(logoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(37, 37, 37)
                 .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 130, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
                 .addComponent(notificationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(AccountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(62, 62, 62)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -304,27 +127,28 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
             headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headPanelLayout.createSequentialGroup()
                 .addComponent(logoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 6, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(headPanelLayout.createSequentialGroup()
-                .addContainerGap(33, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2)
                 .addGap(23, 23, 23))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, headPanelLayout.createSequentialGroup()
-                        .addGap(9, 9, 9)
-                        .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(AccountButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+            .addGroup(headPanelLayout.createSequentialGroup()
+                .addGap(9, 9, 9)
+                .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(headPanelLayout.createSequentialGroup()
-                        .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 12, Short.MAX_VALUE))
+                    .addGroup(headPanelLayout.createSequentialGroup()
+                        .addComponent(AccountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headPanelLayout.createSequentialGroup()
+                        .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(notificationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(6, 6, 6)))
-                .addContainerGap())
+                        .addGap(12, 12, 12))))
         );
 
-        getContentPane().add(headPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 860, 60));
+        getContentPane().add(headPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
 
         sidepanel.setBackground(new java.awt.Color(255, 255, 255));
         sidepanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -382,6 +206,188 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         sidepanel.add(Logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
 
         getContentPane().add(sidepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 639));
+
+        jScrollPane1.setBackground(new java.awt.Color(51, 204, 255));
+
+        scrollPanelDFUF.setBackground(new java.awt.Color(227, 244, 255));
+        scrollPanelDFUF.setAutoscrolls(true);
+        scrollPanelDFUF.setPreferredSize(new java.awt.Dimension(649, 639));
+        scrollPanelDFUF.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblWelcome.setFont(new java.awt.Font("Georgia", 0, 26)); // NOI18N
+        lblWelcome.setText("Welcome to NexaCart!");
+        scrollPanelDFUF.add(lblWelcome, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        panelCategory.setBackground(new java.awt.Color(255, 255, 255));
+        panelCategory.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblCategoryIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/category_tag_icon_57x57 (DFUF).png"))); // NOI18N
+        lblCategoryIcon.setToolTipText("");
+        lblCategoryIcon.setPreferredSize(new java.awt.Dimension(60, 60));
+        panelCategory.add(lblCategoryIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 60, 60));
+
+        lblCategory.setBackground(new java.awt.Color(23, 43, 67));
+        lblCategory.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lblCategory.setText("Categories");
+        panelCategory.add(lblCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 50, 90, -1));
+
+        scrollPanelDFUF.add(panelCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 150, 130));
+
+        panelMyorder.setBackground(new java.awt.Color(255, 255, 255));
+        panelMyorder.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        myorderLabelicon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Myorder 57*57 (DFUF).jpg"))); // NOI18N
+        panelMyorder.add(myorderLabelicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 50, 50));
+
+        jLabel1.setBackground(new java.awt.Color(23, 43, 67));
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(23, 47, 67));
+        jLabel1.setText("My Order");
+        panelMyorder.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, -1, -1));
+
+        scrollPanelDFUF.add(panelMyorder, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 70, 150, 130));
+
+        wishlistPanel.setBackground(new java.awt.Color(255, 255, 255));
+        wishlistPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        wishlistLabelIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/wishlist_heart_icon_57x57(DFUF).png"))); // NOI18N
+        wishlistPanel.add(wishlistLabelIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 60, 70));
+
+        wishlistlabel.setBackground(new java.awt.Color(23, 43, 67));
+        wishlistlabel.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        wishlistlabel.setText("WishList");
+        wishlistPanel.add(wishlistlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, -1, -1));
+
+        scrollPanelDFUF.add(wishlistPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 70, 150, 130));
+
+        cuponPanel.setBackground(new java.awt.Color(255, 255, 255));
+        cuponPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                cuponPanelMouseClicked(evt);
+            }
+        });
+        cuponPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        CuponLabelIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/coupon_ticket_icon_57x57(DFUF).png"))); // NOI18N
+        cuponPanel.add(CuponLabelIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 60, 70));
+
+        CuponLabel.setBackground(new java.awt.Color(23, 43, 67));
+        CuponLabel.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        CuponLabel.setText("Coupon");
+        cuponPanel.add(CuponLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, -1, -1));
+
+        scrollPanelDFUF.add(cuponPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 70, 150, 130));
+
+        LabelPopularproduct.setFont(new java.awt.Font("Georgia", 0, 23)); // NOI18N
+        LabelPopularproduct.setText("Popular Product");
+        scrollPanelDFUF.add(LabelPopularproduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, -1, -1));
+
+        PanelProduct1.setBackground(new java.awt.Color(255, 255, 255));
+        PanelProduct1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnWishlist1.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        btnWishlist1.setForeground(new java.awt.Color(235, 135, 110));
+        btnWishlist1.setText("♡");
+        btnWishlist1.addActionListener(this::btnWishlist1ActionPerformed);
+        PanelProduct1.add(btnWishlist1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 10, -1, -1));
+
+        lblPPImage1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/iphone_180x140(DFUF).png"))); // NOI18N
+        PanelProduct1.add(lblPPImage1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 190, -1));
+
+        lblProduct1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblProduct1.setForeground(new java.awt.Color(55, 125, 195));
+        lblProduct1.setText("Apple iPhone 15");
+        PanelProduct1.add(lblProduct1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
+
+        btnPhonePrice.setBackground(new java.awt.Color(25, 65, 115));
+        btnPhonePrice.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        btnPhonePrice.setForeground(new java.awt.Color(255, 255, 255));
+        btnPhonePrice.setText("$799");
+        PanelProduct1.add(btnPhonePrice, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 172, 60, 30));
+
+        scrollPanelDFUF.add(PanelProduct1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 200, 210));
+
+        PanelProduct2.setBackground(new java.awt.Color(255, 255, 255));
+        PanelProduct2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnWishlist2.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        btnWishlist2.setForeground(new java.awt.Color(235, 135, 110));
+        btnWishlist2.setText("♡");
+        btnWishlist2.addActionListener(this::btnWishlist2ActionPerformed);
+        PanelProduct2.add(btnWishlist2, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 10, -1, -1));
+
+        lblProduct2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblProduct2.setForeground(new java.awt.Color(55, 125, 195));
+        lblProduct2.setText("Wireless Earbuds");
+        PanelProduct2.add(lblProduct2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
+
+        btnPhonePrice1.setBackground(new java.awt.Color(25, 65, 115));
+        btnPhonePrice1.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        btnPhonePrice1.setForeground(new java.awt.Color(255, 255, 255));
+        btnPhonePrice1.setText("$129");
+        btnPhonePrice1.addActionListener(this::btnPhonePrice1ActionPerformed);
+        PanelProduct2.add(btnPhonePrice1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 172, 60, 30));
+
+        lblPPImage2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/earbuds_180x140(DFUF).png"))); // NOI18N
+        PanelProduct2.add(lblPPImage2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        scrollPanelDFUF.add(PanelProduct2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 250, 200, 210));
+
+        PanelProduct3.setBackground(new java.awt.Color(255, 255, 255));
+        PanelProduct3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnWishlist3.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        btnWishlist3.setForeground(new java.awt.Color(235, 135, 110));
+        btnWishlist3.setText("♡");
+        btnWishlist3.addActionListener(this::btnWishlist3ActionPerformed);
+        PanelProduct3.add(btnWishlist3, new org.netbeans.lib.awtextra.AbsoluteConstraints(162, 10, 40, -1));
+
+        btnPrice3.setBackground(new java.awt.Color(25, 65, 115));
+        btnPrice3.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        btnPrice3.setForeground(new java.awt.Color(255, 255, 255));
+        btnPrice3.setText("$89.99");
+        btnPrice3.addActionListener(this::btnPrice3ActionPerformed);
+        PanelProduct3.add(btnPrice3, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 170, 70, 30));
+
+        lblProduct3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblProduct3.setForeground(new java.awt.Color(55, 125, 195));
+        lblProduct3.setText("Smart Watch S-9");
+        PanelProduct3.add(lblProduct3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
+
+        lblPPImage3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/smartwatch_180x140 (DFUF).png"))); // NOI18N
+        PanelProduct3.add(lblPPImage3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -20, 210, 190));
+
+        scrollPanelDFUF.add(PanelProduct3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 250, 200, 210));
+
+        pnlOffers.setBackground(new java.awt.Color(20, 57, 105));
+        pnlOffers.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblBestOffers.setBackground(new java.awt.Color(255, 195, 75));
+        lblBestOffers.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblBestOffers.setForeground(new java.awt.Color(51, 153, 255));
+        lblBestOffers.setText(" BEST OFFERS");
+        pnlOffers.add(lblBestOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 110, 30));
+
+        lblOffers.setFont(new java.awt.Font("Arial", 1, 65)); // NOI18N
+        lblOffers.setForeground(new java.awt.Color(255, 255, 255));
+        lblOffers.setText("OFFERS");
+        pnlOffers.add(lblOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 30, -1, -1));
+
+        btnCheckOffers.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnCheckOffers.setText("Check it now");
+        btnCheckOffers.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlOffers.add(btnCheckOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 50, -1, -1));
+
+        lblStar.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        lblStar.setForeground(new java.awt.Color(255, 255, 255));
+        lblStar.setText("✦");
+        pnlOffers.add(lblStar, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 10, -1, -1));
+
+        scrollPanelDFUF.add(pnlOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 480, 620, 130));
+
+        jScrollPane1.setViewportView(scrollPanelDFUF);
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -496,7 +502,7 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JPanel jPanelcenter;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblBestOffers;
     private javax.swing.JLabel lblCategory;
     private javax.swing.JLabel lblCategoryIcon;
@@ -516,6 +522,7 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
     private javax.swing.JPanel panelMyorder;
     private javax.swing.JPanel pnlOffers;
     private javax.swing.JButton productbutton;
+    private javax.swing.JPanel scrollPanelDFUF;
     private javax.swing.JTextField searchField;
     private javax.swing.JPanel sidepanel;
     private javax.swing.JLabel wishlistLabelIcon;
