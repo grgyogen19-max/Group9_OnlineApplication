@@ -288,9 +288,6 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="logoLabel4">
           <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="/Users/gauravdangol/Downloads/nexacart/nexacart_logo_154x50.png"/>
-            </Property>
             <Property name="requestFocusEnabled" type="boolean" value="false"/>
           </Properties>
         </Component>
@@ -307,7 +304,7 @@
         <Component class="javax.swing.JButton" name="notificationButton1">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="/Users/gauravdangol/Downloads/notification.jpg"/>
+              <Image iconType="3" name="/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"/>
             </Property>
           </Properties>
           <Events>
@@ -315,21 +312,11 @@
           </Events>
         </Component>
         <Component class="javax.swing.JButton" name="AccountButton1">
-          <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="/Users/gauravdangol/Downloads/nexacart/Account.jpg"/>
-            </Property>
-          </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="AccountButton1ActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JButton" name="jButton3">
-          <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="/Users/gauravdangol/Downloads/nexacart/cart1.jpg"/>
-            </Property>
-          </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton3ActionPerformed"/>
           </Events>
@@ -468,7 +455,7 @@
     <Component class="javax.swing.JSlider" name="pricerangeSlider1">
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="640" y="140" width="140" height="-1"/>
+          <AbsoluteConstraints x="650" y="140" width="140" height="-1"/>
         </Constraint>
       </Constraints>
     </Component>
@@ -508,14 +495,9 @@
           </Constraints>
         </Component>
         <Component class="javax.swing.JLabel" name="lblPPImage1">
-          <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="/Users/gauravdangol/Downloads/iphone15_100x100.png"/>
-            </Property>
-          </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="30" y="0" width="190" height="120"/>
+              <AbsoluteConstraints x="0" y="0" width="190" height="120"/>
             </Constraint>
           </Constraints>
         </Component>

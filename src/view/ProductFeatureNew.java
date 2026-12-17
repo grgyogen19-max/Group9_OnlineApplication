@@ -124,19 +124,16 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
         headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        logoLabel4.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/nexacart_logo_154x50.png")); // NOI18N
         logoLabel4.setRequestFocusEnabled(false);
 
         searchField4.setText("Search for products,brands and more");
         searchField4.addActionListener(this::searchField4ActionPerformed);
 
-        notificationButton1.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/notification.jpg")); // NOI18N
+        notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
         notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
 
-        AccountButton1.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/Account.jpg")); // NOI18N
         AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
 
-        jButton3.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/cart1.jpg")); // NOI18N
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
         javax.swing.GroupLayout headPanel4Layout = new javax.swing.GroupLayout(headPanel4);
@@ -213,7 +210,7 @@ public class ProductFeatureNew extends javax.swing.JFrame {
 
         brandComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         getContentPane().add(brandComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 140, 120, 20));
-        getContentPane().add(pricerangeSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 140, 140, -1));
+        getContentPane().add(pricerangeSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 140, 140, -1));
 
         PanelProduct2.setBackground(new java.awt.Color(255, 255, 255));
         PanelProduct2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -223,9 +220,7 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         btnWishlist2.setText("♡");
         btnWishlist2.addActionListener(this::btnWishlist2ActionPerformed);
         PanelProduct2.add(btnWishlist2, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 10, -1, -1));
-
-        lblPPImage1.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/iphone15_100x100.png")); // NOI18N
-        PanelProduct2.add(lblPPImage1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 0, 190, 120));
+        PanelProduct2.add(lblPPImage1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 190, 120));
 
         lblProduct1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblProduct1.setForeground(new java.awt.Color(55, 125, 195));

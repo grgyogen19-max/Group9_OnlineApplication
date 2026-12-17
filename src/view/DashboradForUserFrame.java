@@ -97,7 +97,6 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         panelCategory.setBackground(new java.awt.Color(255, 255, 255));
         panelCategory.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblCategoryIcon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/category_tag_icon_57x57.png")); // NOI18N
         lblCategoryIcon.setToolTipText("");
         lblCategoryIcon.setPreferredSize(new java.awt.Dimension(60, 60));
         panelCategory.add(lblCategoryIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 60, 60));
@@ -111,8 +110,6 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
 
         panelMyorder.setBackground(new java.awt.Color(255, 255, 255));
         panelMyorder.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        myorderLabelicon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/Unknown-5.jpg")); // NOI18N
         panelMyorder.add(myorderLabelicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 50, 50));
 
         jLabel1.setBackground(new java.awt.Color(23, 43, 67));
@@ -125,8 +122,6 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
 
         wishlistPanel.setBackground(new java.awt.Color(255, 255, 255));
         wishlistPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        wishlistLabelIcon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/wishlist_heart_icon_57x57.png")); // NOI18N
         wishlistPanel.add(wishlistLabelIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 60, 70));
 
         wishlistlabel.setBackground(new java.awt.Color(23, 43, 67));
@@ -143,8 +138,6 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
             }
         });
         cuponPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        CuponLabelIcon.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/coupon_ticket_icon_57x57.png")); // NOI18N
         cuponPanel.add(CuponLabelIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 60, 70));
 
         CuponLabel.setBackground(new java.awt.Color(23, 43, 67));
@@ -166,8 +159,6 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         btnWishlist1.setText("♡");
         btnWishlist1.addActionListener(this::btnWishlist1ActionPerformed);
         PanelProduct1.add(btnWishlist1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 10, -1, -1));
-
-        lblPPImage1.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/iphone_180x140.png")); // NOI18N
         PanelProduct1.add(lblPPImage1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 190, -1));
 
         lblProduct1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -203,8 +194,6 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         btnPhonePrice1.setText("$129");
         btnPhonePrice1.addActionListener(this::btnPhonePrice1ActionPerformed);
         PanelProduct2.add(btnPhonePrice1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 172, 60, 30));
-
-        lblPPImage2.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/earbuds_180x140.png")); // NOI18N
         PanelProduct2.add(lblPPImage2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         jPanelcenter.add(PanelProduct2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 250, 200, 210));
@@ -229,8 +218,6 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         lblProduct3.setForeground(new java.awt.Color(55, 125, 195));
         lblProduct3.setText("Smart Watch S-9");
         PanelProduct3.add(lblProduct3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
-
-        lblPPImage3.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/smartwatch_180x140.png")); // NOI18N
         PanelProduct3.add(lblPPImage3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -20, 210, 190));
 
         jPanelcenter.add(PanelProduct3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 250, 200, 210));
@@ -266,19 +253,15 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         headPanel.setBackground(new java.awt.Color(255, 255, 255));
         headPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        logoLabel.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/nexacart_logo_154x50.png")); // NOI18N
         logoLabel.setRequestFocusEnabled(false);
 
         searchField.setText("Search for products,brands and more");
         searchField.addActionListener(this::searchFieldActionPerformed);
 
-        notificationButton.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/notification.jpg")); // NOI18N
         notificationButton.addActionListener(this::notificationButtonActionPerformed);
 
-        AccountButton.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/Account.jpg")); // NOI18N
         AccountButton.addActionListener(this::AccountButtonActionPerformed);
 
-        jButton2.setIcon(new javax.swing.ImageIcon("/Users/gauravdangol/Downloads/nexacart/cart1.jpg")); // NOI18N
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
         javax.swing.GroupLayout headPanelLayout = new javax.swing.GroupLayout(headPanel);

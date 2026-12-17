@@ -105,16 +105,14 @@ private void updateStars(int rating) {
         topsearchpanel.setName("Header"); // NOI18N
         topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        logo.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\WhatsApp Image 2026-12-09 at 8.27.16 PM.jpeg")); // NOI18N
+        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo.png"))); // NOI18N
         logo.setText("  ");
         logo.setName("logo"); // NOI18N
         topsearchpanel.add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 250, 40));
 
-        Wishlist.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\love g.jpeg")); // NOI18N
         Wishlist.addActionListener(this::WishlistActionPerformed);
         topsearchpanel.add(Wishlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 40, 40));
 
-        Profile.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\Person g.jpeg")); // NOI18N
         Profile.addActionListener(this::ProfileActionPerformed);
         topsearchpanel.add(Profile, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 40, 40));
 
@@ -122,8 +120,6 @@ private void updateStars(int rating) {
 
         lblProductImage.setBackground(new java.awt.Color(255, 255, 255));
         lblProductImage.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Iphoneimage.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\iphone15_small.png")); // NOI18N
         lblProductImage.add(Iphoneimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, 460));
 
         Dashboard.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -149,27 +145,22 @@ private void updateStars(int rating) {
         Productbutton.addActionListener(this::ProductbuttonActionPerformed);
         productinformation.add(Productbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 100, 30));
 
-        btnStar1.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\star_filled_30x30.png")); // NOI18N
         btnStar1.setText("jButton1");
         btnStar1.setPreferredSize(new java.awt.Dimension(38, 38));
         productinformation.add(btnStar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 30, 30));
 
-        btnStar2.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\star_filled_30x30.png")); // NOI18N
         btnStar2.setText("jButton1");
         btnStar2.setPreferredSize(new java.awt.Dimension(38, 38));
         productinformation.add(btnStar2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, 30, 30));
 
-        btnStar3.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\star_filled_30x30.png")); // NOI18N
         btnStar3.setText("V");
         btnStar3.setPreferredSize(new java.awt.Dimension(38, 38));
         productinformation.add(btnStar3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, 30, 30));
 
-        btnStar4.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\star_filled_30x30.png")); // NOI18N
         btnStar4.setText("jButton1");
         btnStar4.setPreferredSize(new java.awt.Dimension(38, 38));
         productinformation.add(btnStar4, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 30, 30));
 
-        btnStar5.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\star_empty_30x30.png")); // NOI18N
         btnStar5.setPreferredSize(new java.awt.Dimension(38, 38));
         btnStar5.addActionListener(this::btnStar5ActionPerformed);
         productinformation.add(btnStar5, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, 30, 30));
@@ -210,7 +201,6 @@ private void updateStars(int rating) {
         productinformation.add(off, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 170, -1, 30));
 
         Instock.setForeground(new java.awt.Color(11, 111, 214));
-        Instock.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\blue_tick_30x30.png")); // NOI18N
         Instock.setText("In Stock");
         Instock.addActionListener(this::InstockActionPerformed);
         productinformation.add(Instock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 130, 20));
