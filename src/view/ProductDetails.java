@@ -57,6 +57,7 @@ private void updateStars(int rating) {
     private void initComponents() {
 
         jLayeredPane1 = new javax.swing.JLayeredPane();
+        jSpinner1 = new javax.swing.JSpinner();
         topsearchpanel = new javax.swing.JPanel();
         logo = new javax.swing.JLabel();
         Wishlist = new javax.swing.JButton();
@@ -492,6 +493,7 @@ javax.swing.JOptionPane.showMessageDialog(
     private javax.swing.JLabel dot1;
     private javax.swing.JLabel dot2;
     private javax.swing.JLayeredPane jLayeredPane1;
+    private javax.swing.JSpinner jSpinner1;
     private javax.swing.JPanel lblProductImage;
     private javax.swing.JLabel logo;
     private javax.swing.JButton minus;
