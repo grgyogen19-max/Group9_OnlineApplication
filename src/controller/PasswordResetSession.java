@@ -1,80 +1,103 @@
+
 package controller;
 
 import java.security.SecureRandom;
 
 public class PasswordResetSession {
 
-    private static String email;
     private static String phone;
+    private static String email;
     private static String otp;
+
     private static long expiryTime;
-    private static boolean verified;
+    private static boolean verified = false;
 
-    private static final SecureRandom random = new SecureRandom();
+    private static final SecureRandom random =
+            new SecureRandom();
 
-    // EMAIL RECOVERY
-    public static String generateOTP(String userEmail) {
-        email = userEmail;
+    // Generate OTP for phone number
+    public static String generatePhoneOTP(String phoneNumber) {
+
+        phone = phoneNumber;
+        email = null;
+
+        return generateOTP();
+    }
+
+    // Generate OTP for email
+    public static String generateEmailOTP(String emailAddress) {
+
+        email = emailAddress;
         phone = null;
-        return createOTP();
+
+        return generateOTP();
     }
 
-    // PHONE RECOVERY
-    public static String generatePhoneOTP(
-            String userPhone, String userEmail) {
+    // Generate secure six-digit OTP
+    private static String generateOTP() {
 
-        phone = userPhone;
-        email = userEmail;
-        return createOTP();
-    }
+        otp = String.format("%06d",
+                random.nextInt(1000000));
 
-    // GENERATE SIX-DIGIT OTP
-    private static String createOTP() {
-        otp = String.format("%06d", random.nextInt(1000000));
-        expiryTime = System.currentTimeMillis() + (5 * 60 * 1000);
+        expiryTime = System.currentTimeMillis()
+                + (5 * 60 * 1000);
+
         verified = false;
 
         return otp;
     }
 
-    // VERIFY OTP
+    // Verify OTP
     public static boolean verifyOTP(String enteredOTP) {
 
         if (otp == null || enteredOTP == null) {
             return false;
         }
 
+        // Check expiration
         if (System.currentTimeMillis() > expiryTime) {
-            clear();
+
+            otp = null;
+            verified = false;
+
             return false;
         }
 
+        // Check OTP
         if (otp.equals(enteredOTP)) {
-            verified = true;
+
+            // OTP can only be used once
             otp = null;
+
+            verified = true;
+
             return true;
         }
 
         return false;
     }
 
-    public static String getEmail() {
-        return email;
-    }
-
     public static String getPhone() {
         return phone;
+    }
+
+    public static String getEmail() {
+        return email;
     }
 
     public static boolean isVerified() {
         return verified;
     }
 
+    // Clear password reset session
     public static void clear() {
-        email = null;
+
         phone = null;
+        email = null;
         otp = null;
+
         expiryTime = 0;
+
         verified = false;
     }
 }

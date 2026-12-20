@@ -19,19 +19,15 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
      */
     public Forgetpasswordwithphonenumberfram() {
         initComponents();
-         setLocationRelativeTo(null);
+          setLocationRelativeTo(null);
+         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-       setDefaultCloseOperation(
-           javax.swing.WindowConstants.DISPOSE_ON_CLOSE
-       );
-
-       phonenumberField.setText("");
-
-        // Back to Login
-       LginButton.addActionListener(evt -> {
-           new LoginFram().setVisible(true);
-           this.dispose();
-       });
+        LginButton.addActionListener(evt -> {
+              new LoginFram().setVisible(true);
+              this.dispose();
+         });
+        phonenumberField.setText("+977 ");
+        phonenumberField.setEditable(false);
     }
 
     /**
@@ -107,7 +103,6 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
         getContentPane().add(SendCodeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 350, 250, 40));
 
         phonenumberField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        phonenumberField.setText("9800000000");
         phonenumberField.addActionListener(this::phonenumberFieldActionPerformed);
         getContentPane().add(phonenumberField, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 280, 250, 50));
 
@@ -127,55 +122,46 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
     }//GEN-LAST:event_PhoneNumberButtonActionPerformed
 
     private void EmailbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailbuttonActionPerformed
-         new ForgotpasswordwithemailFram().setVisible(true);
-       this.dispose();
+        // TODO add your handling code here:
+          new ForgotpasswordwithemailFram().setVisible(true);
+         this.dispose();
     }//GEN-LAST:event_EmailbuttonActionPerformed
 
     private void SendCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SendCodeButtonActionPerformed
-         String phone = phonenumberField.getText().trim();
+        // TODO add your handling code here:
+        // Get phone number and remove Nepal's +977 prefix
+    String phone = phonenumberField.getText()
+            .replace("+977", "")
+            .replaceAll("[^0-9]", "")
+            .trim();
 
-        // Validate 10-digit phone number
-        if (!phone.matches("[0-9]{10}")) {
-            JOptionPane.showMessageDialog(
-               this,
-               "Please enter a valid 10-digit phone number!"
-            );
-          return;
+    // Validate 10-digit phone number
+    if (!phone.matches("[0-9]{10}")) {
+        JOptionPane.showMessageDialog(this,
+                "Please enter a valid 10-digit Nepal phone number!");
+        return;
     }
 
+    // Check whether phone number is registered
     UserDAO dao = new UserDAO();
 
     if (!dao.phoneExists(phone)) {
-        JOptionPane.showMessageDialog(
-             this,
-            "This phone number is not registered!",
-            "Phone Number Not Found",
-            JOptionPane.ERROR_MESSAGE
-        );
+        JOptionPane.showMessageDialog(this,
+                "This phone number is not registered!");
         return;
     }
 
-       String email = dao.getEmailByPhone(phone);
+    // Generate demo OTP
+    String otp = PasswordResetSession.generatePhoneOTP(phone);
 
-       if (email == null) {
-        JOptionPane.showMessageDialog(
-                this,
-                "Could not find the account linked to this phone number."
-        );
-        return;
-        }
+    JOptionPane.showMessageDialog(this,
+            "Your demo OTP is: " + otp
+            + "\nThis code expires in 5 minutes.");
 
-       String otp = PasswordResetSession.generatePhoneOTP(phone, email);
+    // Open verification page
+    new Verifycodewithphonenumberfram().setVisible(true);
+    this.dispose();
 
-    // DEMO ONLY: OTP is displayed instead of sent by SMS.
-       JOptionPane.showMessageDialog(
-           this,
-           "Demo OTP: " + otp
-            + "\nThis code expires in 5 minutes."
-        );
-   
-       new Verifycodewithphonenumberfram().setVisible(true);
-        this.dispose();
     }//GEN-LAST:event_SendCodeButtonActionPerformed
 
     private void phonenumberFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_phonenumberFieldActionPerformed

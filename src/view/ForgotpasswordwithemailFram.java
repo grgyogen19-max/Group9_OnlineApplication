@@ -6,6 +6,7 @@ package view;
 import controller.PasswordResetSession;
 import dao.UserDAO;
 import javax.swing.JOptionPane;
+import controller.EmailService;
 /**
  *
  * @author ASUS
@@ -19,19 +20,16 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
      */
     public ForgotpasswordwithemailFram() {
         initComponents();
-        setLocationRelativeTo(null);
+           setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-         setDefaultCloseOperation(
-             javax.swing.WindowConstants.DISPOSE_ON_CLOSE
-         );
+    // Clear the sample placeholder
+    EmailAddressField.setText("");
 
-        // Select phone recovery
-        
-       // Back w to Login
-       LginButton.addActionListener(evt -> {
-          new LoginFram().setVisible(true);
-          this.dispose();
-      });
+    LginButton.addActionListener(evt -> {
+        new LoginFram().setVisible(true);
+        this.dispose();
+    });
     }
 
     /**
@@ -108,7 +106,6 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
         getContentPane().add(SendCodeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 350, 250, 40));
 
         EmailAddressField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        EmailAddressField.setText("Email Address");
         EmailAddressField.addActionListener(this::EmailAddressFieldActionPerformed);
         getContentPane().add(EmailAddressField, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 280, 250, 50));
 
@@ -124,12 +121,19 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void PhoneNumberButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PhoneNumberButtonActionPerformed
-            new Forgetpasswordwithphonenumberfram().setVisible(true);
-            this.dispose();
+        // TODO add your handling code here:
+         Forgetpasswordwithphonenumberfram phone =
+            new Forgetpasswordwithphonenumberfram();
+
+       phone.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_PhoneNumberButtonActionPerformed
 
     private void EmailbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailbuttonActionPerformed
         // TODO add your handling code here:
+         EmailAddressField.setEnabled(true);
+        Emailbutton.setBackground(new java.awt.Color(0, 153, 255));
+         PhoneNumberButton.setBackground(new java.awt.Color(240, 240, 240));
     }//GEN-LAST:event_EmailbuttonActionPerformed
 
     private void EmailAddressFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailAddressFieldActionPerformed
@@ -137,40 +141,55 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
     }//GEN-LAST:event_EmailAddressFieldActionPerformed
 
     private void SendCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SendCodeButtonActionPerformed
-         String email = EmailAddressField.getText().trim();
+        // TODO add your handling code here:
+          String email = EmailAddressField.getText().trim();
 
-         if (!email.matches(
-                 "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+    // Check empty email
+    if (email.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Please enter your email address!");
+        return;
+    }
 
-           JOptionPane.showMessageDialog(
-                this, "Please enter a valid email address!"
-           );
-           return;
-        }
+    // Validate email format
+    if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+        JOptionPane.showMessageDialog(this,
+                "Please enter a valid email address!");
+        return;
+    }
 
-        UserDAO dao = new UserDAO();
+    // Check whether email is registered
+    UserDAO dao = new UserDAO();
 
-        if (!dao.emailExists(email)) {
-          JOptionPane.showMessageDialog(
-              this,
-               "This email is not registered!",
-               "Email Not Found",
-               JOptionPane.ERROR_MESSAGE
-            );
-            return;
-        }
+    if (!dao.emailExists(email)) {
+        JOptionPane.showMessageDialog(this,
+                "This email is not registered!");
+        return;
+    }
 
-        String otp = PasswordResetSession.generateOTP(email);
+    // Generate a new 6-digit OTP
+    String otp = PasswordResetSession.generateEmailOTP(email);
 
-        // DEMO ONLY: Show OTP on screen for testing.
-        JOptionPane.showMessageDialog(
-            this,
-            "Demo OTP: " + otp
-            + "\nThis code expires in 5 minutes."
-        );
+    // Send OTP to the registered email
+    boolean sent = EmailService.sendOTP(email, otp);
 
-         new Verifycodeinemailfram().setVisible(true);
-         this.dispose();
+    if (sent) {
+
+        JOptionPane.showMessageDialog(this,
+                "A 6-digit verification code has been sent to your email."
+                + "\nPlease check your inbox.");
+
+        new Verifycodeinemailfram().setVisible(true);
+        this.dispose();
+
+    } else {
+
+        PasswordResetSession.clear();
+
+        JOptionPane.showMessageDialog(this,
+                "Unable to send the verification code."
+                + "\nPlease check your internet connection and try again.");
+    }
     }//GEN-LAST:event_SendCodeButtonActionPerformed
 
     /**

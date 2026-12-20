@@ -31,7 +31,6 @@ import javax.swing.JOptionPane;
                rememberMe = !rememberMe;
                 tickButton.setText(rememberMe ? "✓" : "");
            });
-           
         }
         
         //initcomponents() comes here
@@ -49,6 +48,7 @@ import javax.swing.JOptionPane;
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel3 = new javax.swing.JLabel();
         loginjLabel1 = new javax.swing.JLabel();
         usernamejLabel1 = new javax.swing.JLabel();
         passwordjLabel2 = new javax.swing.JLabel();
@@ -64,6 +64,8 @@ import javax.swing.JOptionPane;
         forgrtButton1 = new javax.swing.JButton();
         signupButton1 = new javax.swing.JButton();
         PasswordField = new javax.swing.JPasswordField();
+
+        jLabel3.setText("jLabel3");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
@@ -129,7 +131,6 @@ import javax.swing.JOptionPane;
         signupButton1.addActionListener(this::signupButton1ActionPerformed);
         getContentPane().add(signupButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 520, -1, -1));
 
-        PasswordField.setText("PasswordField");
         PasswordField.addActionListener(this::PasswordFieldActionPerformed);
         getContentPane().add(PasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 250, 350, 40));
 
@@ -175,22 +176,26 @@ import javax.swing.JOptionPane;
     }//GEN-LAST:event_loginButtonActionPerformed
 
     private void ContinuewithgoggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ContinuewithgoggleButton1ActionPerformed
-        new ContinuewithGooglefram().setVisible(true);
-        this.dispose();
+        // TODO add your handling code here:
+            new ContinuewithGooglefram().setVisible(true);
+            this.dispose();
     }//GEN-LAST:event_ContinuewithgoggleButton1ActionPerformed
 
     private void forgrtButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_forgrtButton1ActionPerformed
-        new ForgotpasswordwithemailFram().setVisible(true);
-         this.dispose();
+        // TODO add your handling code here:
+      ForgotpasswordwithemailFram forgot = new ForgotpasswordwithemailFram();
+
+       forgot.setVisible(true);
+       this.dispose();
+      
     }//GEN-LAST:event_forgrtButton1ActionPerformed
     // TODO add your handling code here:
 
 
     private void signupButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signupButton1ActionPerformed
-
-         new SingnUpFram().setVisible(true);
+         SingnUpFram signup = new SingnUpFram();
+         signup.setVisible(true);
          this.dispose();
-         
     }//GEN-LAST:event_signupButton1ActionPerformed
 
     private void PasswordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFieldActionPerformed
@@ -230,6 +235,7 @@ import javax.swing.JOptionPane;
     private javax.swing.JButton forgrtButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel lineLabel2;
     private javax.swing.JButton loginButton;
     private javax.swing.JLabel loginjLabel1;

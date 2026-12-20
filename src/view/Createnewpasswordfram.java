@@ -2,7 +2,6 @@ package view;
 import controller.PasswordResetSession;
 import dao.UserDAO;
 import javax.swing.JOptionPane;
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -23,12 +22,11 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
 
-         setDefaultCloseOperation(
-            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
-         );
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-         NewPasswordField.setEchoChar('*');
-        ComformnewPasswordField.setEchoChar('*');
+    NewPasswordField.setEchoChar('*');
+    ComformnewPasswordField.setEchoChar('*');
     }
 
     /**
@@ -53,7 +51,9 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
         UpperandLowercaselettersLabel = new javax.swing.JLabel();
         ResetPasswordButton = new javax.swing.JButton();
         RemembereditBacklabel = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        loginButton1 = new javax.swing.JButton();
+        comformpasswordlabel = new javax.swing.JLabel();
+        newpasswordlabel1 = new javax.swing.JLabel();
 
         jRadioButton1.setText("jRadioButton1");
 
@@ -80,8 +80,8 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
 
         YourcodeisverifiedChooseastrongpasswordyouhavennotusedbeforeLabel.setText("Your code is verified. Choose a strong password you haven’t used before.");
         getContentPane().add(YourcodeisverifiedChooseastrongpasswordyouhavennotusedbeforeLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 180, -1, -1));
-        getContentPane().add(NewPasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 210, 270, 40));
-        getContentPane().add(ComformnewPasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 320, 270, 40));
+        getContentPane().add(NewPasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 220, 270, 40));
+        getContentPane().add(ComformnewPasswordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 360, 270, 40));
 
         Atleast8charactersLabel.setText("At least 8 characters");
         getContentPane().add(Atleast8charactersLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 260, -1, -1));
@@ -97,104 +97,121 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
         ResetPasswordButton.setForeground(new java.awt.Color(255, 255, 255));
         ResetPasswordButton.setText("Reset Password");
         ResetPasswordButton.addActionListener(this::ResetPasswordButtonActionPerformed);
-        getContentPane().add(ResetPasswordButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 380, 270, 50));
+        getContentPane().add(ResetPasswordButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 420, 270, 50));
 
         RemembereditBacklabel.setText("Remembered it? Back to ");
-        getContentPane().add(RemembereditBacklabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 450, -1, -1));
+        getContentPane().add(RemembereditBacklabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 490, -1, -1));
 
-        jButton1.setBackground(new java.awt.Color(204, 204, 204));
-        jButton1.setForeground(new java.awt.Color(51, 153, 255));
-        jButton1.setText("Login");
-        jButton1.setBorder(null);
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 450, 110, 20));
+        loginButton1.setBackground(new java.awt.Color(204, 204, 204));
+        loginButton1.setForeground(new java.awt.Color(51, 153, 255));
+        loginButton1.setText("Login");
+        loginButton1.setBorder(null);
+        loginButton1.addActionListener(this::loginButton1ActionPerformed);
+        getContentPane().add(loginButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 490, 110, 20));
+
+        comformpasswordlabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        comformpasswordlabel.setText("Conform password");
+        getContentPane().add(comformpasswordlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 340, -1, -1));
+
+        newpasswordlabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        newpasswordlabel1.setText("New password");
+        getContentPane().add(newpasswordlabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 200, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void ResetPasswordButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetPasswordButtonActionPerformed
-          if (!PasswordResetSession.isVerified()) {
-        JOptionPane.showMessageDialog(
-            this,
-            "Please verify your OTP first!"
-        );
+        // TODO add your handling code here:
+         // Check OTP verification
+    if (!PasswordResetSession.isVerified()) {
+        JOptionPane.showMessageDialog(this,
+                "Please verify your OTP first!");
         return;
     }
 
-    String password =
+    // Get user information
+    String email = PasswordResetSession.getEmail();
+    String phone = PasswordResetSession.getPhone();
+
+    if (email == null && phone == null) {
+        JOptionPane.showMessageDialog(this,
+                "User information not found!");
+        return;
+    }
+
+    // Get passwords
+    String newPassword =
             new String(NewPasswordField.getPassword());
 
     String confirmPassword =
             new String(ComformnewPasswordField.getPassword());
 
-    if (password.isEmpty() || confirmPassword.isEmpty()) {
-        JOptionPane.showMessageDialog(
-            this,
-            "Please fill in both password fields!"
-        );
+    // Check empty fields
+    if (newPassword.isEmpty() || confirmPassword.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Please fill in both password fields!");
         return;
     }
 
-    if (password.length() < 8
-            || !password.matches(".*[A-Z].*")
-            || !password.matches(".*[a-z].*")
-            || !password.matches(".*[0-9].*")) {
+    // Validate password strength
+    if (!newPassword.matches(
+            "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$")) {
 
-        JOptionPane.showMessageDialog(
-            this,
-            "Password must have at least 8 characters, "
-            + "one uppercase letter, one lowercase letter "
-            + "and one number."
-        );
+        JOptionPane.showMessageDialog(this,
+                "Password must contain:\n"
+                + "- At least 8 characters\n"
+                + "- One uppercase letter\n"
+                + "- One lowercase letter\n"
+                + "- At least one number");
         return;
     }
 
-    if (!password.equals(confirmPassword)) {
-        JOptionPane.showMessageDialog(
-            this,
-            "Passwords do not match!"
-        );
-        return;
-    }
-
-    String email = PasswordResetSession.getEmail();
-
-    if (email == null) {
-        JOptionPane.showMessageDialog(
-            this,
-            "Your password reset session has expired."
-        );
+    // Check password confirmation
+    if (!newPassword.equals(confirmPassword)) {
+        JOptionPane.showMessageDialog(this,
+                "Passwords do not match!");
         return;
     }
 
     UserDAO dao = new UserDAO();
 
-    if (dao.updatePassword(email, password)) {
+    // Prevent reuse of old passwords
+    if (dao.isPasswordPreviouslyUsed(
+            email, phone, newPassword)) {
+
+        JOptionPane.showMessageDialog(this,
+                "You cannot reuse your current or previous password!");
+        return;
+    }
+
+    // Update password in MySQL
+    boolean updated =
+            dao.updatePassword(email, phone, newPassword);
+
+    if (updated) {
 
         PasswordResetSession.clear();
 
-        JOptionPane.showMessageDialog(
-            this,
-            "Password reset successfully! Please login."
-        );
+        JOptionPane.showMessageDialog(this,
+                "Password changed successfully!");
 
         new LoginFram().setVisible(true);
         this.dispose();
 
     } else {
-        JOptionPane.showMessageDialog(
-            this,
-            "Password update failed. Please try again."
-        );
-     }
+
+        JOptionPane.showMessageDialog(this,
+                "Password update failed. Please try again!");
+    }
     }//GEN-LAST:event_ResetPasswordButtonActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-            PasswordResetSession.clear();
+    private void loginButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButton1ActionPerformed
+        // TODO add your handling code here:
+           PasswordResetSession.clear();
 
-          new LoginFram().setVisible(true);
-           this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    new LoginFram().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_loginButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -232,9 +249,11 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
     private javax.swing.JLabel ShopSmarterLiveBetterLabel;
     private javax.swing.JLabel UpperandLowercaselettersLabel;
     private javax.swing.JLabel YourcodeisverifiedChooseastrongpasswordyouhavennotusedbeforeLabel;
+    private javax.swing.JLabel comformpasswordlabel;
     private javax.swing.JPanel headPanel;
-    private javax.swing.JButton jButton1;
     private javax.swing.JRadioButton jRadioButton1;
+    private javax.swing.JButton loginButton1;
     private javax.swing.JLabel logoLabel;
+    private javax.swing.JLabel newpasswordlabel1;
     // End of variables declaration//GEN-END:variables
 }

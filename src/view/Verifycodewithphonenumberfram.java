@@ -5,6 +5,16 @@
 package view;
 import controller.PasswordResetSession;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.text.AbstractDocument;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.DocumentFilter;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+
 /**
  *
  * @author ASUS
@@ -18,22 +28,20 @@ public class Verifycodewithphonenumberfram extends javax.swing.JFrame {
      */
     public Verifycodewithphonenumberfram() {
         initComponents();
-     
-
+        setupOTPFields();
     setLocationRelativeTo(null);
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-    
 
     String phone = PasswordResetSession.getPhone();
 
     if (phone != null) {
         Wesenta6digitcodeto_Email_EnteritbelowtocontinueLabel.setText(
-            "We sent a 6-digit code to " + phone + ". Enter it below to continue."
+                "We sent a 6-digit code to " + phone
+                + ". Enter it below to continue."
         );
     }
 
     ChangePhonenumberButton.addActionListener(evt -> {
-        PasswordResetSession.clear();
         new Forgetpasswordwithphonenumberfram().setVisible(true);
         this.dispose();
     });
@@ -42,7 +50,7 @@ public class Verifycodewithphonenumberfram extends javax.swing.JFrame {
         PasswordResetSession.clear();
         new LoginFram().setVisible(true);
         this.dispose();
-     });     
+    });
     }
 
     /**
@@ -175,7 +183,8 @@ public class Verifycodewithphonenumberfram extends javax.swing.JFrame {
     }//GEN-LAST:event_code4FieldActionPerformed
 
     private void VerifyCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VerifyCodeButtonActionPerformed
-            String enteredOTP =
+        // TODO add your handling code here:
+          String enteredOTP =
             code1Field.getText().trim()
             + code2Field.getText().trim()
             + code3Field.getText().trim()
@@ -183,46 +192,41 @@ public class Verifycodewithphonenumberfram extends javax.swing.JFrame {
             + code5Field.getText().trim()
             + code6Field.getText().trim();
 
-      if (!enteredOTP.matches("[0-9]{6}")) {
+    if (!enteredOTP.matches("[0-9]{6}")) {
         JOptionPane.showMessageDialog(this,
-                "Please enter all 6 digits.");
+                "Please enter all 6 digits!");
         return;
-     }
+    }
 
-      if (PasswordResetSession.verifyOTP(enteredOTP)) {
+    if (PasswordResetSession.verifyOTP(enteredOTP)) {
+
         JOptionPane.showMessageDialog(this,
-                "Phone number verified successfully!");
+                "OTP verified successfully!");
 
         new Createnewpasswordfram().setVisible(true);
         this.dispose();
 
-      } else {
+    } else {
         JOptionPane.showMessageDialog(this,
                 "Invalid or expired OTP. Please try again.");
-        clearCodeFields();
-       }
-
+    }
     }//GEN-LAST:event_VerifyCodeButtonActionPerformed
 
     private void ResendcodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResendcodeButtonActionPerformed
-                  String phone = PasswordResetSession.getPhone();
-        String email = PasswordResetSession.getEmail();
+        // TODO add your handling code here:
+          String phone = PasswordResetSession.getPhone();
 
-     if (phone == null || email == null) {
+    if (phone == null) {
         JOptionPane.showMessageDialog(this,
-                "Your phone recovery session has expired.");
-        new Forgetpasswordwithphonenumberfram().setVisible(true);
-        this.dispose();
+                "Please enter your phone number again.");
         return;
-      }
+    }
 
-     String newOTP = PasswordResetSession.generatePhoneOTP(phone, email);
+    String otp = PasswordResetSession.generatePhoneOTP(phone);
 
-      JOptionPane.showMessageDialog(this,
-            "Demo OTP: " + newOTP
+    JOptionPane.showMessageDialog(this,
+            "Your new demo OTP is: " + otp
             + "\nThis code expires in 5 minutes.");
-
-       clearCodeFields();
     }//GEN-LAST:event_ResendcodeButtonActionPerformed
 
     /**
@@ -274,13 +278,95 @@ public class Verifycodewithphonenumberfram extends javax.swing.JFrame {
     private javax.swing.JLabel logoLabel;
     // End of variables declaration//GEN-END:variables
 
-    private void clearCodeFields() {
-    code1Field.setText("");
-    code2Field.setText("");
-    code3Field.setText("");
-    code4Field.setText("");
-    code5Field.setText("");
-    code6Field.setText("");
-   }
+
+private void setupOTPFields() {
+
+    JTextField[] fields = {
+        code1Field,
+        code2Field,
+        code3Field,
+        code4Field,
+        code5Field,
+        code6Field
+    };
+
+    for (int i = 0; i < fields.length; i++) {
+
+        final int index = i;
+        JTextField field = fields[i];
+
+        // Allow only one digit in each box
+        ((AbstractDocument) field.getDocument())
+                .setDocumentFilter(new DocumentFilter() {
+
+            @Override
+            public void insertString(FilterBypass fb, int offset,
+                    String text, AttributeSet attr)
+                    throws BadLocationException {
+
+                if (text != null && text.matches("[0-9]")
+                        && fb.getDocument().getLength() == 0) {
+
+                    fb.insertString(offset, text, attr);
+                }
+            }
+
+            @Override
+            public void replace(FilterBypass fb, int offset,
+                    int length, String text, AttributeSet attr)
+                    throws BadLocationException {
+
+                if (text == null || text.isEmpty()) {
+                    fb.replace(offset, length, text, attr);
+                    return;
+                }
+
+                if (text.matches("[0-9]")
+                        && (fb.getDocument().getLength() - length) == 0) {
+
+                    fb.replace(offset, length, text, attr);
+                }
+            }
+        });
+
+        // Select existing digit when clicking a box
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                field.selectAll();
+            }
+        });
+
+        field.addKeyListener(new KeyAdapter() {
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+
+                // Move to next box automatically
+                if (field.getText().length() == 1
+                        && index < fields.length - 1) {
+
+                    fields[index + 1].requestFocusInWindow();
+                }
+            }
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+
+                // Backspace moves to previous box if empty
+                if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE
+                        && field.getText().isEmpty()
+                        && index > 0) {
+
+                    fields[index - 1].requestFocusInWindow();
+                }
+            }
+        });
+    }
+
+    // Start typing in the first box
+    code1Field.requestFocusInWindow();
+}
+
 
 }

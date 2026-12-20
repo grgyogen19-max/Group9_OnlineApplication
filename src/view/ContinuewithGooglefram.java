@@ -3,9 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
 import javax.swing.JOptionPane;
-
+import javax.swing.JTextField;
+import dao.UserDAO;
 /**
  *
  * @author ASUS
@@ -13,38 +13,97 @@ import javax.swing.JOptionPane;
 public class ContinuewithGooglefram extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ContinuewithGooglefram.class.getName());
-
+    private JTextField anotherEmailField = new JTextField();
     /**
      * Creates new form ContinuewithGooglefram
      */
     public ContinuewithGooglefram() {
         initComponents();
-        setLocationRelativeTo(null);
+         
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-       
-            setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE); 
-        
+    // Create the email input field
+    anotherEmailField.setFont(
+            new java.awt.Font("Segoe UI", 0, 16));
 
-       // Back to Login
-       LoginButton.addActionListener(evt -> {
-         new LoginFram().setVisible(true);
-          this.dispose();
-        });
-       // Select another account
-        UseanotheraccountButton.addActionListener(evt -> {
-              JOptionPane.showMessageDialog(
-                this,
-                "Real Google account selection requires Google OAuth login."
-               );
-         });
+    anotherEmailField.setBorder(
+            javax.swing.BorderFactory.createLineBorder(
+                    new java.awt.Color(0, 102, 255), 2));
 
-        // Continue with selected account
-         ContinueButton.addActionListener(evt -> {
-             JOptionPane.showMessageDialog(
-              this,
-              "Google authentication is not configured yet."
-            );
-        });
+    anotherEmailField.setText("");
+
+    getContentPane().add(
+            anotherEmailField,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    230, 230, 280, 50));
+
+    anotherEmailField.setVisible(false);
+
+    // Hide empty email labels
+    autogenerteemailLabel1.setVisible(false);
+    autogenerteemailLabel2.setVisible(false);
+
+    // USE ANOTHER ACCOUNT BUTTON
+    UseanotheraccountButton.addActionListener(evt -> {
+
+        anotherEmailField.setVisible(true);
+        anotherEmailField.requestFocusInWindow();
+
+        anotherEmailField.setToolTipText(
+                "Enter your email address");
+
+        UseanotheraccountButton.setText("Enter another email");
+    });
+
+    // CONTINUE BUTTON
+    ContinueButton.addActionListener(evt -> {
+
+        String email = anotherEmailField.getText().trim();
+
+        if (email.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter your email address.");
+            anotherEmailField.requestFocusInWindow();
+            return;
+        }
+
+        if (!email.matches(
+                "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid email address.");
+            return;
+        }
+
+        // Check whether this email is registered
+        UserDAO dao = new UserDAO();
+
+        if (dao.emailExists(email)) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Email found! Please log in to your Nexacart account.");
+
+            new LoginFram().setVisible(true);
+            this.dispose();
+
+        } else {
+
+            JOptionPane.showMessageDialog(this,
+                    "This email is not registered. Please create a Nexacart account.");
+
+            new SingnUpFram().setVisible(true);
+            this.dispose();
+        }
+    });
+
+    // LOGIN BUTTON
+    LoginButton.addActionListener(evt -> {
+
+        new LoginFram().setVisible(true);
+        this.dispose();
+    });
     }
 
     /**
@@ -57,12 +116,6 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
     private void initComponents() {
 
         ChooseanaccountLabel = new javax.swing.JLabel();
-        EmailselectPanel = new javax.swing.JPanel();
-        userLabel = new javax.swing.JLabel();
-        emailLabel = new javax.swing.JLabel();
-        EmailselectPanel1 = new javax.swing.JPanel();
-        userLabel1 = new javax.swing.JLabel();
-        emailLabel1 = new javax.swing.JLabel();
         UseanotheraccountButton = new javax.swing.JButton();
         ContinueButton = new javax.swing.JButton();
         ReadprivacyLabel = new javax.swing.JLabel();
@@ -70,6 +123,9 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
         ToContinueGooglewillshareyournameLabel = new javax.swing.JLabel();
         preferemailLabel = new javax.swing.JLabel();
         LoginButton = new javax.swing.JButton();
+        autogenratiopnuseremailLabel = new javax.swing.JLabel();
+        autogenerteemailLabel1 = new javax.swing.JLabel();
+        autogenerteemailLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(780, 680));
@@ -77,99 +133,46 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
 
         ChooseanaccountLabel.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         ChooseanaccountLabel.setText("Choose an account");
-        getContentPane().add(ChooseanaccountLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 60, -1, -1));
-
-        EmailselectPanel.setBackground(new java.awt.Color(255, 255, 255));
-        EmailselectPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-        userLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        userLabel.setText("User");
-
-        emailLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        emailLabel.setText("a***@gmail.com");
-
-        javax.swing.GroupLayout EmailselectPanelLayout = new javax.swing.GroupLayout(EmailselectPanel);
-        EmailselectPanel.setLayout(EmailselectPanelLayout);
-        EmailselectPanelLayout.setHorizontalGroup(
-            EmailselectPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(EmailselectPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(EmailselectPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(userLabel)
-                    .addComponent(emailLabel))
-                .addContainerGap(164, Short.MAX_VALUE))
-        );
-        EmailselectPanelLayout.setVerticalGroup(
-            EmailselectPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(EmailselectPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(userLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(emailLabel)
-                .addContainerGap(14, Short.MAX_VALUE))
-        );
-
-        getContentPane().add(EmailselectPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 210, 280, 70));
-
-        EmailselectPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        EmailselectPanel1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-        userLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        userLabel1.setText("User");
-
-        emailLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        emailLabel1.setText("a***@gmail.com");
-
-        javax.swing.GroupLayout EmailselectPanel1Layout = new javax.swing.GroupLayout(EmailselectPanel1);
-        EmailselectPanel1.setLayout(EmailselectPanel1Layout);
-        EmailselectPanel1Layout.setHorizontalGroup(
-            EmailselectPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(EmailselectPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(EmailselectPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(userLabel1)
-                    .addComponent(emailLabel1))
-                .addContainerGap(164, Short.MAX_VALUE))
-        );
-        EmailselectPanel1Layout.setVerticalGroup(
-            EmailselectPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(EmailselectPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(userLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(emailLabel1)
-                .addContainerGap(14, Short.MAX_VALUE))
-        );
-
-        getContentPane().add(EmailselectPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 280, 70));
+        getContentPane().add(ChooseanaccountLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 90, -1, -1));
 
         UseanotheraccountButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         UseanotheraccountButton.setText("Use another account");
         UseanotheraccountButton.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 102, 255), 3));
-        getContentPane().add(UseanotheraccountButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 300, 280, 40));
+        getContentPane().add(UseanotheraccountButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 290, 280, 40));
 
         ContinueButton.setBackground(new java.awt.Color(0, 153, 255));
         ContinueButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         ContinueButton.setForeground(new java.awt.Color(255, 255, 255));
         ContinueButton.setText("Continue");
-        getContentPane().add(ContinueButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 360, 280, 40));
+        getContentPane().add(ContinueButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 350, 280, 40));
 
         ReadprivacyLabel.setText(" Read our privacy policy and Terms of service ");
-        getContentPane().add(ReadprivacyLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 440, -1, 30));
+        getContentPane().add(ReadprivacyLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 440, -1, 30));
 
         emaladressLabel.setText("email address  and profile picture with Nexacart.");
-        getContentPane().add(emaladressLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 430, -1, -1));
+        getContentPane().add(emaladressLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 420, -1, -1));
 
         ToContinueGooglewillshareyournameLabel.setText("To Continue Google will share your name");
-        getContentPane().add(ToContinueGooglewillshareyournameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 410, 230, -1));
+        getContentPane().add(ToContinueGooglewillshareyournameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 400, 230, -1));
 
         preferemailLabel.setText("Prefer email? Back to ");
-        getContentPane().add(preferemailLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 510, -1, 30));
+        getContentPane().add(preferemailLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 480, -1, 30));
 
         LoginButton.setBackground(new java.awt.Color(204, 204, 204));
         LoginButton.setForeground(new java.awt.Color(0, 153, 255));
         LoginButton.setText("Login");
-        getContentPane().add(LoginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 510, 130, -1));
+        getContentPane().add(LoginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 480, 130, -1));
+        getContentPane().add(autogenratiopnuseremailLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, -1, -1));
+
+        autogenerteemailLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        autogenerteemailLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        autogenerteemailLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        getContentPane().add(autogenerteemailLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 230, 280, 50));
+
+        autogenerteemailLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        autogenerteemailLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        autogenerteemailLabel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        getContentPane().add(autogenerteemailLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 160, 280, 50));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -202,17 +205,14 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel ChooseanaccountLabel;
     private javax.swing.JButton ContinueButton;
-    private javax.swing.JPanel EmailselectPanel;
-    private javax.swing.JPanel EmailselectPanel1;
     private javax.swing.JButton LoginButton;
     private javax.swing.JLabel ReadprivacyLabel;
     private javax.swing.JLabel ToContinueGooglewillshareyournameLabel;
     private javax.swing.JButton UseanotheraccountButton;
-    private javax.swing.JLabel emailLabel;
-    private javax.swing.JLabel emailLabel1;
+    private javax.swing.JLabel autogenerteemailLabel1;
+    private javax.swing.JLabel autogenerteemailLabel2;
+    private javax.swing.JLabel autogenratiopnuseremailLabel;
     private javax.swing.JLabel emaladressLabel;
     private javax.swing.JLabel preferemailLabel;
-    private javax.swing.JLabel userLabel;
-    private javax.swing.JLabel userLabel1;
     // End of variables declaration//GEN-END:variables
 }
