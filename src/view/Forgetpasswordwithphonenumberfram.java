@@ -3,15 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import controller.PasswordResetSession;
-import dao.UserDAO;
-import javax.swing.JOptionPane;
+import controller.ForgotPasswordPhoneController;
+
 /**
  *
  * @author ASUS
  */
 public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
-    
+    private ForgotPasswordPhoneController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Forgetpasswordwithphonenumberfram.class.getName());
 
     /**
@@ -19,15 +18,13 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
      */
     public Forgetpasswordwithphonenumberfram() {
         initComponents();
+        controller = new ForgotPasswordPhoneController(this);
           setLocationRelativeTo(null);
          setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        LginButton.addActionListener(evt -> {
-              new LoginFram().setVisible(true);
-              this.dispose();
-         });
+       
         phonenumberField.setText("+977 ");
-        phonenumberField.setEditable(false);
+        phonenumberField.setEditable(true);
     }
 
     /**
@@ -123,44 +120,12 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
 
     private void EmailbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailbuttonActionPerformed
         // TODO add your handling code here:
-          new ForgotpasswordwithemailFram().setVisible(true);
-         this.dispose();
+        
     }//GEN-LAST:event_EmailbuttonActionPerformed
 
     private void SendCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SendCodeButtonActionPerformed
         // TODO add your handling code here:
         // Get phone number and remove Nepal's +977 prefix
-    String phone = phonenumberField.getText()
-            .replace("+977", "")
-            .replaceAll("[^0-9]", "")
-            .trim();
-
-    // Validate 10-digit phone number
-    if (!phone.matches("[0-9]{10}")) {
-        JOptionPane.showMessageDialog(this,
-                "Please enter a valid 10-digit Nepal phone number!");
-        return;
-    }
-
-    // Check whether phone number is registered
-    UserDAO dao = new UserDAO();
-
-    if (!dao.phoneExists(phone)) {
-        JOptionPane.showMessageDialog(this,
-                "This phone number is not registered!");
-        return;
-    }
-
-    // Generate demo OTP
-    String otp = PasswordResetSession.generatePhoneOTP(phone);
-
-    JOptionPane.showMessageDialog(this,
-            "Your demo OTP is: " + otp
-            + "\nThis code expires in 5 minutes.");
-
-    // Open verification page
-    new Verifycodewithphonenumberfram().setVisible(true);
-    this.dispose();
 
     }//GEN-LAST:event_SendCodeButtonActionPerformed
 
@@ -207,4 +172,23 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
     private javax.swing.JTextField phonenumberField;
     private javax.swing.JLabel we_llsendyoua6digitcodetoresetyourpasswordLabel;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JTextField getPhoneNumberField() {
+    return phonenumberField;
+}
+
+public javax.swing.JButton getLoginButton() {
+    return LginButton;
+}
+
+public javax.swing.JButton getEmailButton() {
+    return Emailbutton;
+}
+
+public javax.swing.JButton getPhoneNumberButton() {
+    return PhoneNumberButton;
+}
+
+public javax.swing.JButton getSendCodeButton() {
+    return SendCodeButton;
+}
 }

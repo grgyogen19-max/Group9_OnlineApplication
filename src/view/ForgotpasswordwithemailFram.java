@@ -3,16 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import controller.PasswordResetSession;
-import dao.UserDAO;
-import javax.swing.JOptionPane;
-import controller.EmailService;
+import controller.ForgotPasswordEmailController;
+
 /**
  *
  * @author ASUS
  */
 public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
-    
+    private ForgotPasswordEmailController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ForgotpasswordwithemailFram.class.getName());
 
     /**
@@ -20,16 +18,12 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
      */
     public ForgotpasswordwithemailFram() {
         initComponents();
+        controller = new ForgotPasswordEmailController(this);
            setLocationRelativeTo(null);
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
     // Clear the sample placeholder
     EmailAddressField.setText("");
-
-    LginButton.addActionListener(evt -> {
-        new LoginFram().setVisible(true);
-        this.dispose();
-    });
     }
 
     /**
@@ -121,19 +115,11 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void PhoneNumberButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PhoneNumberButtonActionPerformed
-        // TODO add your handling code here:
-         Forgetpasswordwithphonenumberfram phone =
-            new Forgetpasswordwithphonenumberfram();
-
-       phone.setVisible(true);
-        this.dispose();
+       
     }//GEN-LAST:event_PhoneNumberButtonActionPerformed
 
     private void EmailbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailbuttonActionPerformed
         // TODO add your handling code here:
-         EmailAddressField.setEnabled(true);
-        Emailbutton.setBackground(new java.awt.Color(0, 153, 255));
-         PhoneNumberButton.setBackground(new java.awt.Color(240, 240, 240));
     }//GEN-LAST:event_EmailbuttonActionPerformed
 
     private void EmailAddressFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailAddressFieldActionPerformed
@@ -142,54 +128,7 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
 
     private void SendCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SendCodeButtonActionPerformed
         // TODO add your handling code here:
-          String email = EmailAddressField.getText().trim();
-
-    // Check empty email
-    if (email.isEmpty()) {
-        JOptionPane.showMessageDialog(this,
-                "Please enter your email address!");
-        return;
-    }
-
-    // Validate email format
-    if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-        JOptionPane.showMessageDialog(this,
-                "Please enter a valid email address!");
-        return;
-    }
-
-    // Check whether email is registered
-    UserDAO dao = new UserDAO();
-
-    if (!dao.emailExists(email)) {
-        JOptionPane.showMessageDialog(this,
-                "This email is not registered!");
-        return;
-    }
-
-    // Generate a new 6-digit OTP
-    String otp = PasswordResetSession.generateEmailOTP(email);
-
-    // Send OTP to the registered email
-    boolean sent = EmailService.sendOTP(email, otp);
-
-    if (sent) {
-
-        JOptionPane.showMessageDialog(this,
-                "A 6-digit verification code has been sent to your email."
-                + "\nPlease check your inbox.");
-
-        new Verifycodeinemailfram().setVisible(true);
-        this.dispose();
-
-    } else {
-
-        PasswordResetSession.clear();
-
-        JOptionPane.showMessageDialog(this,
-                "Unable to send the verification code."
-                + "\nPlease check your internet connection and try again.");
-    }
+         
     }//GEN-LAST:event_SendCodeButtonActionPerformed
 
     /**
@@ -231,4 +170,25 @@ public class ForgotpasswordwithemailFram extends javax.swing.JFrame {
     private javax.swing.JLabel logoLabel;
     private javax.swing.JLabel we_llsendyoua6digitcodetoresetyourpasswordLabel;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JTextField getEmailAddressField() {
+    return EmailAddressField;
+}
+
+public javax.swing.JButton getLoginButton() {
+    return LginButton;
+}
+
+public javax.swing.JButton getPhoneNumberButton() {
+    return PhoneNumberButton;
+}
+
+public javax.swing.JButton getEmailButton() {
+    return Emailbutton;
+}
+
+public javax.swing.JButton getSendCodeButton() {
+    return SendCodeButton;
+}
+
+
 }

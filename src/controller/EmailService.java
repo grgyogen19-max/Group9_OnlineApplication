@@ -2,35 +2,56 @@
 package controller;
 
 import java.util.Properties;
-import jakarta.mail.*;
-import jakarta.mail.internet.*;
-import jakarta.mail.Session;
-import jakarta.mail.Message;
-import jakarta.mail.Transport;
-import jakarta.mail.Authenticator;
-import jakarta.mail.PasswordAuthentication;
-import jakarta.mail.MessagingException;
 
-import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.Authenticator;
+import jakarta.mail.Message;
+import jakarta.mail.MessagingException;
+import jakarta.mail.PasswordAuthentication;
+import jakarta.mail.Session;
+import jakarta.mail.Transport;
+
 import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeMessage;
 
 public class EmailService {
 
-    // Replace with your sender Gmail address
     private static final String SENDER_EMAIL =
             "onlineshoppingnexcart@gmail.com";
 
-    // Read the App Password from an environment variable
     private static final String APP_PASSWORD =
             System.getenv("NEXACART_GMAIL_APP_PASSWORD");
 
-    public static boolean sendOTP(String recipientEmail, String otp) {
+    // SEND OTP EMAIL
+    public static boolean sendOTP(
+            String recipientEmail,
+            String otp) {
 
-        if (APP_PASSWORD == null || APP_PASSWORD.isEmpty()) {
-            System.out.println("Gmail App Password is not configured.");
+        // CHECK EMAIL
+        if (recipientEmail == null
+                || recipientEmail.trim().isEmpty()) {
+
+            System.out.println("Recipient email is empty.");
             return false;
         }
 
+        // CHECK OTP
+        if (otp == null || !otp.matches("[0-9]{6}")) {
+
+            System.out.println("Invalid OTP.");
+            return false;
+        }
+
+        // CHECK GMAIL APP PASSWORD
+        if (APP_PASSWORD == null || APP_PASSWORD.isEmpty()) {
+
+            System.out.println(
+                    "Gmail App Password is not configured."
+            );
+
+            return false;
+        }
+
+        // SMTP CONFIGURATION
         Properties properties = new Properties();
 
         properties.put("mail.smtp.auth", "true");
@@ -38,27 +59,41 @@ public class EmailService {
         properties.put("mail.smtp.host", "smtp.gmail.com");
         properties.put("mail.smtp.port", "587");
 
+        // CREATE EMAIL SESSION
         Session session = Session.getInstance(
                 properties,
                 new Authenticator() {
+
                     @Override
-                    protected PasswordAuthentication getPasswordAuthentication() {
+                    protected PasswordAuthentication
+                            getPasswordAuthentication() {
+
                         return new PasswordAuthentication(
-                                SENDER_EMAIL, APP_PASSWORD);
+                                SENDER_EMAIL,
+                                APP_PASSWORD
+                        );
                     }
                 }
         );
 
         try {
+
             Message message = new MimeMessage(session);
 
-            message.setFrom(new InternetAddress(SENDER_EMAIL));
-            message.setRecipients(
-                    Message.RecipientType.TO,
-                    InternetAddress.parse(recipientEmail)
+            message.setFrom(
+                    new InternetAddress(SENDER_EMAIL)
             );
 
-            message.setSubject("NexaCart - Password Reset OTP");
+            message.setRecipients(
+                    Message.RecipientType.TO,
+                    InternetAddress.parse(
+                            recipientEmail.trim()
+                    )
+            );
+
+            message.setSubject(
+                    "NexaCart - Password Reset OTP"
+            );
 
             message.setText(
                     "Hello,\n\n"
@@ -72,12 +107,19 @@ public class EmailService {
 
             Transport.send(message);
 
-            System.out.println("OTP email sent successfully!");
+            System.out.println(
+                    "OTP email sent successfully!"
+            );
+
             return true;
 
         } catch (MessagingException e) {
-            System.out.println("Email sending failed: "
-                    + e.getMessage());
+
+            System.out.println(
+                    "Email sending failed: "
+                    + e.getMessage()
+            );
+
             return false;
         }
     }
