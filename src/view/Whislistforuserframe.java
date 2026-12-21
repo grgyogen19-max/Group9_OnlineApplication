@@ -59,7 +59,7 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         MywishlistPanel4 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(850, 750));
+        setPreferredSize(new java.awt.Dimension(830, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
