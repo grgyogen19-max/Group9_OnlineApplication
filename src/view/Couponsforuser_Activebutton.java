@@ -51,6 +51,7 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         ActiveButton = new javax.swing.JButton();
         UsedButton = new javax.swing.JButton();
         ExpiredButton = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(830, 730));
@@ -182,6 +183,9 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         ExpiredButton.setText("Expired");
         couponpagePanel.add(ExpiredButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 60, 170, 35));
 
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        couponpagePanel.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 170, 150, 150));
+
         getContentPane().add(couponpagePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
 
         pack();
@@ -266,6 +270,7 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JLabel mainLabel;
     private javax.swing.JButton notificationButton1;
