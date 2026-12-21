@@ -36,6 +36,16 @@ public class PaymentsforUser extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         PaymentLabel = new javax.swing.JLabel();
         promoLabel1 = new javax.swing.JLabel();
+        selectesewaButton1 = new javax.swing.JButton();
+        esewaPanel1 = new javax.swing.JPanel();
+        logoesewaLabel1 = new javax.swing.JLabel();
+        eSewaLabel1 = new javax.swing.JLabel();
+        promoofesewaLabel1 = new javax.swing.JLabel();
+        khaltiPanel1 = new javax.swing.JPanel();
+        selectkhaltiButton1 = new javax.swing.JButton();
+        khaltilogoLabel1 = new javax.swing.JLabel();
+        KhaltiLabel1 = new javax.swing.JLabel();
+        KhaltipromoLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -70,6 +80,39 @@ public class PaymentsforUser extends javax.swing.JFrame {
         promoLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         promoLabel1.setText("Choose a payment method");
         getContentPane().add(promoLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, -1, 20));
+        getContentPane().add(selectesewaButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 25, 25));
+
+        esewaPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        esewaPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        logoesewaLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/esewa_40x40.png"))); // NOI18N
+        logoesewaLabel1.setText("jLabel1");
+        esewaPanel1.add(logoesewaLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 40, -1));
+
+        eSewaLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        eSewaLabel1.setText("Esewa");
+        esewaPanel1.add(eSewaLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 10, 80, -1));
+
+        promoofesewaLabel1.setText("Pay with your eSewa wallet");
+        esewaPanel1.add(promoofesewaLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 40, -1, -1));
+
+        getContentPane().add(esewaPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 430, 70));
+
+        khaltiPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        khaltiPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        khaltiPanel1.add(selectkhaltiButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 25, 25));
+
+        khaltilogoLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/khalti_40x40.png"))); // NOI18N
+        khaltiPanel1.add(khaltilogoLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, -1, -1));
+
+        KhaltiLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        KhaltiLabel1.setText("Khalti");
+        khaltiPanel1.add(KhaltiLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 10, -1, -1));
+
+        KhaltipromoLabel1.setText("Pay with your Khalti wallet");
+        khaltiPanel1.add(KhaltipromoLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 30, -1, 20));
+
+        getContentPane().add(khaltiPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, 430, 70));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -113,12 +156,22 @@ public class PaymentsforUser extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JLabel KhaltiLabel1;
+    private javax.swing.JLabel KhaltipromoLabel1;
     private javax.swing.JLabel PaymentLabel;
+    private javax.swing.JLabel eSewaLabel1;
+    private javax.swing.JPanel esewaPanel1;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel khaltiPanel1;
+    private javax.swing.JLabel khaltilogoLabel1;
     private javax.swing.JLabel logoLabel4;
+    private javax.swing.JLabel logoesewaLabel1;
     private javax.swing.JButton notificationButton1;
     private javax.swing.JLabel promoLabel1;
+    private javax.swing.JLabel promoofesewaLabel1;
+    private javax.swing.JButton selectesewaButton1;
+    private javax.swing.JButton selectkhaltiButton1;
     // End of variables declaration//GEN-END:variables
 }
