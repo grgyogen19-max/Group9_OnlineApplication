@@ -35,6 +35,9 @@ public class ConfirmforUser extends javax.swing.JFrame {
         AccountButton1 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        OrderconfirmedLabel2 = new javax.swing.JLabel();
+        promoLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -63,8 +66,19 @@ public class ConfirmforUser extends javax.swing.JFrame {
 
         getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
 
+        jPanel1.setBackground(new java.awt.Color(206, 224, 242));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 80, 440, 600));
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 180, 440, 490));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/confirm_icon_70x70.png"))); // NOI18N
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 70, -1, -1));
+
+        OrderconfirmedLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        OrderconfirmedLabel2.setText("Order confirmed!");
+        getContentPane().add(OrderconfirmedLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 130, -1, -1));
+
+        promoLabel2.setText("Thank you for shopping with NexaCart. A confirmation has been sent to your email.");
+        getContentPane().add(promoLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 160, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -108,11 +122,14 @@ public class ConfirmforUser extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JLabel OrderconfirmedLabel2;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JLabel promoLabel2;
     // End of variables declaration//GEN-END:variables
 }
