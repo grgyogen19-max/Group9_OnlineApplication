@@ -46,7 +46,7 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         Profilebutton1 = new javax.swing.JButton();
         Settingsbutton1 = new javax.swing.JButton();
         Logoutbutton1 = new javax.swing.JButton();
-        whishlistScrollPane1 = new javax.swing.JScrollPane();
+        whishlistPane1 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(780, 680));
@@ -73,9 +73,9 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
         headPanel4.add(notificationButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(622, 8, 38, 32));
 
-        AccountButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of account.jpeg"))); // NOI18N
+        AccountButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
         AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
-        headPanel4.add(AccountButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(722, 4, 58, 56));
+        headPanel4.add(AccountButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 10, 35, 35));
 
         jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
         jButton3.addActionListener(this::jButton3ActionPerformed);
@@ -133,7 +133,7 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         sidepanel1.add(Couponsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 194, 150, 39));
 
         Profilebutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Profilebutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of account.jpeg"))); // NOI18N
+        Profilebutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
         Profilebutton1.setText("Profile");
         Profilebutton1.setBorder(null);
         Profilebutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -156,7 +156,21 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
 
         getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 639));
-        getContentPane().add(whishlistScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
+
+        whishlistPane1.setBackground(new java.awt.Color(180, 211, 242));
+
+        javax.swing.GroupLayout whishlistPane1Layout = new javax.swing.GroupLayout(whishlistPane1);
+        whishlistPane1.setLayout(whishlistPane1Layout);
+        whishlistPane1Layout.setHorizontalGroup(
+            whishlistPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 650, Short.MAX_VALUE)
+        );
+        whishlistPane1Layout.setVerticalGroup(
+            whishlistPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 640, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(whishlistPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -237,6 +251,6 @@ public class Whislistforuserframe extends javax.swing.JFrame {
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
-    private javax.swing.JScrollPane whishlistScrollPane1;
+    private javax.swing.JPanel whishlistPane1;
     // End of variables declaration//GEN-END:variables
 }
