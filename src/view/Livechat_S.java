@@ -28,12 +28,113 @@ public class Livechat_S extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        headPanel4 = new javax.swing.JPanel();
+        logoLabel4 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        notificationButton1 = new javax.swing.JButton();
+        AccountButton1 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        chatwithaiPanel1 = new javax.swing.JPanel();
+        wlecomeLabel1 = new javax.swing.JLabel();
+        customerquestion2TextField1 = new javax.swing.JTextField();
+        customerquestion3TextField2 = new javax.swing.JTextField();
+        customerquestion4TextField3 = new javax.swing.JTextField();
+        customerquestion1TextField4 = new javax.swing.JTextField();
+        answerbyAiquestion1TextField = new javax.swing.JTextField();
+        answerbyAiquestion2TextField = new javax.swing.JTextField();
+        answerbyAiquestion3TextField = new javax.swing.JTextField();
+        answerbyAiquestion4TextField4 = new javax.swing.JTextField();
+        WlcomeTextField5 = new javax.swing.JTextField();
+        backButton1 = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        headPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        headPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        logoLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
+        logoLabel4.setRequestFocusEnabled(false);
+        headPanel4.add(logoLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 2, -1, -1));
+        headPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(798, 43, -1, -1));
+
+        notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
+        notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
+        headPanel4.add(notificationButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 38, 32));
+
+        AccountButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
+        AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
+        headPanel4.add(AccountButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 35, 35));
+
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        headPanel4.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 35, 35));
+
+        getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
+
+        chatwithaiPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        chatwithaiPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        wlecomeLabel1.setBackground(new java.awt.Color(51, 102, 255));
+        wlecomeLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        wlecomeLabel1.setForeground(new java.awt.Color(51, 153, 255));
+        wlecomeLabel1.setText("welcome sir/madam");
+        wlecomeLabel1.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        wlecomeLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        wlecomeLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.LEADING);
+        wlecomeLabel1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        chatwithaiPanel1.add(wlecomeLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 470, 40));
+
+        customerquestion2TextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        chatwithaiPanel1.add(customerquestion2TextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 240, 160, 40));
+
+        customerquestion3TextField2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        chatwithaiPanel1.add(customerquestion3TextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 370, 160, 40));
+
+        customerquestion4TextField3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        chatwithaiPanel1.add(customerquestion4TextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 510, 160, 40));
+
+        customerquestion1TextField4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        chatwithaiPanel1.add(customerquestion1TextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 120, 160, 40));
+
+        answerbyAiquestion1TextField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        chatwithaiPanel1.add(answerbyAiquestion1TextField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 120, 30));
+
+        answerbyAiquestion2TextField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        chatwithaiPanel1.add(answerbyAiquestion2TextField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, 120, 30));
+
+        answerbyAiquestion3TextField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        chatwithaiPanel1.add(answerbyAiquestion3TextField, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, 120, 30));
+
+        answerbyAiquestion4TextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        chatwithaiPanel1.add(answerbyAiquestion4TextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 580, 120, 30));
+
+        WlcomeTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        chatwithaiPanel1.add(WlcomeTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
+
+        getContentPane().add(chatwithaiPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 470, 640));
+
+        backButton1.setBackground(new java.awt.Color(51, 153, 255));
+        backButton1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        backButton1.setText("Back");
+        getContentPane().add(backButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 270, 210, 60));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void notificationButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_notificationButton1ActionPerformed
+
+    private void AccountButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AccountButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -61,5 +162,23 @@ public class Livechat_S extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AccountButton1;
+    private javax.swing.JTextField WlcomeTextField5;
+    private javax.swing.JTextField answerbyAiquestion1TextField;
+    private javax.swing.JTextField answerbyAiquestion2TextField;
+    private javax.swing.JTextField answerbyAiquestion3TextField;
+    private javax.swing.JTextField answerbyAiquestion4TextField4;
+    private javax.swing.JButton backButton1;
+    private javax.swing.JPanel chatwithaiPanel1;
+    private javax.swing.JTextField customerquestion1TextField4;
+    private javax.swing.JTextField customerquestion2TextField1;
+    private javax.swing.JTextField customerquestion3TextField2;
+    private javax.swing.JTextField customerquestion4TextField3;
+    private javax.swing.JPanel headPanel4;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel logoLabel4;
+    private javax.swing.JButton notificationButton1;
+    private javax.swing.JLabel wlecomeLabel1;
     // End of variables declaration//GEN-END:variables
 }
