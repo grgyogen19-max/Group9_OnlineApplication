@@ -49,14 +49,14 @@ public class Settingforuser extends javax.swing.JFrame {
         settingsmainPanel = new javax.swing.JPanel();
         mainsettingsLabel = new javax.swing.JLabel();
         secondseetingsLabel = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
+        SecurityButton = new javax.swing.JButton();
+        NotificationsButton = new javax.swing.JButton();
+        AddressButton = new javax.swing.JButton();
+        paymentmethondsButton = new javax.swing.JButton();
+        privacyButton = new javax.swing.JButton();
+        helpButton = new javax.swing.JButton();
         Feedback_suggestionButton = new javax.swing.JButton();
-        jButton9 = new javax.swing.JButton();
+        livechatButton = new javax.swing.JButton();
         Accountsettingsbutton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -118,7 +118,7 @@ public class Settingforuser extends javax.swing.JFrame {
         Mycartbutton1.setText("My cart");
         Mycartbutton1.setBorder(null);
         Mycartbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 77, 150, 39));
+        sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 77, 150, 40));
 
         Wishlistbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Wishlistbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
@@ -126,7 +126,7 @@ public class Settingforuser extends javax.swing.JFrame {
         Wishlistbutton1.setBorder(null);
         Wishlistbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         Wishlistbutton1.addActionListener(this::Wishlistbutton1ActionPerformed);
-        sidepanel1.add(Wishlistbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 116, 150, 39));
+        sidepanel1.add(Wishlistbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 150, 39));
 
         Ordersbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Ordersbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of orders.jpeg"))); // NOI18N
@@ -178,41 +178,62 @@ public class Settingforuser extends javax.swing.JFrame {
         secondseetingsLabel.setText("Manage your  account preference and security");
         settingsmainPanel.add(secondseetingsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
 
-        jButton1.setText("Security");
-        settingsmainPanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 130, -1, -1));
+        SecurityButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        SecurityButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/security_icon_30x30.png"))); // NOI18N
+        SecurityButton.setText("Security");
+        SecurityButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(SecurityButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 600, 30));
 
-        jButton2.setText("Notifications");
-        settingsmainPanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 200, -1, -1));
+        NotificationsButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        NotificationsButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/notification_icon_30x30.png"))); // NOI18N
+        NotificationsButton.setText("Notifications");
+        NotificationsButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(NotificationsButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 600, 30));
 
-        jButton4.setText("Address");
-        settingsmainPanel.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 230, -1, -1));
+        AddressButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        AddressButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon od maps & shipping address.jpeg"))); // NOI18N
+        AddressButton.setText("Address");
+        AddressButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(AddressButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 600, 30));
 
-        jButton5.setText("Payment Methods");
-        settingsmainPanel.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 270, -1, -1));
+        paymentmethondsButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        paymentmethondsButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/payments_icon_30x30.png"))); // NOI18N
+        paymentmethondsButton.setText("Payment Methods");
+        paymentmethondsButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(paymentmethondsButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, 600, 30));
 
-        jButton6.setText("Privacy");
-        settingsmainPanel.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 310, -1, -1));
+        privacyButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        privacyButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/security_icon_30x30.png"))); // NOI18N
+        privacyButton.setText("Privacy");
+        privacyButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(privacyButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 280, 600, 30));
 
-        jButton7.setText("Help & Support");
-        settingsmainPanel.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 350, -1, -1));
+        helpButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        helpButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/help_support_icon_30x30.png"))); // NOI18N
+        helpButton.setText("Help & Support");
+        helpButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(helpButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 320, 600, 30));
 
         Feedback_suggestionButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Feedback_suggestionButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/feedback_icon_30x30.png"))); // NOI18N
         Feedback_suggestionButton.setText("Feedback & Suggestions");
         Feedback_suggestionButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         Feedback_suggestionButton.addActionListener(this::Feedback_suggestionButtonActionPerformed);
-        settingsmainPanel.add(Feedback_suggestionButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 530, 600, 30));
+        settingsmainPanel.add(Feedback_suggestionButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 400, 600, 30));
 
-        jButton9.setText("Live Chat");
-        settingsmainPanel.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 390, -1, -1));
+        livechatButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        livechatButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/live_chat_icon_30x30.png"))); // NOI18N
+        livechatButton.setText("Live Chat");
+        livechatButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(livechatButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 360, 600, 30));
 
         Accountsettingsbutton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Accountsettingsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of setting.jpeg"))); // NOI18N
         Accountsettingsbutton.setText("Account Settings");
         Accountsettingsbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        settingsmainPanel.add(Accountsettingsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 600, 30));
+        settingsmainPanel.add(Accountsettingsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 600, 30));
 
-        getContentPane().add(settingsmainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 640, 640));
+        getContentPane().add(settingsmainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -281,29 +302,29 @@ public class Settingforuser extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
     private javax.swing.JButton Accountsettingsbutton;
+    private javax.swing.JButton AddressButton;
     private javax.swing.JButton Couponsbutton1;
     private javax.swing.JButton Dashboardbutton1;
     private javax.swing.JButton Feedback_suggestionButton;
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
+    private javax.swing.JButton NotificationsButton;
     private javax.swing.JButton Ordersbutton1;
     private javax.swing.JButton Profilebutton1;
+    private javax.swing.JButton SecurityButton;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton Wishlistbutton1;
     private javax.swing.JPanel headPanel4;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton helpButton;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JButton livechatButton;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JLabel mainsettingsLabel;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JButton paymentmethondsButton;
+    private javax.swing.JButton privacyButton;
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
     private javax.swing.JLabel secondseetingsLabel;
