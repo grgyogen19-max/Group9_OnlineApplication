@@ -176,12 +176,12 @@ public class Couponsforuser_usedbutton extends javax.swing.JFrame {
         mainLabel.setText("NexaCart Coupons & Offers");
         couponpagePanel.add(mainLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
 
-        ActiveButton.setBackground(new java.awt.Color(51, 153, 255));
         ActiveButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         ActiveButton.setText("Active");
         ActiveButton.addHierarchyListener(this::ActiveButtonHierarchyChanged);
         couponpagePanel.add(ActiveButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 170, 35));
 
+        UsedButton.setBackground(new java.awt.Color(51, 153, 255));
         UsedButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         UsedButton.setText("Used");
         couponpagePanel.add(UsedButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 60, 170, 35));
