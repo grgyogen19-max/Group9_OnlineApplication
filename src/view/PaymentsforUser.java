@@ -46,6 +46,29 @@ public class PaymentsforUser extends javax.swing.JFrame {
         khaltilogoLabel1 = new javax.swing.JLabel();
         KhaltiLabel1 = new javax.swing.JLabel();
         KhaltipromoLabel1 = new javax.swing.JLabel();
+        cashondelivaryPanel1 = new javax.swing.JPanel();
+        selectcashondeliveryButton2 = new javax.swing.JButton();
+        logocashLabel1 = new javax.swing.JLabel();
+        cashondeliveryLabel1 = new javax.swing.JLabel();
+        promocashLabel1 = new javax.swing.JLabel();
+        cardPanel2 = new javax.swing.JPanel();
+        selectcardButton1 = new javax.swing.JButton();
+        logocardLabel1 = new javax.swing.JLabel();
+        CreditandDebitcardLabel1 = new javax.swing.JLabel();
+        promocardLabel1 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tableoderselectTable1 = new javax.swing.JTable();
+        OrdersummaryLabel1 = new javax.swing.JLabel();
+        SubtotalTextField1 = new javax.swing.JTextField();
+        priceofSubtotalTextField2 = new javax.swing.JTextField();
+        DeliveryTextField3 = new javax.swing.JTextField();
+        priceofDeliveryTextField4 = new javax.swing.JTextField();
+        DiscountTextField5 = new javax.swing.JTextField();
+        priceofDiscountTextField6 = new javax.swing.JTextField();
+        totalTextField1 = new javax.swing.JTextField();
+        priceofTotalTextField1 = new javax.swing.JTextField();
+        paybuttonandcomfirmButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -114,6 +137,96 @@ public class PaymentsforUser extends javax.swing.JFrame {
 
         getContentPane().add(khaltiPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, 430, 70));
 
+        cashondelivaryPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        cashondelivaryPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        cashondelivaryPanel1.add(selectcashondeliveryButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 25, 25));
+
+        logocashLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/cash_40x40.png"))); // NOI18N
+        cashondelivaryPanel1.add(logocashLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, -1, -1));
+
+        cashondeliveryLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        cashondeliveryLabel1.setText("Cash on Delivery");
+        cashondelivaryPanel1.add(cashondeliveryLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 20, -1, -1));
+
+        promocashLabel1.setText("Pay in cash when your order arrives");
+        cashondelivaryPanel1.add(promocashLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 40, -1, -1));
+
+        getContentPane().add(cashondelivaryPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 450, 430, 80));
+
+        cardPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        cardPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        cardPanel2.add(selectcardButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 25, 25));
+
+        logocardLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/card_40x40.png"))); // NOI18N
+        cardPanel2.add(logocardLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, -1, -1));
+
+        CreditandDebitcardLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        CreditandDebitcardLabel1.setText("Credit / Debit card");
+        cardPanel2.add(CreditandDebitcardLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 10, -1, -1));
+
+        promocardLabel1.setText("Visa, Mastercard and other cards");
+        cardPanel2.add(promocardLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 40, -1, -1));
+
+        getContentPane().add(cardPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 430, 80));
+
+        jPanel1.setBackground(new java.awt.Color(184, 212, 241));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        tableoderselectTable1.setBackground(new java.awt.Color(181, 211, 242));
+        tableoderselectTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "", ""
+            }
+        ));
+        jScrollPane1.setViewportView(tableoderselectTable1);
+
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 300, 180));
+
+        OrdersummaryLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        OrdersummaryLabel1.setText("Order summary");
+        jPanel1.add(OrdersummaryLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
+
+        SubtotalTextField1.setBackground(new java.awt.Color(181, 212, 243));
+        SubtotalTextField1.setText("Subtotal");
+        jPanel1.add(SubtotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, -1, -1));
+
+        priceofSubtotalTextField2.setBackground(new java.awt.Color(197, 221, 245));
+        jPanel1.add(priceofSubtotalTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 240, 80, -1));
+
+        DeliveryTextField3.setBackground(new java.awt.Color(151, 195, 239));
+        DeliveryTextField3.setText("Delivery");
+        DeliveryTextField3.addActionListener(this::DeliveryTextField3ActionPerformed);
+        jPanel1.add(DeliveryTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, -1, -1));
+
+        priceofDeliveryTextField4.setBackground(new java.awt.Color(181, 211, 242));
+        jPanel1.add(priceofDeliveryTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 270, 80, -1));
+
+        DiscountTextField5.setBackground(new java.awt.Color(185, 216, 248));
+        DiscountTextField5.setText("Discount");
+        jPanel1.add(DiscountTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, -1, -1));
+
+        priceofDiscountTextField6.setBackground(new java.awt.Color(175, 207, 239));
+        jPanel1.add(priceofDiscountTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 310, 80, -1));
+
+        totalTextField1.setBackground(new java.awt.Color(184, 216, 248));
+        totalTextField1.setText("Total");
+        jPanel1.add(totalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, -1, -1));
+
+        priceofTotalTextField1.setBackground(new java.awt.Color(183, 219, 255));
+        jPanel1.add(priceofTotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 350, 90, -1));
+
+        paybuttonandcomfirmButton1.setBackground(new java.awt.Color(51, 153, 255));
+        jPanel1.add(paybuttonandcomfirmButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 400, 300, 30));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 140, 320, 520));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -128,6 +241,10 @@ public class PaymentsforUser extends javax.swing.JFrame {
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void DeliveryTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeliveryTextField3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_DeliveryTextField3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -156,22 +273,45 @@ public class PaymentsforUser extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JLabel CreditandDebitcardLabel1;
+    private javax.swing.JTextField DeliveryTextField3;
+    private javax.swing.JTextField DiscountTextField5;
     private javax.swing.JLabel KhaltiLabel1;
     private javax.swing.JLabel KhaltipromoLabel1;
+    private javax.swing.JLabel OrdersummaryLabel1;
     private javax.swing.JLabel PaymentLabel;
+    private javax.swing.JTextField SubtotalTextField1;
+    private javax.swing.JPanel cardPanel2;
+    private javax.swing.JPanel cashondelivaryPanel1;
+    private javax.swing.JLabel cashondeliveryLabel1;
     private javax.swing.JLabel eSewaLabel1;
     private javax.swing.JPanel esewaPanel1;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPanel khaltiPanel1;
     private javax.swing.JLabel khaltilogoLabel1;
     private javax.swing.JLabel logoLabel4;
+    private javax.swing.JLabel logocardLabel1;
+    private javax.swing.JLabel logocashLabel1;
     private javax.swing.JLabel logoesewaLabel1;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JButton paybuttonandcomfirmButton1;
+    private javax.swing.JTextField priceofDeliveryTextField4;
+    private javax.swing.JTextField priceofDiscountTextField6;
+    private javax.swing.JTextField priceofSubtotalTextField2;
+    private javax.swing.JTextField priceofTotalTextField1;
     private javax.swing.JLabel promoLabel1;
+    private javax.swing.JLabel promocardLabel1;
+    private javax.swing.JLabel promocashLabel1;
     private javax.swing.JLabel promoofesewaLabel1;
+    private javax.swing.JButton selectcardButton1;
+    private javax.swing.JButton selectcashondeliveryButton2;
     private javax.swing.JButton selectesewaButton1;
     private javax.swing.JButton selectkhaltiButton1;
+    private javax.swing.JTable tableoderselectTable1;
+    private javax.swing.JTextField totalTextField1;
     // End of variables declaration//GEN-END:variables
 }
