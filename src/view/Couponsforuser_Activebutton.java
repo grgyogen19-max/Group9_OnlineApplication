@@ -166,7 +166,7 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         Logoutbutton1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
         sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
 
-        getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 160, 639));
+        getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
 
         couponpagePanel.setBackground(new java.awt.Color(176, 211, 245));
         couponpagePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
