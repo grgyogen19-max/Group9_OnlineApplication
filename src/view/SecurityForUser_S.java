@@ -35,6 +35,21 @@ public class SecurityForUser_S extends javax.swing.JFrame {
         promo2Label = new javax.swing.JLabel();
         ChnagepasswordPanel = new javax.swing.JPanel();
         icon = new javax.swing.JLabel();
+        hnagepasswordLabel = new javax.swing.JLabel();
+        currentPasswordField1 = new javax.swing.JPasswordField();
+        NewPasswordLabel = new javax.swing.JLabel();
+        NewPasswordField1 = new javax.swing.JPasswordField();
+        autoclickButton1 = new javax.swing.JButton();
+        autoclickButton2 = new javax.swing.JButton();
+        autoclickButton3 = new javax.swing.JButton();
+        autoclickButton4 = new javax.swing.JButton();
+        passwordrequrimentLabel = new javax.swing.JLabel();
+        passwordrequrimentLabel1 = new javax.swing.JLabel();
+        passwordrequrimentLabel2 = new javax.swing.JLabel();
+        passwordrequrimentLabel3 = new javax.swing.JLabel();
+        SumbitButton = new javax.swing.JButton();
+        cancelButton = new javax.swing.JButton();
+        BackButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -60,14 +75,58 @@ public class SecurityForUser_S extends javax.swing.JFrame {
         ChnagepasswordPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/lock_key_colour_50x50.png"))); // NOI18N
-        ChnagepasswordPanel.add(icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 50, 50));
+        icon.setText("jLabel1");
+        ChnagepasswordPanel.add(icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 19, 50, 50));
 
         securityPanel.add(ChnagepasswordPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 800, 70));
 
-        getContentPane().add(securityPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 699));
+        hnagepasswordLabel.setText("Current Password");
+        securityPanel.add(hnagepasswordLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, -1, 20));
+        securityPanel.add(currentPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 190, 40));
+
+        NewPasswordLabel.setText("New Password");
+        securityPanel.add(NewPasswordLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, -1, -1));
+        securityPanel.add(NewPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 190, 40));
+        securityPanel.add(autoclickButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 20, 20));
+        securityPanel.add(autoclickButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 20, 20));
+        securityPanel.add(autoclickButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 410, 20, 20));
+        securityPanel.add(autoclickButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, 20, 20));
+
+        passwordrequrimentLabel.setText("At least 1 special character");
+        securityPanel.add(passwordrequrimentLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 440, -1, -1));
+
+        passwordrequrimentLabel1.setText("At least 1 number");
+        securityPanel.add(passwordrequrimentLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 410, -1, -1));
+
+        passwordrequrimentLabel2.setText("At least 1 uppercase and 1 lowercase letters");
+        securityPanel.add(passwordrequrimentLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 380, -1, -1));
+
+        passwordrequrimentLabel3.setText("Must be between 8 and 30 characters");
+        securityPanel.add(passwordrequrimentLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 350, -1, -1));
+
+        SumbitButton.setBackground(new java.awt.Color(51, 153, 255));
+        SumbitButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        SumbitButton.setText("Submit");
+        securityPanel.add(SumbitButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 480, -1, -1));
+
+        cancelButton.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cancelButton.setText("Cancel");
+        cancelButton.addActionListener(this::cancelButtonActionPerformed);
+        securityPanel.add(cancelButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 480, -1, -1));
+
+        BackButton1.setBackground(new java.awt.Color(51, 153, 255));
+        BackButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        BackButton1.setText("Back");
+        securityPanel.add(BackButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 530, 170, -1));
+
+        getContentPane().add(securityPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 795, 695));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cancelButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -95,10 +154,25 @@ public class SecurityForUser_S extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BackButton1;
     private javax.swing.JLabel ChangepasswordLabel;
     private javax.swing.JPanel ChnagepasswordPanel;
+    private javax.swing.JPasswordField NewPasswordField1;
+    private javax.swing.JLabel NewPasswordLabel;
+    private javax.swing.JButton SumbitButton;
+    private javax.swing.JButton autoclickButton1;
+    private javax.swing.JButton autoclickButton2;
+    private javax.swing.JButton autoclickButton3;
+    private javax.swing.JButton autoclickButton4;
+    private javax.swing.JButton cancelButton;
+    private javax.swing.JPasswordField currentPasswordField1;
+    private javax.swing.JLabel hnagepasswordLabel;
     private javax.swing.JLabel icon;
     private javax.swing.JLabel mainLabel;
+    private javax.swing.JLabel passwordrequrimentLabel;
+    private javax.swing.JLabel passwordrequrimentLabel1;
+    private javax.swing.JLabel passwordrequrimentLabel2;
+    private javax.swing.JLabel passwordrequrimentLabel3;
     private javax.swing.JLabel promo2Label;
     private javax.swing.JLabel promoLabel;
     private javax.swing.JPanel securityPanel;
