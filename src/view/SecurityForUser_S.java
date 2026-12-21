@@ -28,9 +28,43 @@ public class SecurityForUser_S extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        mainLabel = new javax.swing.JLabel();
+        securityPanel = new javax.swing.JPanel();
+        promoLabel = new javax.swing.JLabel();
+        ChangepasswordLabel = new javax.swing.JLabel();
+        promo2Label = new javax.swing.JLabel();
+        ChnagepasswordPanel = new javax.swing.JPanel();
+        icon = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        mainLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        mainLabel.setText("Security");
+        getContentPane().add(mainLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+
+        securityPanel.setBackground(new java.awt.Color(255, 255, 255));
+        securityPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        promoLabel.setText("Secure your account by managing consents, sessions, and security settings.");
+        securityPanel.add(promoLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, -1, -1));
+
+        ChangepasswordLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        ChangepasswordLabel.setText("Chnage Password");
+        securityPanel.add(ChangepasswordLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, -1, -1));
+
+        promo2Label.setText("Update your password regu;ar;y and make sure it's unique from other passwords you user.");
+        securityPanel.add(promo2Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, -1, -1));
+
+        ChnagepasswordPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/lock_key_colour_50x50.png"))); // NOI18N
+        ChnagepasswordPanel.add(icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 50, 50));
+
+        securityPanel.add(ChnagepasswordPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 800, 70));
+
+        getContentPane().add(securityPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 699));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -61,5 +95,12 @@ public class SecurityForUser_S extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel ChangepasswordLabel;
+    private javax.swing.JPanel ChnagepasswordPanel;
+    private javax.swing.JLabel icon;
+    private javax.swing.JLabel mainLabel;
+    private javax.swing.JLabel promo2Label;
+    private javax.swing.JLabel promoLabel;
+    private javax.swing.JPanel securityPanel;
     // End of variables declaration//GEN-END:variables
 }
