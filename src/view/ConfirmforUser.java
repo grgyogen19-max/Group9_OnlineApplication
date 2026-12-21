@@ -28,12 +28,58 @@ public class ConfirmforUser extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        headPanel4 = new javax.swing.JPanel();
+        logoLabel4 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        notificationButton1 = new javax.swing.JButton();
+        AccountButton1 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        headPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        headPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        logoLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
+        logoLabel4.setRequestFocusEnabled(false);
+        headPanel4.add(logoLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 2, -1, -1));
+        headPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(798, 43, -1, -1));
+
+        notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
+        notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
+        headPanel4.add(notificationButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 38, 32));
+
+        AccountButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
+        AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
+        headPanel4.add(AccountButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 35, 35));
+
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        headPanel4.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 35, 35));
+
+        getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
+
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 80, 440, 600));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void notificationButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_notificationButton1ActionPerformed
+
+    private void AccountButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AccountButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -61,5 +107,12 @@ public class ConfirmforUser extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AccountButton1;
+    private javax.swing.JPanel headPanel4;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel logoLabel4;
+    private javax.swing.JButton notificationButton1;
     // End of variables declaration//GEN-END:variables
 }
