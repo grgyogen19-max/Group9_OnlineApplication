@@ -8,14 +8,14 @@ package view;
  *
  * @author ASUS
  */
-public class Couponsforuser extends javax.swing.JFrame {
+public class Couponsforuser_Activebutton extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Couponsforuser.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Couponsforuser_Activebutton.class.getName());
 
     /**
      * Creates new form Couponsforuser
      */
-    public Couponsforuser() {
+    public Couponsforuser_Activebutton() {
         initComponents();
     }
 
@@ -46,6 +46,11 @@ public class Couponsforuser extends javax.swing.JFrame {
         Profilebutton1 = new javax.swing.JButton();
         Settingsbutton1 = new javax.swing.JButton();
         Logoutbutton1 = new javax.swing.JButton();
+        couponpagePanel = new javax.swing.JPanel();
+        mainLabel = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(830, 730));
@@ -108,7 +113,6 @@ public class Couponsforuser extends javax.swing.JFrame {
         Mycartbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 77, 150, 39));
 
-        Wishlistbutton1.setBackground(new java.awt.Color(102, 204, 255));
         Wishlistbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Wishlistbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
         Wishlistbutton1.setText("Wishlist");
@@ -124,6 +128,7 @@ public class Couponsforuser extends javax.swing.JFrame {
         Ordersbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 155, 150, 39));
 
+        Couponsbutton1.setBackground(new java.awt.Color(153, 204, 255));
         Couponsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Couponsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of coupons.jpeg"))); // NOI18N
         Couponsbutton1.setText("Coupons");
@@ -155,6 +160,24 @@ public class Couponsforuser extends javax.swing.JFrame {
         sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
 
         getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 160, 639));
+
+        couponpagePanel.setBackground(new java.awt.Color(176, 211, 245));
+        couponpagePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        mainLabel.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        mainLabel.setText("NexaCart Coupons & Offers");
+        couponpagePanel.add(mainLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
+
+        jButton1.setText("jButton1");
+        couponpagePanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, -1, -1));
+
+        jButton2.setText("jButton2");
+        couponpagePanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 60, -1, -1));
+
+        jButton4.setText("jButton4");
+        couponpagePanel.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 60, -1, -1));
+
+        getContentPane().add(couponpagePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -213,7 +236,7 @@ public class Couponsforuser extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Couponsforuser().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Couponsforuser_Activebutton().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -226,11 +249,16 @@ public class Couponsforuser extends javax.swing.JFrame {
     private javax.swing.JButton Profilebutton1;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton Wishlistbutton1;
+    private javax.swing.JPanel couponpagePanel;
     private javax.swing.JPanel headPanel4;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;
+    private javax.swing.JLabel mainLabel;
     private javax.swing.JButton notificationButton1;
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
