@@ -28,12 +28,120 @@ public class Accountsettingforuserbutton_S extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        userdetailspaanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        yournamelabel = new javax.swing.JLabel();
+        changephotobutton = new javax.swing.JButton();
+        fullnamelabel = new javax.swing.JLabel();
+        fullnametextfield = new javax.swing.JTextField();
+        emailaddresslabel = new javax.swing.JLabel();
+        emailaddresstextfield = new javax.swing.JTextField();
+        phonenumberlabel = new javax.swing.JLabel();
+        phonenumbertextfield = new javax.swing.JTextField();
+        deliveryaaddresslabel = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        savechangesbutton = new javax.swing.JButton();
+        cancelbutton = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        userdetailspaanel.setBackground(new java.awt.Color(255, 255, 255));
+        userdetailspaanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
+        userdetailspaanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        userdetailspaanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 19, -1, 58));
+
+        yournamelabel.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
+        yournamelabel.setForeground(new java.awt.Color(18, 48, 90));
+        yournamelabel.setText("Your Name");
+        userdetailspaanel.add(yournamelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(61, 29, -1, -1));
+
+        changephotobutton.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        changephotobutton.setForeground(new java.awt.Color(11, 111, 214));
+        changephotobutton.setText("Change photo");
+        changephotobutton.setBorderPainted(false);
+        changephotobutton.setContentAreaFilled(false);
+        userdetailspaanel.add(changephotobutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(53, 48, -1, -1));
+
+        fullnamelabel.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        fullnamelabel.setForeground(new java.awt.Color(18, 48, 90));
+        fullnamelabel.setText("Full Name");
+        userdetailspaanel.add(fullnamelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 97, 76, 29));
+
+        fullnametextfield.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        fullnametextfield.setForeground(new java.awt.Color(74, 98, 131));
+        fullnametextfield.setText("  Full Name");
+        fullnametextfield.setAutoscrolls(false);
+        fullnametextfield.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
+        fullnametextfield.addActionListener(this::fullnametextfieldActionPerformed);
+        userdetailspaanel.add(fullnametextfield, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 126, 275, 39));
+
+        emailaddresslabel.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        emailaddresslabel.setForeground(new java.awt.Color(18, 48, 90));
+        emailaddresslabel.setText("Email Address");
+        userdetailspaanel.add(emailaddresslabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 100, 29));
+
+        emailaddresstextfield.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        emailaddresstextfield.setForeground(new java.awt.Color(74, 98, 131));
+        emailaddresstextfield.setText(" Email Address");
+        emailaddresstextfield.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        userdetailspaanel.add(emailaddresstextfield, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 194, 275, 39));
+
+        phonenumberlabel.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        phonenumberlabel.setForeground(new java.awt.Color(18, 48, 90));
+        phonenumberlabel.setText("Phone Number");
+        userdetailspaanel.add(phonenumberlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 232, 110, 29));
+
+        phonenumbertextfield.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        phonenumbertextfield.setForeground(new java.awt.Color(74, 98, 131));
+        phonenumbertextfield.setText(" Phone Number");
+        phonenumbertextfield.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        userdetailspaanel.add(phonenumbertextfield, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 261, 275, 39));
+
+        deliveryaaddresslabel.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        deliveryaaddresslabel.setForeground(new java.awt.Color(18, 48, 90));
+        deliveryaaddresslabel.setText("Delivery Address");
+        userdetailspaanel.add(deliveryaaddresslabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 300, 120, 29));
+
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jTextField1.setForeground(new java.awt.Color(74, 98, 131));
+        jTextField1.setText(" Delivery Address");
+        jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        userdetailspaanel.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 329, 275, 39));
+
+        savechangesbutton.setBackground(new java.awt.Color(34, 181, 255));
+        savechangesbutton.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        savechangesbutton.setForeground(new java.awt.Color(18, 48, 90));
+        savechangesbutton.setText("Save Changes");
+        savechangesbutton.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(34, 181, 255), 1, true));
+        savechangesbutton.addActionListener(this::savechangesbuttonActionPerformed);
+        userdetailspaanel.add(savechangesbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 380, 99, 39));
+
+        cancelbutton.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        cancelbutton.setForeground(new java.awt.Color(18, 48, 90));
+        cancelbutton.setText("Cancel");
+        cancelbutton.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true));
+        cancelbutton.addActionListener(this::cancelbuttonActionPerformed);
+        userdetailspaanel.add(cancelbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(122, 380, 69, 39));
+
+        getContentPane().add(userdetailspaanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 700));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void fullnametextfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fullnametextfieldActionPerformed
+        // TODO aemailaddresstextfield.requestFocusInWindow();
+
+    }//GEN-LAST:event_fullnametextfieldActionPerformed
+
+    private void savechangesbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_savechangesbuttonActionPerformed
+      
+    }//GEN-LAST:event_savechangesbuttonActionPerformed
+
+    private void cancelbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelbuttonActionPerformed
+     
+    }//GEN-LAST:event_cancelbuttonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -61,5 +169,19 @@ public class Accountsettingforuserbutton_S extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton cancelbutton;
+    private javax.swing.JButton changephotobutton;
+    private javax.swing.JLabel deliveryaaddresslabel;
+    private javax.swing.JLabel emailaddresslabel;
+    private javax.swing.JTextField emailaddresstextfield;
+    private javax.swing.JLabel fullnamelabel;
+    private javax.swing.JTextField fullnametextfield;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel phonenumberlabel;
+    private javax.swing.JTextField phonenumbertextfield;
+    private javax.swing.JButton savechangesbutton;
+    private javax.swing.JPanel userdetailspaanel;
+    private javax.swing.JLabel yournamelabel;
     // End of variables declaration//GEN-END:variables
 }
