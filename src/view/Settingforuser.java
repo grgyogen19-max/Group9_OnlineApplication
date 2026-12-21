@@ -46,6 +46,18 @@ public class Settingforuser extends javax.swing.JFrame {
         Profilebutton1 = new javax.swing.JButton();
         Settingsbutton1 = new javax.swing.JButton();
         Logoutbutton1 = new javax.swing.JButton();
+        settingsmainPanel = new javax.swing.JPanel();
+        mainsettingsLabel = new javax.swing.JLabel();
+        secondseetingsLabel = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        Feedback_suggestionButton = new javax.swing.JButton();
+        jButton9 = new javax.swing.JButton();
+        Accountsettingsbutton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -156,6 +168,52 @@ public class Settingforuser extends javax.swing.JFrame {
 
         getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
 
+        settingsmainPanel.setBackground(new java.awt.Color(224, 213, 213));
+        settingsmainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        mainsettingsLabel.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        mainsettingsLabel.setText("Settings");
+        settingsmainPanel.add(mainsettingsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
+
+        secondseetingsLabel.setText("Manage your  account preference and security");
+        settingsmainPanel.add(secondseetingsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
+
+        jButton1.setText("Security");
+        settingsmainPanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 130, -1, -1));
+
+        jButton2.setText("Notifications");
+        settingsmainPanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 200, -1, -1));
+
+        jButton4.setText("Address");
+        settingsmainPanel.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 230, -1, -1));
+
+        jButton5.setText("Payment Methods");
+        settingsmainPanel.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 270, -1, -1));
+
+        jButton6.setText("Privacy");
+        settingsmainPanel.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 310, -1, -1));
+
+        jButton7.setText("Help & Support");
+        settingsmainPanel.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 350, -1, -1));
+
+        Feedback_suggestionButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Feedback_suggestionButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/feedback_icon_30x30.png"))); // NOI18N
+        Feedback_suggestionButton.setText("Feedback & Suggestions");
+        Feedback_suggestionButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Feedback_suggestionButton.addActionListener(this::Feedback_suggestionButtonActionPerformed);
+        settingsmainPanel.add(Feedback_suggestionButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 530, 600, 30));
+
+        jButton9.setText("Live Chat");
+        settingsmainPanel.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 390, -1, -1));
+
+        Accountsettingsbutton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Accountsettingsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of setting.jpeg"))); // NOI18N
+        Accountsettingsbutton.setText("Account Settings");
+        Accountsettingsbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        settingsmainPanel.add(Accountsettingsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 600, 30));
+
+        getContentPane().add(settingsmainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, 640, 640));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -191,6 +249,10 @@ public class Settingforuser extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Settingsbutton1ActionPerformed
 
+    private void Feedback_suggestionButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Feedback_suggestionButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Feedback_suggestionButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -218,8 +280,10 @@ public class Settingforuser extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JButton Accountsettingsbutton;
     private javax.swing.JButton Couponsbutton1;
     private javax.swing.JButton Dashboardbutton1;
+    private javax.swing.JButton Feedback_suggestionButton;
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
     private javax.swing.JButton Ordersbutton1;
@@ -227,13 +291,23 @@ public class Settingforuser extends javax.swing.JFrame {
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton Wishlistbutton1;
     private javax.swing.JPanel headPanel4;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;
+    private javax.swing.JLabel mainsettingsLabel;
     private javax.swing.JButton notificationButton1;
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
+    private javax.swing.JLabel secondseetingsLabel;
+    private javax.swing.JPanel settingsmainPanel;
     private javax.swing.JPanel sidepanel1;
     // End of variables declaration//GEN-END:variables
 }
