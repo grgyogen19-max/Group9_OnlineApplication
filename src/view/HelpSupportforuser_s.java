@@ -28,9 +28,43 @@ public class HelpSupportforuser_s extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        HelpSupportLabel = new javax.swing.JLabel();
+        promojLabel1 = new javax.swing.JLabel();
+        promoLabel1 = new javax.swing.JLabel();
+        supportdetailsLabel1 = new javax.swing.JLabel();
+        supportdetailsLabel2 = new javax.swing.JLabel();
+        supportdetailsLabel3 = new javax.swing.JLabel();
+        BackButton1 = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        HelpSupportLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        HelpSupportLabel.setText("Help & Support");
+        getContentPane().add(HelpSupportLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 20, -1, -1));
+
+        promojLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        promojLabel1.setText("Hi, How can we help you ?");
+        getContentPane().add(promojLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 60, -1, -1));
+
+        promoLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        promoLabel1.setText("Get Support");
+        getContentPane().add(promoLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 130, -1));
+
+        supportdetailsLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_chat_with_us_210x210.png"))); // NOI18N
+        getContentPane().add(supportdetailsLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 200, 210, 210));
+
+        supportdetailsLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_call_us_210x210.png"))); // NOI18N
+        getContentPane().add(supportdetailsLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 200, 210, 210));
+
+        supportdetailsLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_contact_us_210x210.png"))); // NOI18N
+        getContentPane().add(supportdetailsLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, 210, 210));
+
+        BackButton1.setBackground(new java.awt.Color(102, 153, 255));
+        BackButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        BackButton1.setText("Back");
+        getContentPane().add(BackButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 460, 710, 40));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -61,5 +95,12 @@ public class HelpSupportforuser_s extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BackButton1;
+    private javax.swing.JLabel HelpSupportLabel;
+    private javax.swing.JLabel promoLabel1;
+    private javax.swing.JLabel promojLabel1;
+    private javax.swing.JLabel supportdetailsLabel1;
+    private javax.swing.JLabel supportdetailsLabel2;
+    private javax.swing.JLabel supportdetailsLabel3;
     // End of variables declaration//GEN-END:variables
 }
