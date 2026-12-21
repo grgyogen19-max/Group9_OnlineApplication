@@ -186,7 +186,7 @@ public class Settingforuser extends javax.swing.JFrame {
 
         NotificationsButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         NotificationsButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/notification_icon_30x30.png"))); // NOI18N
-        NotificationsButton.setText("Notifications");
+        NotificationsButton.setText("Notifications Settings");
         NotificationsButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         settingsmainPanel.add(NotificationsButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 600, 30));
 
