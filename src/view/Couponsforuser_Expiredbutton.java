@@ -46,6 +46,19 @@ public class Couponsforuser_Expiredbutton extends javax.swing.JFrame {
         Profilebutton1 = new javax.swing.JButton();
         Settingsbutton1 = new javax.swing.JButton();
         Logoutbutton1 = new javax.swing.JButton();
+        couponpagePanel = new javax.swing.JPanel();
+        mainLabel = new javax.swing.JLabel();
+        ActiveButton = new javax.swing.JButton();
+        UsedButton = new javax.swing.JButton();
+        ExpiredButton = new javax.swing.JButton();
+        activecouponsPanel6 = new javax.swing.JPanel();
+        activecouponsPanel3 = new javax.swing.JPanel();
+        activecouponsPanel4 = new javax.swing.JPanel();
+        activecouponsPanel5 = new javax.swing.JPanel();
+        activecouponsPanel1 = new javax.swing.JPanel();
+        activecouponsPanel2 = new javax.swing.JPanel();
+        checkoutbuttonButton = new javax.swing.JButton();
+        offersbannerLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -156,6 +169,54 @@ public class Couponsforuser_Expiredbutton extends javax.swing.JFrame {
 
         getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
 
+        couponpagePanel.setBackground(new java.awt.Color(176, 211, 245));
+        couponpagePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        mainLabel.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        mainLabel.setText("NexaCart Coupons & Offers");
+        couponpagePanel.add(mainLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
+
+        ActiveButton.setBackground(new java.awt.Color(51, 153, 255));
+        ActiveButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        ActiveButton.setText("Active");
+        ActiveButton.addHierarchyListener(this::ActiveButtonHierarchyChanged);
+        couponpagePanel.add(ActiveButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 170, 35));
+
+        UsedButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        UsedButton.setText("Used");
+        couponpagePanel.add(UsedButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 60, 170, 35));
+
+        ExpiredButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        ExpiredButton.setText("Expired");
+        couponpagePanel.add(ExpiredButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 60, 170, 35));
+
+        activecouponsPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        couponpagePanel.add(activecouponsPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 300, 150, 150));
+
+        activecouponsPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        couponpagePanel.add(activecouponsPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 120, 150, 150));
+
+        activecouponsPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        couponpagePanel.add(activecouponsPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 150, 150));
+
+        activecouponsPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        couponpagePanel.add(activecouponsPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 300, 150, 150));
+
+        activecouponsPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        couponpagePanel.add(activecouponsPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 150, 150));
+
+        activecouponsPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        couponpagePanel.add(activecouponsPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 120, 150, 150));
+
+        checkoutbuttonButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        checkoutbuttonButton.setText("Check out");
+        couponpagePanel.add(checkoutbuttonButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 530, 120, 40));
+
+        offersbannerLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_offer_580x130.png banner.png"))); // NOI18N
+        couponpagePanel.add(offersbannerLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 580, 120));
+
+        getContentPane().add(couponpagePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -191,6 +252,10 @@ public class Couponsforuser_Expiredbutton extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Settingsbutton1ActionPerformed
 
+    private void ActiveButtonHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_ActiveButtonHierarchyChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ActiveButtonHierarchyChanged
+
     /**
      * @param args the command line arguments
      */
@@ -218,20 +283,33 @@ public class Couponsforuser_Expiredbutton extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JButton ActiveButton;
     private javax.swing.JButton Couponsbutton1;
     private javax.swing.JButton Dashboardbutton1;
+    private javax.swing.JButton ExpiredButton;
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
     private javax.swing.JButton Ordersbutton1;
     private javax.swing.JButton Profilebutton1;
     private javax.swing.JButton Settingsbutton1;
+    private javax.swing.JButton UsedButton;
     private javax.swing.JButton Wishlistbutton1;
+    private javax.swing.JPanel activecouponsPanel1;
+    private javax.swing.JPanel activecouponsPanel2;
+    private javax.swing.JPanel activecouponsPanel3;
+    private javax.swing.JPanel activecouponsPanel4;
+    private javax.swing.JPanel activecouponsPanel5;
+    private javax.swing.JPanel activecouponsPanel6;
+    private javax.swing.JButton checkoutbuttonButton;
+    private javax.swing.JPanel couponpagePanel;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;
+    private javax.swing.JLabel mainLabel;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JLabel offersbannerLabel;
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
