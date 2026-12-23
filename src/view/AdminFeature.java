@@ -50,7 +50,7 @@ public class AdminFeature extends javax.swing.JFrame {
         allrolesTextField = new javax.swing.JTextField();
         adduserButton = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        dataTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -186,20 +186,33 @@ public class AdminFeature extends javax.swing.JFrame {
         adduserButton.setText("+ Add User");
         getContentPane().add(adduserButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 70, 100, 40));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        dataTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "S.N.", "Name", "Email", "Role", "Status", "Action"
             }
-        ));
-        jScrollPane1.setViewportView(jTable1);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 160, 640, -1));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(dataTable);
+        if (dataTable.getColumnModel().getColumnCount() > 0) {
+            dataTable.getColumnModel().getColumn(0).setPreferredWidth(50);
+            dataTable.getColumnModel().getColumn(1).setPreferredWidth(250);
+            dataTable.getColumnModel().getColumn(2).setPreferredWidth(300);
+            dataTable.getColumnModel().getColumn(3).setPreferredWidth(70);
+            dataTable.getColumnModel().getColumn(4).setPreferredWidth(60);
+            dataTable.getColumnModel().getColumn(5).setPreferredWidth(60);
+        }
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 150, 630, 550));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -274,11 +287,11 @@ public class AdminFeature extends javax.swing.JFrame {
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton adduserButton;
     private javax.swing.JTextField allrolesTextField;
+    private javax.swing.JTable dataTable;
     private javax.swing.JPanel headPanel;
     private javax.swing.JLabel homeoruserLabel;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel logoLabel;
     private javax.swing.JButton notificationButton;
     private javax.swing.JButton ordersbutton;
