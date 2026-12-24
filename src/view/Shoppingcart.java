@@ -171,16 +171,15 @@ public Shoppingcart() {
         topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         topsearchpanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 20, 23, 20));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\WhatsApp Image 2026-12-09 at 8.27.16 PM.jpeg")); // NOI18N
-        jLabel1.setText("jLabel1");
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
         jLabel1.setName("logo"); // NOI18N
-        topsearchpanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 160, 40));
+        topsearchpanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 170, 40));
 
-        jButton12.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\love g.jpeg")); // NOI18N
+        jButton12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
         jButton12.addActionListener(this::jButton12ActionPerformed);
         topsearchpanel.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 40, 40));
 
-        jButton2.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\Person g.jpeg")); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
         jButton2.addActionListener(this::jButton2ActionPerformed);
         topsearchpanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 10, 40, 40));
 
@@ -200,7 +199,7 @@ public Shoppingcart() {
         jPanel1.setForeground(java.awt.Color.white);
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel6.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\iphone15_100.png")); // NOI18N
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/iphone15_100.png"))); // NOI18N
         jLabel6.setText("jLabel6");
         jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, 90));
 
@@ -233,7 +232,7 @@ public Shoppingcart() {
         jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(18, 48, 90));
         jLabel20.setText("$799");
-        jPanel1.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 30, -1, -1));
+        jPanel1.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 30, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 150, 400, 100));
 
@@ -253,7 +252,7 @@ public Shoppingcart() {
         jLabel12.setText("Remove");
         jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 60, -1, -1));
 
-        jLabel9.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\earbuds_100.png")); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/earbuds_100.png"))); // NOI18N
         jLabel9.setText("jLabel9");
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 100, 90));
 
@@ -280,7 +279,7 @@ public Shoppingcart() {
         jPanel3.setBackground(java.awt.Color.white);
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel14.setIcon(new javax.swing.ImageIcon("C:\\Users\\grgyo\\Downloads\\smartwatch_100.png")); // NOI18N
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/smartwatch_100.png"))); // NOI18N
         jLabel14.setText("jLabel14");
         jPanel3.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 90, 100));
 
@@ -461,11 +460,11 @@ cartController.increaseEarbuds();    }//GEN-LAST:event_jButton6ActionPerformed
    cartController.decreaseWatch();
     }//GEN-LAST:event_jButton7ActionPerformed
 
-    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {                                          
  
 
 c.openProfile();
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }                                        
 
     /**
      * @param args the command line arguments

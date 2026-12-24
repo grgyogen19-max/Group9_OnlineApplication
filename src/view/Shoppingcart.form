@@ -269,21 +269,20 @@
         <Component class="javax.swing.JLabel" name="jLabel1">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\grgyo\Downloads\WhatsApp Image 2026-12-09 at 8.27.16 PM.jpeg"/>
+              <Image iconType="3" name="/image/logo_154x50.png"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="jLabel1"/>
             <Property name="name" type="java.lang.String" value="logo" noResource="true"/>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="10" y="10" width="160" height="40"/>
+              <AbsoluteConstraints x="10" y="10" width="170" height="40"/>
             </Constraint>
           </Constraints>
         </Component>
         <Component class="javax.swing.JButton" name="jButton12">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\grgyo\Downloads\love g.jpeg"/>
+              <Image iconType="3" name="/image/icon of wishlist.jpeg"/>
             </Property>
           </Properties>
           <Events>
@@ -298,7 +297,7 @@
         <Component class="javax.swing.JButton" name="jButton2">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\grgyo\Downloads\Person g.jpeg"/>
+              <Image iconType="3" name="/image/account_icon_20x20.png"/>
             </Property>
           </Properties>
           <Events>
@@ -366,7 +365,7 @@
         <Component class="javax.swing.JLabel" name="jLabel6">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\grgyo\Downloads\iphone15_100.png"/>
+              <Image iconType="3" name="/image/iphone15_100.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="jLabel6"/>
           </Properties>
@@ -472,7 +471,7 @@
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="350" y="30" width="-1" height="-1"/>
+              <AbsoluteConstraints x="340" y="30" width="-1" height="-1"/>
             </Constraint>
           </Constraints>
         </Component>
@@ -539,7 +538,7 @@
         <Component class="javax.swing.JLabel" name="jLabel9">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\grgyo\Downloads\earbuds_100.png"/>
+              <Image iconType="3" name="/image/earbuds_100.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="jLabel9"/>
           </Properties>
@@ -628,7 +627,7 @@
         <Component class="javax.swing.JLabel" name="jLabel14">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\grgyo\Downloads\smartwatch_100.png"/>
+              <Image iconType="3" name="/image/smartwatch_100.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="jLabel14"/>
           </Properties>
