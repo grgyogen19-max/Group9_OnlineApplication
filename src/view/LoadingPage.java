@@ -38,35 +38,7 @@ public class LoadingPage extends javax.swing.JFrame {
         headPanel.setBackground(new java.awt.Color(255, 255, 255));
         headPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-<<<<<<< HEAD:src/view/DashboardFrame.java
         logoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo.png"))); // NOI18N
-=======
-        logoLabel.setRequestFocusEnabled(false);
-
-        homeButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
-        homeButton.setText("Home");
-        homeButton.addActionListener(this::homeButtonActionPerformed);
-
-        CtegoriesButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
-        CtegoriesButton.setText("Categories");
-
-        dealButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
-        dealButton.setText("Deals");
-
-        aboutButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
-        aboutButton.setText("About");
-        aboutButton.addActionListener(this::aboutButtonActionPerformed);
-
-        searchField.setText("search");
-        searchField.addActionListener(this::searchFieldActionPerformed);
-
-        accountButton.setText("Account");
-
-        cartButton.setText("jButton2");
-        cartButton.addActionListener(this::cartButtonActionPerformed);
-
-        AccountButton.addActionListener(this::AccountButtonActionPerformed);
->>>>>>> origin/Ajay_login:src/view/LoadingPage.java
 
         javax.swing.GroupLayout headPanelLayout = new javax.swing.GroupLayout(headPanel);
         headPanel.setLayout(headPanelLayout);

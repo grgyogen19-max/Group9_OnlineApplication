@@ -297,17 +297,14 @@ private void updateStars(int rating) {
     }// </editor-fold>//GEN-END:initComponents
 
     private void WishlistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WishlistActionPerformed
-     controller.ProductDetailsController c =
-        new controller.ProductDetailsController();
+    
 
-c.openWishlist();
+
     }//GEN-LAST:event_WishlistActionPerformed
 
     private void ProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProfileActionPerformed
- controller.ProductDetailsController c =
-        new controller.ProductDetailsController();
+ 
 
-c.openProfile();
     }//GEN-LAST:event_ProfileActionPerformed
 
     private void ProductbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProductbuttonActionPerformed
