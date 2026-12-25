@@ -4,7 +4,7 @@
  */
 package view;
 
-import controller.ShoppingCart;
+import controller.ShoppingCartController;
 
 /**
  *
@@ -17,16 +17,30 @@ public class Shoppingcart extends javax.swing.JFrame {
     /**
      * Creates new form Shoppingcart
      */
-   private ShoppingCart cartController;
+  private ShoppingCartController cartController;
 
 public Shoppingcart() {
     initComponents();
 
-    cartController = new ShoppingCart(
-        jLabel17, jLabel18, jLabel19,
-        jLabel20, jLabel21, jLabel22,
-        Deliverylabel, jLabel31
+    cartController = new ShoppingCartController(
+        new javax.swing.JLabel[]{
+            jLabel17, jLabel18, jLabel19
+        },
+        new javax.swing.JLabel[]{
+            jLabel20, jLabel21, jLabel22
+        },
+        jLabel27,
+        jLabel28,
+        jLabel29,
+        jLabel31
     );
+}
+private void whishlistActionPerformed(java.awt.event.ActionEvent evt) {
+    cartController.openWishlist(this);
+}
+
+private void accountActionPerformed(java.awt.event.ActionEvent evt) {
+    cartController.openAccount(this);
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -37,6 +51,9 @@ public Shoppingcart() {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenu2 = new javax.swing.JMenu();
         sidepanel = new javax.swing.JPanel();
         productbutton = new javax.swing.JButton();
         Mycartbutton = new javax.swing.JButton();
@@ -48,39 +65,38 @@ public Shoppingcart() {
         Logoutbutton = new javax.swing.JButton();
         Dashboardbutton = new javax.swing.JButton();
         topsearchpanel = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        jButton12 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        whishlist = new javax.swing.JButton();
+        account = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jLabel17 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jButton5 = new javax.swing.JButton();
         jLabel18 = new javax.swing.JLabel();
         jButton6 = new javax.swing.JButton();
         jLabel21 = new javax.swing.JLabel();
+        jButton13 = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel14 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
         jButton7 = new javax.swing.JButton();
         jLabel19 = new javax.swing.JLabel();
         jButton8 = new javax.swing.JButton();
         jLabel22 = new javax.swing.JLabel();
+        jButton14 = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         jLabel23 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
@@ -97,6 +113,12 @@ public Shoppingcart() {
         jButton10 = new javax.swing.JButton();
         jLabel32 = new javax.swing.JLabel();
         jButton11 = new javax.swing.JButton();
+
+        jMenu1.setText("File");
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edit");
+        jMenuBar1.add(jMenu2);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -153,6 +175,7 @@ public Shoppingcart() {
         Logoutbutton.setForeground(new java.awt.Color(255, 102, 0));
         Logoutbutton.setText("Logout");
         Logoutbutton.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
+        Logoutbutton.addActionListener(this::LogoutbuttonActionPerformed);
         sidepanel.add(Logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
 
         Dashboardbutton.setBackground(new java.awt.Color(204, 204, 204));
@@ -169,19 +192,24 @@ public Shoppingcart() {
         topsearchpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         topsearchpanel.setName("Header"); // NOI18N
         topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        topsearchpanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 20, 23, 20));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
         jLabel1.setName("logo"); // NOI18N
         topsearchpanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 170, 40));
 
-        jButton12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
-        jButton12.addActionListener(this::jButton12ActionPerformed);
-        topsearchpanel.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 40, 40));
+        whishlist.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
+        whishlist.addActionListener((evt) -> {
+            whishlistActionPerformed(evt);
+            WishlistbuttonActionPerformed(evt);
+        });
+        topsearchpanel.add(whishlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 40, 40));
 
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-        topsearchpanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 10, 40, 40));
+        account.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
+        account.addActionListener((evt) -> {
+            accountActionPerformed(evt);
+            ProfilebuttonActionPerformed(evt);
+        });
+        topsearchpanel.add(account, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 10, 40, 40));
 
         getContentPane().add(topsearchpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 60));
 
@@ -212,10 +240,6 @@ public Shoppingcart() {
         jLabel7.setText("Colour: Pink");
         jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 40, 70, 20));
 
-        jLabel8.setForeground(new java.awt.Color(11, 111, 214));
-        jLabel8.setText("Remove");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 60, -1, -1));
-
         jButton3.setBackground(new java.awt.Color(188, 229, 255));
         jButton3.setText("-");
         jButton3.addActionListener(this::jButton3ActionPerformed);
@@ -232,7 +256,12 @@ public Shoppingcart() {
         jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(18, 48, 90));
         jLabel20.setText("$799");
-        jPanel1.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 30, -1, -1));
+        jPanel1.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 30, -1, -1));
+
+        jButton1.setForeground(new java.awt.Color(11, 111, 214));
+        jButton1.setText("Remove");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 60, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 150, 400, 100));
 
@@ -247,10 +276,6 @@ public Shoppingcart() {
         jLabel11.setForeground(new java.awt.Color(74, 98, 131));
         jLabel11.setText("Colour: White");
         jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 40, -1, -1));
-
-        jLabel12.setForeground(new java.awt.Color(11, 111, 214));
-        jLabel12.setText("Remove");
-        jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 60, -1, -1));
 
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/earbuds_100.png"))); // NOI18N
         jLabel9.setText("jLabel9");
@@ -272,7 +297,12 @@ public Shoppingcart() {
         jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel21.setForeground(new java.awt.Color(18, 48, 90));
         jLabel21.setText("$129");
-        jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 30, -1, -1));
+        jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 30, -1, -1));
+
+        jButton13.setForeground(new java.awt.Color(11, 111, 214));
+        jButton13.setText("Remove");
+        jButton13.addActionListener(this::jButton13ActionPerformed);
+        jPanel2.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 60, -1, -1));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 260, 400, 100));
 
@@ -292,10 +322,6 @@ public Shoppingcart() {
         jLabel15.setText("Colour: Black");
         jPanel3.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 40, 80, 20));
 
-        jLabel16.setForeground(new java.awt.Color(11, 111, 214));
-        jLabel16.setText("Remove");
-        jPanel3.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 60, -1, -1));
-
         jButton7.setBackground(new java.awt.Color(188, 229, 255));
         jButton7.setText("-");
         jButton7.addActionListener(this::jButton7ActionPerformed);
@@ -312,6 +338,11 @@ public Shoppingcart() {
         jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel22.setText("$249");
         jPanel3.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 30, -1, -1));
+
+        jButton14.setForeground(new java.awt.Color(11, 111, 214));
+        jButton14.setText("Remove");
+        jButton14.addActionListener(this::jButton14ActionPerformed);
+        jPanel3.add(jButton14, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 60, -1, -1));
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 370, 400, 100));
 
@@ -350,7 +381,7 @@ public Shoppingcart() {
         jLabel27.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel27.setForeground(new java.awt.Color(18, 48, 90));
         jLabel27.setText("$1,177");
-        jPanel4.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 80, -1, -1));
+        jPanel4.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 80, -1, -1));
 
         jLabel28.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel28.setForeground(new java.awt.Color(18, 48, 90));
@@ -359,8 +390,8 @@ public Shoppingcart() {
 
         jLabel29.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel29.setForeground(new java.awt.Color(18, 48, 90));
-        jLabel29.setText("0");
-        jPanel4.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 140, -1, -1));
+        jLabel29.setText("$117.70");
+        jPanel4.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 140, 60, -1));
 
         jSeparator1.setBackground(new java.awt.Color(169, 216, 245));
         jSeparator1.setForeground(new java.awt.Color(169, 216, 245));
@@ -374,7 +405,7 @@ public Shoppingcart() {
         jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel31.setForeground(new java.awt.Color(18, 48, 90));
         jLabel31.setText("$1,177");
-        jPanel4.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 170, -1, -1));
+        jPanel4.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 170, -1, -1));
 
         jButton10.setBackground(new java.awt.Color(34, 181, 255));
         jButton10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -387,7 +418,7 @@ public Shoppingcart() {
         jLabel32.setText("🔒 Secure payment");
         jPanel4.add(jLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 120, 20));
 
-        getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 170, 200, 270));
+        getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 170, 210, 270));
 
         jButton11.setForeground(new java.awt.Color(11, 111, 214));
         jButton11.setText("← Continue shopping");
@@ -398,15 +429,15 @@ public Shoppingcart() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void productbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productbuttonActionPerformed
-        // TODO add your handling code here:
+    
     }//GEN-LAST:event_productbuttonActionPerformed
 
     private void WishlistbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WishlistbuttonActionPerformed
-        // TODO add your handling code here:
+      cartController.openWishlist(this);
     }//GEN-LAST:event_WishlistbuttonActionPerformed
 
     private void ProfilebuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProfilebuttonActionPerformed
-        // TODO add your handling code here:
+cartController.openAccount(this);
     }//GEN-LAST:event_ProfilebuttonActionPerformed
 
     private void SettingsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SettingsbuttonActionPerformed
@@ -422,18 +453,18 @@ public Shoppingcart() {
     }//GEN-LAST:event_DashboardbuttonActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        cartController.decreaseIphone();
+        cartController.decreaseQuantity(0);
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-      cartController.increaseIphone();
+      cartController.increaseQuantity(0);
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
 cartController.increaseEarbuds();    }//GEN-LAST:event_jButton6ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        // TODO add your handling code here:
+  cartController.handleCoupon(jTextField1.getText());
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
@@ -441,11 +472,11 @@ cartController.increaseEarbuds();    }//GEN-LAST:event_jButton6ActionPerformed
     }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
-        // TODO add your handling code here:
+cartController.checkout(this);
     }//GEN-LAST:event_jButton10ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        // TODO add your handling code here:
+cartController.continueShopping(this);
     }//GEN-LAST:event_jButton11ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
@@ -460,12 +491,30 @@ cartController.increaseEarbuds();    }//GEN-LAST:event_jButton6ActionPerformed
    cartController.decreaseWatch();
     }//GEN-LAST:event_jButton7ActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+cartController.removeProduct(0);       
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+     cartController.removeProduct(1);
+    }//GEN-LAST:event_jButton13ActionPerformed
+
+    private void jButton14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton14ActionPerformed
+      cartController.removeProduct(2);
+    }//GEN-LAST:event_jButton14ActionPerformed
+
+    private void LogoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogoutbuttonActionPerformed
+cartController.logout(this);
+    }//GEN-LAST:event_LogoutbuttonActionPerformed
+
     private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {                                          
  
 
-c.openProfile();
+// c.openProfile();
     }                                        
+private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {
 
+}
     /**
      * @param args the command line arguments
      */
@@ -501,10 +550,12 @@ c.openProfile();
     private javax.swing.JButton Profilebutton;
     private javax.swing.JButton Settingsbutton;
     private javax.swing.JButton Wishlistbutton;
+    private javax.swing.JButton account;
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton13;
+    private javax.swing.JButton jButton14;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
@@ -515,11 +566,9 @@ c.openProfile();
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
@@ -533,7 +582,6 @@ c.openProfile();
     private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel32;
@@ -541,8 +589,10 @@ c.openProfile();
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -552,6 +602,7 @@ c.openProfile();
     private javax.swing.JButton productbutton;
     private javax.swing.JPanel sidepanel;
     private javax.swing.JPanel topsearchpanel;
+    private javax.swing.JButton whishlist;
     // End of variables declaration//GEN-END:variables
 }
 
