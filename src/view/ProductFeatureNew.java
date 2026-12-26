@@ -3,11 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import dao.ProductDAO;
+
 import model.Product;
 import java.util.ArrayList;
-import java.awt.GridLayout;
 import javax.swing.JPanel;
+import controller.ProductController;
+import java.awt.FlowLayout;
+import javax.swing.BoxLayout;
+import java.awt.Dimension;
+
+
+
 
 /**
  *
@@ -16,15 +22,20 @@ import javax.swing.JPanel;
 public class ProductFeatureNew extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProductFeatureNew.class.getName());
-    private JPanel productsContainer;
+    private final JPanel productsContainer;
+    private final ProductController productController;
 
     /**
      * Creates new form ProductFeatureNew
      */
     public ProductFeatureNew() {
     initComponents();
+    productController = new ProductController();
 
-    productsContainer = new JPanel(new GridLayout(0, 3, 10, 10));
+    productsContainer = new JPanel();
+    productsContainer.setLayout(
+    new BoxLayout(productsContainer, BoxLayout.Y_AXIS)
+);
     productsContainer.setBackground(java.awt.Color.WHITE);
 
     jScrollPane1.setViewportView(productsContainer);
@@ -34,25 +45,37 @@ public class ProductFeatureNew extends javax.swing.JFrame {
     
     private void loadProducts() {
 
-    ProductDAO dao = new ProductDAO();
+    ArrayList<Product> products = productController.getAllProducts();
 
-    ArrayList<Product> products = dao.getAllProducts();
     System.out.println("Products loaded: " + products.size());
-    
 
     productsContainer.removeAll();
 
-    for (Product product : products) {
+    // Create rows containing 3 products each
+    for (int i = 0; i < products.size(); i += 3) {
 
-        ProductCard card = new ProductCard(product);
+        JPanel row = new JPanel(
+            new FlowLayout(FlowLayout.LEFT, 10, 10)
+        );
 
-        productsContainer.add(card);
+        row.setBackground(java.awt.Color.WHITE);
+
+        // Add up to 3 products in this row
+        for (int j = i; j < i + 3 && j < products.size(); j++) {
+
+            Product product = products.get(j);
+
+            ProductCard card = new ProductCard(product);
+
+            row.add(card);
+        }
+
+        productsContainer.add(row);
     }
 
     productsContainer.revalidate();
     productsContainer.repaint();
 }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
