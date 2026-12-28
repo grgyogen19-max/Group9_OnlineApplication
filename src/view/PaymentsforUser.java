@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import controller.PaymentController;
+import model.ShoppingCartModel;
 /**
  *
  * @author ASUS
@@ -18,7 +19,30 @@ public class PaymentsforUser extends javax.swing.JFrame {
     public PaymentsforUser() {
         initComponents();
     }
+public PaymentsforUser(ShoppingCartModel model) {
+    this();
 
+    PaymentController paymentController = new PaymentController(
+        model,
+        tableoderselectTable1,
+        priceofSubtotalTextField2,
+        priceofDeliveryTextField4,
+        priceofDiscountTextField6,
+        priceofTotalTextField1
+    );
+
+    paymentController.setupPaymentButtons(
+        selectesewaButton1,
+        selectkhaltiButton1,
+        selectcardButton1,
+        selectcashondeliveryButton2,
+        paybuttonandcomfirmButton1,
+        esewaPanel1,
+        khaltiPanel1,
+        cardPanel2,
+        cashondelivaryPanel1
+    );
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -223,6 +247,7 @@ public class PaymentsforUser extends javax.swing.JFrame {
         jPanel1.add(priceofTotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 350, 90, -1));
 
         paybuttonandcomfirmButton1.setBackground(new java.awt.Color(51, 153, 255));
+        paybuttonandcomfirmButton1.setText("Confirm Payment");
         jPanel1.add(paybuttonandcomfirmButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 400, 300, 30));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 140, 320, 520));
