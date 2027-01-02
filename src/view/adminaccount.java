@@ -333,7 +333,12 @@ public class adminaccount extends javax.swing.JFrame {
     private void WishlistbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WishlistbuttonActionPerformed
         pendingPage("Wishlist");
     }//GEN-LAST:event_WishlistbuttonActionPerformed
-
+private void pendingPage(String pageName) {
+    javax.swing.JOptionPane.showMessageDialog(
+        this,
+        pageName + " page is currently unavailable."
+    );
+}
     /**
      * @param args the command line arguments
      */
