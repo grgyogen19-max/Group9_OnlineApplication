@@ -22,11 +22,13 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
           setLocationRelativeTo(null);
          setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-       
+       LginButton.addActionListener(this::LginButtonActionPerformed);
         phonenumberField.setText("+977 ");
         phonenumberField.setEditable(true);
     }
-
+private void LginButtonActionPerformed(java.awt.event.ActionEvent evt) {
+    controller.openLogin();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -115,48 +117,24 @@ public class Forgetpasswordwithphonenumberfram extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void PhoneNumberButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PhoneNumberButtonActionPerformed
-        // TODO add your handling code here:
+        controller.selectPhoneRecovery();  // TODO add your handling code here:
     }//GEN-LAST:event_PhoneNumberButtonActionPerformed
 
     private void EmailbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EmailbuttonActionPerformed
-        // TODO add your handling code here:
+           controller.openEmailRecovery(); // TODO add your handling code here:
         
     }//GEN-LAST:event_EmailbuttonActionPerformed
 
     private void SendCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SendCodeButtonActionPerformed
         // TODO add your handling code here:
         // Get phone number and remove Nepal's +977 prefix
-
+    controller.sendCode();
     }//GEN-LAST:event_SendCodeButtonActionPerformed
 
     private void phonenumberFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_phonenumberFieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_phonenumberFieldActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Forgetpasswordwithphonenumberfram().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Emailbutton;
