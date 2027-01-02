@@ -1,102 +1,93 @@
-
 package controller;
 
 import dao.UserDAO;
+import model.ContinueWithGoogleModel;
+
 import view.ContinuewithGooglefram;
 import view.LoginFram;
 import view.SingnUpFram;
+
 import javax.swing.JOptionPane;
-import org.netbeans.lib.awtextra.AbsoluteConstraints;
 
 public class ContinueWithGoogleController {
 
     private final ContinuewithGooglefram view;
+    private final ContinueWithGoogleModel model;
     private final UserDAO userDAO;
 
     public ContinueWithGoogleController(ContinuewithGooglefram view) {
 
         this.view = view;
+        this.model = new ContinueWithGoogleModel();
         this.userDAO = new UserDAO();
 
-        // Use another account button
-        view.getUseAnotherAccountButton().addActionListener(e -> {
+        view.getUseAnotherAccountButton()
+                .addActionListener(e -> showAnotherAccount());
 
-            // Hide first original account field
-            view.getAccountLabel1().setVisible(false);
+        view.getContinueButton()
+                .addActionListener(e -> checkEmail());
 
-            // Show second original account field
-            view.getAccountLabel2().setVisible(true);
-
-          // Move second account field below the email input
-view.getContentPane().remove(view.getAccountLabel2());
-
-view.getContentPane().add(
-        view.getAccountLabel2(),
-        new AbsoluteConstraints(230, 220, 280, 50)
-);
-
-// Move new email input field to the upper position
-view.getContentPane().remove(view.getAnotherEmailField());
-
-view.getContentPane().add(
-        view.getAnotherEmailField(),
-        new AbsoluteConstraints(230, 160, 280, 50)
-);
-
-            view.getAnotherEmailField().setVisible(true);
-            view.getAnotherEmailField().requestFocusInWindow();
-
-            // Keep Use another account button visible
-            view.getUseAnotherAccountButton().setVisible(true);
-
-            view.revalidate();
-            view.repaint();
-        });
-
-        // Continue button
-        view.getContinueButton().addActionListener(e -> checkEmail());
-
-        // Login button
-        view.getLoginButton().addActionListener(e -> {
-            new LoginFram().setVisible(true);
-            view.dispose();
-        });
+        view.getLoginButton()
+                .addActionListener(e -> openLogin());
     }
 
-    // Check entered email
+    private void showAnotherAccount() {
+        view.showAnotherAccountInput();
+    }
+
     private void checkEmail() {
 
-        String email = view.getAnotherEmailField().getText().trim();
+        model.setEmail(
+                view.getAnotherEmailField().getText().trim());
 
-        if (email.isEmpty()) {
-            JOptionPane.showMessageDialog(view,
+        if (model.getEmail().isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    view,
                     "Please enter your email address.");
+
             return;
         }
 
-        if (!email.matches(
-                "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
+        if (!model.isValidGmail()) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Please enter a valid Gmail address!");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please enter a valid Gmail address!",
+                    "Invalid Email",
+                    JOptionPane.ERROR_MESSAGE);
+
             return;
         }
 
-        if (userDAO.emailExists(email)) {
+        if (userDAO.emailExists(model.getEmail())) {
 
-            JOptionPane.showMessageDialog(view,
+            JOptionPane.showMessageDialog(
+                    view,
                     "Email found! Please log in to your NexaCart account.");
 
-            new LoginFram().setVisible(true);
-            view.dispose();
+            openLogin();
 
         } else {
 
-            JOptionPane.showMessageDialog(view,
-                    "This email is not registered. Please create a NexaCart account.");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "This email is not registered. "
+                    + "Please create a NexaCart account.");
 
-            new SingnUpFram().setVisible(true);
-            view.dispose();
+            openSignup();
         }
+    }
+
+    private void openLogin() {
+
+        new LoginFram().setVisible(true);
+        view.dispose();
+    }
+
+    private void openSignup() {
+
+        new SingnUpFram().setVisible(true);
+        view.dispose();
     }
 }
