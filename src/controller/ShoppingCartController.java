@@ -5,7 +5,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import java.text.DecimalFormat;
 import view.PaymentsforUser;
-import view.UserWishlistFrame;
 import view.UserprofileFrame;
 import view.DashboradForUserFrame;
 import view.LoginFram;
@@ -151,7 +150,7 @@ public void checkout(javax.swing.JFrame cartPage) {
     cartPage.dispose();
 }
 public void openWishlist(JFrame currentPage) {
-    new UserWishlistFrame().setVisible(true);
+ new view.Whislistforuserframe().setVisible(true);
     currentPage.dispose();
 }
 
