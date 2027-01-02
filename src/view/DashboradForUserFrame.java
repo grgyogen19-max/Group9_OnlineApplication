@@ -4,6 +4,11 @@
  */
 package view;
 
+import controller.DashboradForUserController;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Cursor;
+
 /**
  *
  * @author gauravdangol
@@ -16,8 +21,9 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
      * Creates new form DashboradForUserFrame
      */
     public DashboradForUserFrame() {
-        initComponents();
-    }
+    initComponents();
+    new DashboradForUserController(this);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -203,7 +209,7 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
         Logoutbutton.setForeground(new java.awt.Color(255, 102, 0));
         Logoutbutton.setText("Logout");
         Logoutbutton.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
-        sidepanel.add(Logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
+        sidepanel.add(Logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 550, 150, 48));
 
         getContentPane().add(sidepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 639));
 
@@ -529,4 +535,49 @@ public class DashboradForUserFrame extends javax.swing.JFrame {
     private javax.swing.JPanel wishlistPanel;
     private javax.swing.JLabel wishlistlabel;
     // End of variables declaration//GEN-END:variables
+// Getter methods for Controller
+
+public javax.swing.JPanel getPanelCategory() {
+    return panelCategory;
+}
+
+public javax.swing.JPanel getPanelMyorder() {
+    return panelMyorder;
+}
+
+public javax.swing.JPanel getWishlistPanel() {
+    return wishlistPanel;
+}
+
+public javax.swing.JPanel getCuponPanel() {
+    return cuponPanel;
+}
+
+public javax.swing.JPanel getPnlOffers() {
+    return pnlOffers;
+}
+
+
+public javax.swing.JButton getBtnWishlist1() {
+    return btnWishlist1;
+}
+
+public javax.swing.JButton getBtnWishlist2() {
+    return btnWishlist2;
+}
+
+public javax.swing.JButton getBtnWishlist3() {
+    return btnWishlist3;
+}
+public javax.swing.JButton getNotificationButton() {
+    return notificationButton;
+}
+
+public javax.swing.JButton getCartButton() {
+    return jButton2;
+}
+
+public javax.swing.JButton getAccountButton() {
+    return AccountButton;
+}
 }
