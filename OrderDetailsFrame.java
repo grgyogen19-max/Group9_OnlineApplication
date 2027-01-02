@@ -255,11 +255,9 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         topsearchpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        logolabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\NexaCart-logo-medium.png")); // NOI18N
         logolabel.setText("jLabel2");
         topsearchpanel.add(logolabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 60));
 
-        notificationbutton.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\bell-icon-medium.png")); // NOI18N
         notificationbutton.setBorder(null);
         topsearchpanel.add(notificationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 0, 31, 50));
         topsearchpanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 20, 23, 20));
@@ -271,15 +269,12 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         searchtextfield.addActionListener(this::searchtextfieldActionPerformed);
         topsearchpanel.add(searchtextfield, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 10, 248, 40));
 
-        profileiconbutton.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\account-profile-icon-medium.png")); // NOI18N
         profileiconbutton.setBorder(null);
         topsearchpanel.add(profileiconbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(727, 0, 60, 50));
 
-        jButton1.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\cart-icon-medium.png")); // NOI18N
         jButton1.setBorder(null);
         topsearchpanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 0, 30, 50));
 
-        jLabel42.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\search-magnifier-20x17.png")); // NOI18N
         jLabel42.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153), 2));
         topsearchpanel.add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 10, 30, 40));
 
@@ -297,8 +292,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         Profilebutton.setBorder(null);
         Profilebutton.addActionListener(this::ProfilebuttonActionPerformed);
         profilepanel.add(Profilebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        profileicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\customer-user-22x28.png")); // NOI18N
         profilepanel.add(profileicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 0, 30, 30));
 
         sidepanel.add(profilepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 310, 150, 39));
@@ -313,7 +306,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         orderspanel.add(Ordersbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
 
         ordersicon.setBackground(new java.awt.Color(204, 204, 204));
-        ordersicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-orders-20x20.png")); // NOI18N
         ordersicon.setOpaque(true);
         orderspanel.add(ordersicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
 
@@ -326,8 +318,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         Couponsbutton.setText("Coupons");
         Couponsbutton.setBorder(null);
         couponspanel.add(Couponsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        couponsicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-coupons-20x20.png")); // NOI18N
         couponspanel.add(couponsicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
 
         sidepanel.add(couponspanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 150, 39));
@@ -340,8 +330,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         Mycartbutton.setText("My cart");
         Mycartbutton.setBorder(null);
         mycartpanel.add(Mycartbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        mycarticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-cart-20x20.png")); // NOI18N
         mycartpanel.add(mycarticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
 
         sidepanel.add(mycartpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 150, 39));
@@ -355,8 +343,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         productbutton.setBorder(null);
         productbutton.addActionListener(this::productbuttonActionPerformed);
         productpanel.add(productbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        producticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-product-20x20.png")); // NOI18N
         productpanel.add(producticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
 
         sidepanel.add(productpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 39));
@@ -369,8 +355,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         Dashboardbutton.setText("Dashboard");
         Dashboardbutton.setBorder(null);
         dashboardpanel.add(Dashboardbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 0, 120, 39));
-
-        dashboardicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-home-20x20.png")); // NOI18N
         dashboardpanel.add(dashboardicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 20, 30));
 
         sidepanel.add(dashboardpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 150, 39));
@@ -384,8 +368,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         Settingsbutton.setBorder(null);
         Settingsbutton.addActionListener(this::SettingsbuttonActionPerformed);
         settingspanel.add(Settingsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        settingsicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-settings-20x20.png")); // NOI18N
         settingspanel.add(settingsicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 40));
 
         sidepanel.add(settingspanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, 150, 39));
@@ -398,8 +380,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         Wishlistbutton.setBorder(null);
         Wishlistbutton.addActionListener(this::WishlistbuttonActionPerformed);
         wishlistpanel.add(Wishlistbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        wishlisticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-wishlist-20x20.png")); // NOI18N
         wishlistpanel.add(wishlisticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 40));
 
         sidepanel.add(wishlistpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 260, 150, 39));
@@ -413,8 +393,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         Logoutbutton.setText("Logout");
         Logoutbutton.setBorder(null);
         logoutpanel.add(Logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 100, 30));
-
-        logouticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-logout-20x20.png")); // NOI18N
         logoutpanel.add(logouticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 40, 30));
 
         sidepanel.add(logoutpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 590, 150, 48));
@@ -476,8 +454,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
 
         jLabel13.setText("Processing");
         progresspanel.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 50, -1, -1));
-
-        jLabel11.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\ordertracking.png")); // NOI18N
         progresspanel.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 40, 30));
 
         jLabel14.setText("Delivered");
@@ -504,17 +480,10 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         number.setText("+977");
         customerinfopanel.add(number, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 70, -1, -1));
 
-        profileavataricon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\avatar-icon-56x57.png")); // NOI18N
         profileavataricon.setText("jLabel32");
         customerinfopanel.add(profileavataricon, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 30, 50, 50));
-
-        customerinfoicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\customer-user-22x28.png")); // NOI18N
         customerinfopanel.add(customerinfoicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 20, 20));
-
-        phoneicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\customer-phone-15x20.png")); // NOI18N
         customerinfopanel.add(phoneicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 70, 20, 20));
-
-        emailicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\customer-email-17x20.png")); // NOI18N
         customerinfopanel.add(emailicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 20, -1));
 
         centerpanel.add(customerinfopanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, 310, 90));
@@ -533,11 +502,7 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         kathmandunepal.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         kathmandunepal.setText("Kathmandu,Nepal");
         addresspanel.add(kathmandunepal, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, -1, -1));
-
-        locationicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\shipping-pin-20x26.png")); // NOI18N
         addresspanel.add(locationicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 0, 30, 40));
-
-        mapicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\shipping-map-184x96.png")); // NOI18N
         addresspanel.add(mapicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 10, 140, 80));
 
         centerpanel.add(addresspanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 250, 320, 90));
@@ -635,24 +600,18 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
 
         product3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         product3.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 70, 60));
-
-        productimage3.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Documents\\Codex\\2026-12-12\\hey-2\\work\\watch-thumb.jpg")); // NOI18N
         product3.add(productimage3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 60, 50));
 
         itemspanel.add(product3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 70, 60));
 
         product1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         product1.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 70, 60));
-
-        productimage1.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Documents\\Codex\\2026-12-12\\hey-2\\work\\iphone-thumb.jpg")); // NOI18N
         product1.add(productimage1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 60, 60));
 
         itemspanel.add(product1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 70, 60));
 
         jPanel10.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         jPanel10.add(jPanel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 70, 60));
-
-        product2.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Documents\\Codex\\2026-12-12\\hey-2\\work\\earbuds-thumb.jpg")); // NOI18N
         jPanel10.add(product2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 70, 50));
 
         itemspanel.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 70, 60));
@@ -660,8 +619,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         orderitems.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         orderitems.setText("Order Items");
         itemspanel.add(orderitems, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, 120, 30));
-
-        ordercubeicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\order-items-cube-28x29.png")); // NOI18N
         itemspanel.add(ordercubeicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 30, 30));
 
         centerpanel.add(itemspanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 640, 280));
@@ -687,8 +644,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
 
         delivereddatelabel.setText("Delivered on Nov 3,2026");
         deliverydatepanel.add(delivereddatelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 50, 130, -1));
-
-        jLabel8.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\ghghfddfrd.png")); // NOI18N
         deliverydatepanel.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 120, 40));
 
         centerpanel.add(deliverydatepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 80, 160, 80));
@@ -706,8 +661,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
         esewa.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
         esewa.setText("eSewa");
         paymentmethodpanel.add(esewa, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, -1, -1));
-
-        paymenticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\payment-card-26x28.png")); // NOI18N
         paymentmethodpanel.add(paymenticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 30, 20));
 
         paymentpanel.add(paymentmethodpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 110, 60));
@@ -738,8 +691,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
 
         orderdatelabel2.setText("Order  Date: Nov 1, 2026 . 2:45 PM");
         orderdatepanel.add(orderdatelabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 40, 180, 20));
-
-        jLabel31.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\order-bag-icon-64x64.png")); // NOI18N
         orderdatepanel.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 60, 60));
 
         centerpanel.add(orderdatepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 240, 80));
@@ -754,7 +705,6 @@ public class OrderDetailsFrame extends javax.swing.JFrame {
 
         downloadicon.setBackground(new java.awt.Color(255, 255, 255));
         downloadicon.setForeground(new java.awt.Color(255, 255, 255));
-        downloadicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\invoice-download-26x23.png")); // NOI18N
         downloadicon.setOpaque(true);
         downloadinvoicepanel.add(downloadicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 40, 20));
 

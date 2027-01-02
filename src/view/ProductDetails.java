@@ -20,12 +20,17 @@ public class ProductDetails extends javax.swing.JFrame {
      */
     public ProductDetails() {
         initComponents();
-        btnStar1.addActionListener(e -> updateStars(1));
-        btnStar2.addActionListener(e -> updateStars(2));
-        btnStar3.addActionListener(e -> updateStars(3));
-        btnStar4.addActionListener(e -> updateStars(4));
-        btnStar5.addActionListener(e -> updateStars(5));
-    }
+       }
+    public JButton[] getStarButtons() {
+    return new JButton[] {
+        btnStar1,
+        btnStar2,
+        btnStar3,
+        btnStar4,
+        btnStar5
+    };
+}
+
 private void updateStars(int rating) {
 
     JButton[] stars = {
@@ -63,9 +68,9 @@ private void updateStars(int rating) {
         Wishlist = new javax.swing.JButton();
         Profile = new javax.swing.JButton();
         lblProductImage = new javax.swing.JPanel();
-        Iphoneimage = new javax.swing.JLabel();
         Dashboard = new javax.swing.JLabel();
         Product = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
         productinformation = new javax.swing.JPanel();
         Productbutton = new javax.swing.JButton();
         btnStar1 = new javax.swing.JButton();
@@ -97,6 +102,7 @@ private void updateStars(int rating) {
         btnWishlist = new javax.swing.JButton();
         btnAddCart = new javax.swing.JButton();
         btnBuyNow = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -106,14 +112,16 @@ private void updateStars(int rating) {
         topsearchpanel.setName("Header"); // NOI18N
         topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo.png"))); // NOI18N
+        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
         logo.setText("  ");
         logo.setName("logo"); // NOI18N
-        topsearchpanel.add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 250, 40));
+        topsearchpanel.add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 160, 40));
 
+        Wishlist.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
         Wishlist.addActionListener(this::WishlistActionPerformed);
         topsearchpanel.add(Wishlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 40, 40));
 
+        Profile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
         Profile.addActionListener(this::ProfileActionPerformed);
         topsearchpanel.add(Profile, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 40, 40));
 
@@ -121,7 +129,6 @@ private void updateStars(int rating) {
 
         lblProductImage.setBackground(new java.awt.Color(255, 255, 255));
         lblProductImage.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        lblProductImage.add(Iphoneimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, 460));
 
         Dashboard.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Dashboard.setForeground(new java.awt.Color(74, 98, 131));
@@ -132,6 +139,9 @@ private void updateStars(int rating) {
         Product.setForeground(new java.awt.Color(18, 48, 90));
         Product.setText("Product");
         lblProductImage.add(Product, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 20, 70, -1));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/iphone15_pink_250x300.png"))); // NOI18N
+        lblProductImage.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 70, 280, 440));
 
         getContentPane().add(lblProductImage, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 380, 640));
 
@@ -146,22 +156,26 @@ private void updateStars(int rating) {
         Productbutton.addActionListener(this::ProductbuttonActionPerformed);
         productinformation.add(Productbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 100, 30));
 
-        btnStar1.setText("jButton1");
+        btnStar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/star_empty_30x30.png"))); // NOI18N
         btnStar1.setPreferredSize(new java.awt.Dimension(38, 38));
         productinformation.add(btnStar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 30, 30));
 
-        btnStar2.setText("jButton1");
+        btnStar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/star_empty_30x30.png"))); // NOI18N
         btnStar2.setPreferredSize(new java.awt.Dimension(38, 38));
         productinformation.add(btnStar2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, 30, 30));
 
-        btnStar3.setText("V");
+        btnStar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/star_empty_30x30.png"))); // NOI18N
         btnStar3.setPreferredSize(new java.awt.Dimension(38, 38));
+        btnStar3.addActionListener(this::btnStar3ActionPerformed);
         productinformation.add(btnStar3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, 30, 30));
 
-        btnStar4.setText("jButton1");
+        btnStar4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/star_empty_30x30.png"))); // NOI18N
         btnStar4.setPreferredSize(new java.awt.Dimension(38, 38));
+        btnStar4.addActionListener(this::btnStar4ActionPerformed);
         productinformation.add(btnStar4, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 30, 30));
 
+        btnStar5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/star_filled_30x30.png"))); // NOI18N
+        btnStar5.setText(".");
         btnStar5.setPreferredSize(new java.awt.Dimension(38, 38));
         btnStar5.addActionListener(this::btnStar5ActionPerformed);
         productinformation.add(btnStar5, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, 30, 30));
@@ -202,6 +216,7 @@ private void updateStars(int rating) {
         productinformation.add(off, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 170, -1, 30));
 
         Instock.setForeground(new java.awt.Color(11, 111, 214));
+        Instock.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/blue_tick_30x30.png"))); // NOI18N
         Instock.setText("In Stock");
         Instock.addActionListener(this::InstockActionPerformed);
         productinformation.add(Instock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 130, 20));
@@ -290,6 +305,9 @@ private void updateStars(int rating) {
         btnBuyNow.setText("Buy Now");
         btnBuyNow.addActionListener(this::btnBuyNowActionPerformed);
         productinformation.add(btnBuyNow, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 470, 90, 40));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/iphone15_pink_250x300.png"))); // NOI18N
+        productinformation.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-430, 70, 390, 680));
 
         getContentPane().add(productinformation, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 60, 420, 640));
 
@@ -424,6 +442,14 @@ javax.swing.JOptionPane.showMessageDialog(
 
     }//GEN-LAST:event_btnAddCartActionPerformed
 
+    private void btnStar4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStar4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnStar4ActionPerformed
+
+    private void btnStar3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStar3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnStar3ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -456,7 +482,6 @@ javax.swing.JOptionPane.showMessageDialog(
     private javax.swing.JLabel Colour;
     private javax.swing.JLabel Dashboard;
     private javax.swing.JButton Instock;
-    private javax.swing.JLabel Iphoneimage;
     private javax.swing.JSeparator Orginalcut;
     private javax.swing.JLabel Prodctiondes;
     private javax.swing.JLabel Product;
@@ -479,6 +504,8 @@ javax.swing.JOptionPane.showMessageDialog(
     private javax.swing.JLabel display;
     private javax.swing.JLabel dot1;
     private javax.swing.JLabel dot2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLayeredPane jLayeredPane1;
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JPanel lblProductImage;
