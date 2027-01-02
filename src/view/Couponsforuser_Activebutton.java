@@ -3,6 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import javax.swing.JScrollPane;
+import java.awt.Dimension;
+import controller.CustomerNavigationController;
+import controller.CouponNavigationController;
 
 /**
  *
@@ -15,9 +19,25 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
     /**
      * Creates new form Couponsforuser
      */
-    public Couponsforuser_Activebutton() {
-        initComponents();
-    }
+public Couponsforuser_Activebutton() {
+    initComponents();
+
+    makeCouponScrollable();
+    setLocationRelativeTo(null);
+
+    connectCustomerNavigation();
+    connectCouponNavigation();
+    new controller.CustomerCouponController(this);
+}
+private void connectCouponNavigation() {
+
+    new controller.CouponNavigationController(
+        this,
+        ActiveButton,
+        UsedButton,
+        ExpiredButton
+    );
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,6 +56,12 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         notificationButton1 = new javax.swing.JButton();
         AccountButton1 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
+        couponpagePanel = new javax.swing.JPanel();
+        mainLabel = new javax.swing.JLabel();
+        ActiveButton = new javax.swing.JButton();
+        UsedButton = new javax.swing.JButton();
+        ExpiredButton = new javax.swing.JButton();
+        activecouponsPanel1 = new javax.swing.JPanel();
         sidepanel1 = new javax.swing.JPanel();
         Dashboardbutton1 = new javax.swing.JButton();
         productbutton1 = new javax.swing.JButton();
@@ -46,19 +72,8 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         Profilebutton1 = new javax.swing.JButton();
         Settingsbutton1 = new javax.swing.JButton();
         Logoutbutton1 = new javax.swing.JButton();
-        couponpagePanel = new javax.swing.JPanel();
-        mainLabel = new javax.swing.JLabel();
-        ActiveButton = new javax.swing.JButton();
-        UsedButton = new javax.swing.JButton();
-        ExpiredButton = new javax.swing.JButton();
-        activecouponsPanel6 = new javax.swing.JPanel();
-        activecouponsPanel3 = new javax.swing.JPanel();
-        activecouponsPanel4 = new javax.swing.JPanel();
-        activecouponsPanel5 = new javax.swing.JPanel();
-        activecouponsPanel1 = new javax.swing.JPanel();
-        activecouponsPanel2 = new javax.swing.JPanel();
-        checkoutbuttonButton = new javax.swing.JButton();
-        offersbannerLabel = new javax.swing.JLabel();
+        jCategoriesButton1 = new javax.swing.JButton();
+        ReturnandrefundsButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -94,80 +109,6 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
 
         getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
 
-        sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
-        sidepanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
-        sidepanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Dashboardbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Dashboardbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of dashoard or house.jpeg"))); // NOI18N
-        Dashboardbutton1.setText("Dashboard");
-        Dashboardbutton1.setBorder(null);
-        Dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 150, 39));
-
-        productbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        productbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of products.jpeg"))); // NOI18N
-        productbutton1.setText("Product");
-        productbutton1.setBorder(null);
-        productbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        productbutton1.addActionListener(this::productbutton1ActionPerformed);
-        sidepanel1.add(productbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 39, 150, 39));
-
-        Mycartbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Mycartbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
-        Mycartbutton1.setText("My cart");
-        Mycartbutton1.setBorder(null);
-        Mycartbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 77, 150, 39));
-
-        Wishlistbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Wishlistbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
-        Wishlistbutton1.setText("Wishlist");
-        Wishlistbutton1.setBorder(null);
-        Wishlistbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        Wishlistbutton1.addActionListener(this::Wishlistbutton1ActionPerformed);
-        sidepanel1.add(Wishlistbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 116, 150, 39));
-
-        Ordersbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Ordersbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of orders.jpeg"))); // NOI18N
-        Ordersbutton1.setText("Orders");
-        Ordersbutton1.setBorder(null);
-        Ordersbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 155, 150, 39));
-
-        Couponsbutton1.setBackground(new java.awt.Color(153, 204, 255));
-        Couponsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Couponsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of coupons.jpeg"))); // NOI18N
-        Couponsbutton1.setText("Coupons");
-        Couponsbutton1.setBorder(null);
-        Couponsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Couponsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 194, 150, 39));
-
-        Profilebutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Profilebutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
-        Profilebutton1.setText("Profile");
-        Profilebutton1.setBorder(null);
-        Profilebutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        Profilebutton1.addActionListener(this::Profilebutton1ActionPerformed);
-        sidepanel1.add(Profilebutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 232, 150, 40));
-
-        Settingsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Settingsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of setting.jpeg"))); // NOI18N
-        Settingsbutton1.setText("Settings");
-        Settingsbutton1.setBorder(null);
-        Settingsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        Settingsbutton1.addActionListener(this::Settingsbutton1ActionPerformed);
-        sidepanel1.add(Settingsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 150, 39));
-
-        Logoutbutton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        Logoutbutton1.setForeground(new java.awt.Color(255, 102, 0));
-        Logoutbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of logout.jpeg"))); // NOI18N
-        Logoutbutton1.setText("Logout");
-        Logoutbutton1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
-        sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
-
-        getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
-
         couponpagePanel.setBackground(new java.awt.Color(176, 211, 245));
         couponpagePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -189,32 +130,99 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         ExpiredButton.setText("Expired");
         couponpagePanel.add(ExpiredButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 60, 170, 35));
 
-        activecouponsPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 300, 150, 150));
-
-        activecouponsPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 120, 150, 150));
-
-        activecouponsPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 150, 150));
-
-        activecouponsPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 300, 150, 150));
-
         activecouponsPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         couponpagePanel.add(activecouponsPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 150, 150));
 
-        activecouponsPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 120, 150, 150));
+        getContentPane().add(couponpagePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
-        checkoutbuttonButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        checkoutbuttonButton.setText("Check out");
-        couponpagePanel.add(checkoutbuttonButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 530, 120, 40));
+        sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
+        sidepanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        sidepanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        offersbannerLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_offer_580x130.png banner.png"))); // NOI18N
-        couponpagePanel.add(offersbannerLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 580, 120));
+        Dashboardbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Dashboardbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of dashoard or house.jpeg"))); // NOI18N
+        Dashboardbutton1.setText("Dashboard");
+        Dashboardbutton1.setBorder(null);
+        Dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(Dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 150, 39));
 
-        getContentPane().add(couponpagePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
+        productbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        productbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of products.jpeg"))); // NOI18N
+        productbutton1.setText("Product");
+        productbutton1.setBorder(null);
+        productbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        productbutton1.addActionListener(this::productbutton1ActionPerformed);
+        sidepanel1.add(productbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 150, 39));
+
+        Mycartbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Mycartbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
+        Mycartbutton1.setText("My cart");
+        Mycartbutton1.setBorder(null);
+        Mycartbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 150, 39));
+
+        Wishlistbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Wishlistbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
+        Wishlistbutton1.setText("Wishlist");
+        Wishlistbutton1.setBorder(null);
+        Wishlistbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Wishlistbutton1.addActionListener(this::Wishlistbutton1ActionPerformed);
+        sidepanel1.add(Wishlistbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 150, 39));
+
+        Ordersbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Ordersbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of orders.jpeg"))); // NOI18N
+        Ordersbutton1.setText("Orders");
+        Ordersbutton1.setBorder(null);
+        Ordersbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 190, 150, 39));
+
+        Couponsbutton1.setBackground(new java.awt.Color(102, 204, 255));
+        Couponsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Couponsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of coupons.jpeg"))); // NOI18N
+        Couponsbutton1.setText("Coupons");
+        Couponsbutton1.setBorder(null);
+        Couponsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Couponsbutton1.addActionListener(this::Couponsbutton1ActionPerformed);
+        sidepanel1.add(Couponsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, 150, 39));
+
+        Profilebutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Profilebutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
+        Profilebutton1.setText("Profile");
+        Profilebutton1.setBorder(null);
+        Profilebutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Profilebutton1.addActionListener(this::Profilebutton1ActionPerformed);
+        sidepanel1.add(Profilebutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 310, 150, 40));
+
+        Settingsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Settingsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of setting.jpeg"))); // NOI18N
+        Settingsbutton1.setText("Settings");
+        Settingsbutton1.setBorder(null);
+        Settingsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Settingsbutton1.addActionListener(this::Settingsbutton1ActionPerformed);
+        sidepanel1.add(Settingsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, 150, 39));
+
+        Logoutbutton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Logoutbutton1.setForeground(new java.awt.Color(255, 102, 0));
+        Logoutbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of logout.jpeg"))); // NOI18N
+        Logoutbutton1.setText("Logout");
+        Logoutbutton1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
+        sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
+
+        jCategoriesButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jCategoriesButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Categories.png"))); // NOI18N
+        jCategoriesButton1.setText("Categories");
+        jCategoriesButton1.setBorder(null);
+        jCategoriesButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(jCategoriesButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 150, 39));
+
+        ReturnandrefundsButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        ReturnandrefundsButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/returns_refunds_icon_15x15.png"))); // NOI18N
+        ReturnandrefundsButton1.setText("Return and refunds");
+        ReturnandrefundsButton1.setBorder(null);
+        ReturnandrefundsButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(ReturnandrefundsButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 150, 39));
+
+        getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 639));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -235,6 +243,10 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
+    private void ActiveButtonHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_ActiveButtonHierarchyChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ActiveButtonHierarchyChanged
+
     private void productbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productbutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_productbutton1ActionPerformed
@@ -243,6 +255,10 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Wishlistbutton1ActionPerformed
 
+    private void Couponsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Couponsbutton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Couponsbutton1ActionPerformed
+
     private void Profilebutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Profilebutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Profilebutton1ActionPerformed
@@ -250,10 +266,6 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
     private void Settingsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Settingsbutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Settingsbutton1ActionPerformed
-
-    private void ActiveButtonHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_ActiveButtonHierarchyChanged
-        // TODO add your handling code here:
-    }//GEN-LAST:event_ActiveButtonHierarchyChanged
 
     /**
      * @param args the command line arguments
@@ -290,27 +302,71 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
     private javax.swing.JButton Mycartbutton1;
     private javax.swing.JButton Ordersbutton1;
     private javax.swing.JButton Profilebutton1;
+    private javax.swing.JButton ReturnandrefundsButton1;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton UsedButton;
     private javax.swing.JButton Wishlistbutton1;
     private javax.swing.JPanel activecouponsPanel1;
-    private javax.swing.JPanel activecouponsPanel2;
-    private javax.swing.JPanel activecouponsPanel3;
-    private javax.swing.JPanel activecouponsPanel4;
-    private javax.swing.JPanel activecouponsPanel5;
-    private javax.swing.JPanel activecouponsPanel6;
-    private javax.swing.JButton checkoutbuttonButton;
     private javax.swing.JPanel couponpagePanel;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jCategoriesButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JLabel mainLabel;
     private javax.swing.JButton notificationButton1;
-    private javax.swing.JLabel offersbannerLabel;
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
     // End of variables declaration//GEN-END:variables
+private void makeCouponScrollable() {
+
+    couponpagePanel.setPreferredSize(new Dimension(650, 850));
+
+    getContentPane().remove(couponpagePanel);
+
+    JScrollPane couponScroll = new JScrollPane(couponpagePanel);
+
+    couponScroll.setVerticalScrollBarPolicy(
+        JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+    );
+
+    couponScroll.setHorizontalScrollBarPolicy(
+        JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+    );
+
+    couponScroll.getVerticalScrollBar().setUnitIncrement(20);
+
+    getContentPane().add(
+        couponScroll,
+        new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640)
+    );
+
+    getContentPane().revalidate();
+    getContentPane().repaint();
+}
+private void connectCustomerNavigation() {
+
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
+}
+public javax.swing.JPanel getActiveCouponsPanel() {
+    return activecouponsPanel1;
+}
 }

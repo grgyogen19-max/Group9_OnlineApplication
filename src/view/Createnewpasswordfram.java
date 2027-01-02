@@ -1,7 +1,5 @@
 package view;
-import controller.PasswordResetSession;
-import dao.UserDAO;
-import javax.swing.JOptionPane;
+
 import controller.CreateNewPasswordController;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -19,7 +17,7 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
     /**
      * Creates new form Createnewpasswordfram
      */
-   public Createnewpasswordfram() {
+  public Createnewpasswordfram() {
     initComponents();
 
     setLocationRelativeTo(null);
@@ -32,7 +30,6 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
 
     controller = new CreateNewPasswordController(this);
 }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -125,15 +122,12 @@ public class Createnewpasswordfram extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ResetPasswordButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetPasswordButtonActionPerformed
-        // TODO add your handling code here:
+        controller.resetPassword();  // TODO add your handling code here:
     }//GEN-LAST:event_ResetPasswordButtonActionPerformed
 
     private void loginButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButton1ActionPerformed
         // TODO add your handling code here:
-           PasswordResetSession.clear();
-
-    new LoginFram().setVisible(true);
-    this.dispose();
+            controller.openLogin();
     }//GEN-LAST:event_loginButton1ActionPerformed
 
     /**

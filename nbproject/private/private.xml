@@ -2,10 +2,14 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+<<<<<<< HEAD
         <group>
             <file>file:/C:/NetBeansProjects/Group9_OnlineApplication/src/view/Couponsforuser_Activebutton.java</file>
             <file>file:/C:/NetBeansProjects/Group9_OnlineApplication/src/view/Couponsforuser_Expiredbutton.java</file>
             <file>file:/C:/NetBeansProjects/Group9_OnlineApplication/src/view/Couponsforuser_usedbutton.java</file>
         </group>
+=======
+        <group/>
+>>>>>>> c82120ef653d6a986e31521efac23cbe40a8f62e
     </open-files>
 </project-private>

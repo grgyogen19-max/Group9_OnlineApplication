@@ -26,6 +26,13 @@ public class SingnUpFram extends javax.swing.JFrame {
 
     PasswordField.setEchoChar('*');
     ConfirmPasswordField.setEchoChar('*');
+    ContinuewithGoogleButton.addActionListener(
+        this::ContinuewithGoogleButtonActionPerformed
+);
+
+LoginButton.addActionListener(
+        this::LoginButtonActionPerformed
+);
 }
 
     /**
@@ -37,6 +44,7 @@ public class SingnUpFram extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jToggleButton1 = new javax.swing.JToggleButton();
         jLabel1 = new javax.swing.JLabel();
         createaccountLabel = new javax.swing.JLabel();
         notejLabel3 = new javax.swing.JLabel();
@@ -58,6 +66,8 @@ public class SingnUpFram extends javax.swing.JFrame {
         PhoneNumberLabel = new javax.swing.JLabel();
         EmailAddressLabel = new javax.swing.JLabel();
         FullNameLabel = new javax.swing.JLabel();
+
+        jToggleButton1.setText("jToggleButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
@@ -134,33 +144,20 @@ public class SingnUpFram extends javax.swing.JFrame {
     }//GEN-LAST:event_FullNameFieldActionPerformed
 
     private void SignUpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignUpButtonActionPerformed
-           // Registration is handled by SignUpController
+        controller.registerUser();   // Registration is handled by SignUpController
     }//GEN-LAST:event_SignUpButtonActionPerformed
+private void ContinuewithGoogleButtonActionPerformed(
+        java.awt.event.ActionEvent evt) {
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    controller.openGoogleLogin();
+}
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new SingnUpFram().setVisible(true));
-    }
+private void LoginButtonActionPerformed(
+        java.awt.event.ActionEvent evt) {
+
+    controller.openLogin();
+}
+   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AlreadyhaveanaccountLabel;
@@ -180,6 +177,7 @@ public class SingnUpFram extends javax.swing.JFrame {
     private javax.swing.JLabel TermsconditionLabel;
     private javax.swing.JLabel createaccountLabel;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JLabel lineLabel;
     private javax.swing.JLabel notejLabel3;
     private javax.swing.JLabel sideimageLabel;

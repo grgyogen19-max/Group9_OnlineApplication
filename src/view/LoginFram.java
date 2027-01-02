@@ -16,20 +16,14 @@ import controller.LoginController;
         private static final java.util.logging.Logger logger =
             java.util.logging.Logger.getLogger(LoginFram.class.getName());
 
-        public LoginFram() {
-           initComponents();
-               controller = new LoginController(this);
-           setLocationRelativeTo(null);
+       public LoginFram() {
+    initComponents();
 
-             // Hide password
-           PasswordField.setEchoChar('*');
+    controller = new LoginController(this);
 
-           // Remember me button
-           tickButton.addActionListener(evt -> {
-               rememberMe = !rememberMe;
-                tickButton.setText(rememberMe ? "✓" : "");
-           });
-        }
+    setLocationRelativeTo(null);
+    PasswordField.setEchoChar('*');
+}
         
         //initcomponents() comes here
     
@@ -136,7 +130,7 @@ import controller.LoginController;
     }// </editor-fold>//GEN-END:initComponents
 
     private void UsernameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsernameFieldActionPerformed
-        // TODO add your handling code here:
+          // TODO add your handling code here:
     }//GEN-LAST:event_UsernameFieldActionPerformed
 
     private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
@@ -145,25 +139,19 @@ import controller.LoginController;
 
     private void ContinuewithgoggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ContinuewithgoggleButton1ActionPerformed
         // TODO add your handling code here:
-            new ContinuewithGooglefram().setVisible(true);
-            this.dispose();
+              controller.openGoogleLogin();
     }//GEN-LAST:event_ContinuewithgoggleButton1ActionPerformed
 
     private void forgrtButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_forgrtButton1ActionPerformed
         // TODO add your handling code here:
-      ForgotpasswordwithemailFram forgot = new ForgotpasswordwithemailFram();
-
-       forgot.setVisible(true);
-       this.dispose();
+       controller.openForgotPassword();
       
     }//GEN-LAST:event_forgrtButton1ActionPerformed
     // TODO add your handling code here:
 
 
     private void signupButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signupButton1ActionPerformed
-         SingnUpFram signup = new SingnUpFram();
-         signup.setVisible(true);
-         this.dispose();
+        controller.openSignup();
     }//GEN-LAST:event_signupButton1ActionPerformed
 
     private void PasswordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFieldActionPerformed
@@ -213,14 +201,19 @@ import controller.LoginController;
     private javax.swing.JButton tickButton;
     private javax.swing.JLabel usernamejLabel1;
     // End of variables declaration//GEN-END:variables
-
-    // Get email from GUI
 public String getEmail() {
-    return UsernameField.getText();
+    return UsernameField.getText().trim();
 }
 
-// Get password from GUI
 public String getPassword() {
     return new String(PasswordField.getPassword());
+}
+
+public javax.swing.JButton getRememberMeButton() {
+    return tickButton;
+}
+
+public void setRememberMeDisplay(boolean selected) {
+    tickButton.setText(selected ? "✓" : "");
 }
 }

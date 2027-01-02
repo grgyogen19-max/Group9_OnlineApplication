@@ -17,38 +17,77 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
      * Creates new form ContinuewithGooglefram
      */
     public ContinuewithGooglefram() {
-        initComponents();
-        controller = new ContinueWithGoogleController(this);
-         
-    setLocationRelativeTo(null);
-    setDefaultCloseOperation(
-            javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-    // Create the email input field
+    initComponents();
+
+    setLocationRelativeTo(null);
+
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    // Create email input field
     anotherEmailField.setFont(
-            new java.awt.Font("Segoe UI", 0, 16));
+            new java.awt.Font("Segoe UI", 0, 16)
+    );
 
     anotherEmailField.setBorder(
             javax.swing.BorderFactory.createLineBorder(
-                    new java.awt.Color(0, 102, 255), 2));
+                    new java.awt.Color(0, 102, 255), 2
+            )
+    );
 
     anotherEmailField.setText("");
 
     getContentPane().add(
             anotherEmailField,
             new org.netbeans.lib.awtextra.AbsoluteConstraints(
-                    230, 230, 280, 50));
+                    230, 230, 280, 50
+            )
+    );
 
     anotherEmailField.setVisible(false);
 
-    // Hide empty email labels
+    // Hide account labels initially
     autogenerteemailLabel1.setVisible(false);
     autogenerteemailLabel2.setVisible(false);
 
- 
-    }
+    // Initialize controller after GUI setup
+    controller = new ContinueWithGoogleController(this);
+}
+   public void showAnotherAccountInput() {
 
-   
+    // Hide first account label
+    autogenerteemailLabel1.setVisible(false);
+
+    // Move second account label below the email input
+    getContentPane().remove(autogenerteemailLabel2);
+
+    getContentPane().add(
+            autogenerteemailLabel2,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    230, 220, 280, 50
+            )
+    );
+
+    autogenerteemailLabel2.setVisible(true);
+
+    // Move email input to upper position
+    getContentPane().remove(anotherEmailField);
+
+    getContentPane().add(
+            anotherEmailField,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    230, 160, 280, 50
+            )
+    );
+
+    anotherEmailField.setVisible(true);
+    anotherEmailField.requestFocusInWindow();
+
+    revalidate();
+    repaint();
+}
     
 
     /**
@@ -122,31 +161,7 @@ public class ContinuewithGooglefram extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ContinuewithGooglefram().setVisible(true));
-    }
-
+   
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel ChooseanaccountLabel;
     private javax.swing.JButton ContinueButton;

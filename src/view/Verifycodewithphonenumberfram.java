@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import controller.PasswordResetSession;
+import model.PasswordResetSession;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import controller.VerifyPhoneOTPController;
@@ -29,12 +29,25 @@ public class Verifycodewithphonenumberfram extends javax.swing.JFrame {
      */
    public Verifycodewithphonenumberfram() {
     initComponents();
+ChangePhonenumberButton.setText("    Change  ");
+ChangePhonenumberButton.addActionListener(this::ChangePhonenumberButtonActionPerformed);
 
     controller = new VerifyPhoneOTPController(this);
-
+LoginButton.setText("    Login   ");
+LoginButton.addActionListener(this::LoginButtonActionPerformed);
     setLocationRelativeTo(null);
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 }
+
+private void ChangePhonenumberButtonActionPerformed(java.awt.event.ActionEvent evt) {
+    controller.changePhoneNumber();
+}
+
+private void LoginButtonActionPerformed(java.awt.event.ActionEvent evt) {
+    controller.openLogin();
+}
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -162,17 +175,17 @@ public class Verifycodewithphonenumberfram extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void code4FieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_code4FieldActionPerformed
-        // TODO add your handling code here:
+       // TODO add your handling code here:
     }//GEN-LAST:event_code4FieldActionPerformed
 
     private void VerifyCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VerifyCodeButtonActionPerformed
         // TODO add your handling code here:
-         
+       controller.verifyCode();   
     }//GEN-LAST:event_VerifyCodeButtonActionPerformed
 
     private void ResendcodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResendcodeButtonActionPerformed
         // TODO add your handling code here:
-        
+          controller.resendCode();
     }//GEN-LAST:event_ResendcodeButtonActionPerformed
 
     /**
