@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.LoadingPageController;
 
 /**
  *
@@ -16,8 +17,152 @@ public class LoadingPage extends javax.swing.JFrame {
      * Creates new form DashboardFrame
      */
     public LoadingPage() {
-        initComponents();
+        
+    initComponents();
+    
+     makeScrollable();
+
+    new LoadingPageController(this);
+}
+private void makeScrollable() {
+
+    javax.swing.JPanel contentPanel = new javax.swing.JPanel();
+    contentPanel.setLayout(
+        new org.netbeans.lib.awtextra.AbsoluteLayout()
+    );
+
+    // Move all homepage components except the header
+    java.awt.Component[] components =
+        getContentPane().getComponents();
+
+    for (java.awt.Component component : components) {
+
+        if (component != headPanel) {
+
+            java.awt.Rectangle bounds = component.getBounds();
+
+            getContentPane().remove(component);
+
+            contentPanel.add(
+                component,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    bounds.x,
+                    bounds.y - 60,
+                    bounds.width,
+                    bounds.height
+                )
+            );
+        }
     }
+
+    contentPanel.setPreferredSize(
+        new java.awt.Dimension(800, 630)
+    );
+
+    javax.swing.JScrollPane scrollPane =
+        new javax.swing.JScrollPane(contentPanel);
+
+    scrollPane.setVerticalScrollBarPolicy(
+        javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+    );
+
+    scrollPane.setHorizontalScrollBarPolicy(
+        javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+    );
+
+    getContentPane().add(
+        scrollPane,
+        new org.netbeans.lib.awtextra.AbsoluteConstraints(
+            0, 60, 800, 620
+        )
+    );
+
+    getContentPane().revalidate();
+    getContentPane().repaint();
+}
+// Getter method
+public javax.swing.JPanel getDeliveryPanel() {
+    return deliverypnl;
+}
+
+public javax.swing.JPanel getPaymentPanel() {
+    return paymentPanel;
+}
+
+public javax.swing.JPanel getSupportPanel() {
+    return supportPanel;
+}
+
+public javax.swing.JPanel getReturnPanel() {
+    return returnPanel;
+}
+// Getter methods
+public javax.swing.JButton getShopNowButton() {
+    return ShopNowButton;
+}
+
+public javax.swing.JButton getCategoriesButton() {
+    return CtegoriesButton;
+}
+
+public javax.swing.JButton getDealsButton() {
+    return dealButton;
+}
+
+public javax.swing.JButton getAboutButton() {
+    return aboutButton;
+}
+
+public javax.swing.JButton getHomeButton() {
+    return homeButton;
+}
+
+public javax.swing.JButton getViewOffersButton() {
+    return ViewoffersButton;
+}
+
+public javax.swing.JButton getCheckOffersButton() {
+    return btnCheckOffers;
+}
+
+public javax.swing.JTextField getSearchField() {
+    return searchField;
+}
+
+public javax.swing.JButton getNotificationButton() {
+    return notificationButton;
+}
+
+public javax.swing.JButton getAccountButton() {
+    return AccountButton;
+}
+
+public javax.swing.JButton getCartButton() {
+    return jButton2;
+}
+public javax.swing.JPanel getElectronicsPanel() {
+    return pnlElectronics;
+}
+
+public javax.swing.JPanel getComputerPanel() {
+    return pnlcomputer;
+}
+
+public javax.swing.JPanel getFashionPanel() {
+    return fashionPanel;
+}
+
+public javax.swing.JPanel getHomePanel() {
+    return homePanel;
+}
+
+public javax.swing.JPanel getSportsPanel() {
+    return sportsPanel;
+}
+
+public javax.swing.JPanel getBagPanel() {
+    return bagpanel;
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,17 +173,90 @@ public class LoadingPage extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jButton1 = new javax.swing.JButton();
+        jSpinner1 = new javax.swing.JSpinner();
         headPanel = new javax.swing.JPanel();
         logoLabel = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        notificationButton = new javax.swing.JButton();
+        AccountButton = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        homeButton = new javax.swing.JButton();
+        CtegoriesButton = new javax.swing.JButton();
+        dealButton = new javax.swing.JButton();
+        aboutButton = new javax.swing.JButton();
+        searchField = new javax.swing.JTextField();
+        jPanel1 = new javax.swing.JPanel();
+        LPttextLabel = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        ShopNowButton = new javax.swing.JButton();
+        ViewoffersButton = new javax.swing.JButton();
+        jTextField1 = new javax.swing.JTextField();
+        jButton3 = new javax.swing.JButton();
+        deliverypnl = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        paymentPanel = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        supportPanel = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        returnPanel = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        pnlElectronics = new javax.swing.JPanel();
+        jLabel8 = new javax.swing.JLabel();
+        pnlcomputer = new javax.swing.JPanel();
+        jLabel9 = new javax.swing.JLabel();
+        fashionPanel = new javax.swing.JPanel();
+        jLabel10 = new javax.swing.JLabel();
+        homePanel = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
+        sportsPanel = new javax.swing.JPanel();
+        jLabel12 = new javax.swing.JLabel();
+        bagpanel = new javax.swing.JPanel();
+        jLabel13 = new javax.swing.JLabel();
+        pnlOffers = new javax.swing.JPanel();
+        lblBestOffers = new javax.swing.JLabel();
+        lblOffers = new javax.swing.JLabel();
+        btnCheckOffers = new javax.swing.JButton();
+        lblStar = new javax.swing.JLabel();
+
+        jButton1.setText("jButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(780, 680));
+        setPreferredSize(new java.awt.Dimension(799, 680));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         headPanel.setBackground(new java.awt.Color(255, 255, 255));
         headPanel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        logoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo.png"))); // NOI18N
+        logoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_logo_154x50(Gaurav).png"))); // NOI18N
+        logoLabel.setRequestFocusEnabled(false);
+
+        notificationButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/notification(Gaurav).jpg"))); // NOI18N
+        notificationButton.addActionListener(this::notificationButtonActionPerformed);
+
+        AccountButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Account(Gaurav).jpg"))); // NOI18N
+        AccountButton.addActionListener(this::AccountButtonActionPerformed);
+
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/cart1 (Gaurav).jpg"))); // NOI18N
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        homeButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
+        homeButton.setText("Home");
+        homeButton.addActionListener(this::homeButtonActionPerformed);
+
+        CtegoriesButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
+        CtegoriesButton.setText("Categories");
+
+        dealButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
+        dealButton.setText("Deals");
+
+        aboutButton.setFont(new java.awt.Font("Helvetica Neue", 0, 10)); // NOI18N
+        aboutButton.setText("About");
+        aboutButton.addActionListener(this::aboutButtonActionPerformed);
+
+        searchField.setText("search");
+        searchField.addActionListener(this::searchFieldActionPerformed);
 
         javax.swing.GroupLayout headPanelLayout = new javax.swing.GroupLayout(headPanel);
         headPanel.setLayout(headPanelLayout);
@@ -46,21 +264,410 @@ public class LoadingPage extends javax.swing.JFrame {
             headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(logoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(530, Short.MAX_VALUE))
+                .addComponent(logoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(homeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CtegoriesButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(dealButton, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(aboutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(notificationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(AccountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButton2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         headPanelLayout.setVerticalGroup(
             headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(logoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(logoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 6, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(23, 23, 23))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headPanelLayout.createSequentialGroup()
+                        .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(homeButton)
+                            .addComponent(CtegoriesButton)
+                            .addComponent(dealButton)
+                            .addComponent(aboutButton)
+                            .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18))))
+            .addGroup(headPanelLayout.createSequentialGroup()
+                .addGap(9, 9, 9)
+                .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(AccountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addGroup(headPanelLayout.createSequentialGroup()
+                        .addGroup(headPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(notificationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
 
-        getContentPane().add(headPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 70));
+        getContentPane().add(headPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
+
+        jPanel1.setBackground(new java.awt.Color(153, 204, 255));
+
+        LPttextLabel.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
+        LPttextLabel.setText("<html>Shop Smarter,<br>\nLive Better</html>");
+
+        jLabel3.setText("<html>Big choices and better deals on electronics,<br> fashion, home and more. Fast delivery and secure<br> payments on every order.</html>");
+
+        ShopNowButton.setBackground(new java.awt.Color(0, 174, 245));
+        ShopNowButton.setFont(new java.awt.Font("Helvetica Neue", 1, 12)); // NOI18N
+        ShopNowButton.setText("Shop Now");
+
+        ViewoffersButton.setFont(new java.awt.Font("Helvetica Neue", 1, 12)); // NOI18N
+        ViewoffersButton.setText("View offers");
+
+        jTextField1.setBackground(new java.awt.Color(102, 204, 255));
+        jTextField1.setText("NEW SEASON SALE");
+        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+
+        jButton3.setText("Product  Image");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(LPttextLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(ShopNowButton)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(ViewoffersButton)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 215, Short.MAX_VALUE)
+                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(17, 17, 17))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(LPttextLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(24, 24, 24)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(ShopNowButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(ViewoffersButton, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))))
+                .addContainerGap(14, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 780, 270));
+
+        deliverypnl.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 153, 255)));
+
+        jLabel1.setText("<html>Free delivery <br> On orders over $50</html>");
+
+        javax.swing.GroupLayout deliverypnlLayout = new javax.swing.GroupLayout(deliverypnl);
+        deliverypnl.setLayout(deliverypnlLayout);
+        deliverypnlLayout.setHorizontalGroup(
+            deliverypnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, deliverypnlLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(24, 24, 24))
+        );
+        deliverypnlLayout.setVerticalGroup(
+            deliverypnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 68, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(deliverypnl, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 180, 70));
+
+        paymentPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 153, 255)));
+
+        jLabel4.setText("<html>Secure payments <br> 100% protected</html>");
+
+        javax.swing.GroupLayout paymentPanelLayout = new javax.swing.GroupLayout(paymentPanel);
+        paymentPanel.setLayout(paymentPanelLayout);
+        paymentPanelLayout.setHorizontalGroup(
+            paymentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, paymentPanelLayout.createSequentialGroup()
+                .addContainerGap(56, Short.MAX_VALUE)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
+        );
+        paymentPanelLayout.setVerticalGroup(
+            paymentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(paymentPanelLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(paymentPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 350, 180, 70));
+
+        supportPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 153, 255)));
+
+        jLabel5.setText("<html>24/7 support<br>  We are here to help</html>");
+
+        javax.swing.GroupLayout supportPanelLayout = new javax.swing.GroupLayout(supportPanel);
+        supportPanel.setLayout(supportPanelLayout);
+        supportPanelLayout.setHorizontalGroup(
+            supportPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, supportPanelLayout.createSequentialGroup()
+                .addContainerGap(47, Short.MAX_VALUE)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(17, 17, 17))
+        );
+        supportPanelLayout.setVerticalGroup(
+            supportPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(supportPanelLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(supportPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 350, 180, 70));
+
+        returnPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 153, 255)));
+
+        jLabel6.setText("<html>Easy returns <br> 30-day return policy</html>");
+
+        javax.swing.GroupLayout returnPanelLayout = new javax.swing.GroupLayout(returnPanel);
+        returnPanel.setLayout(returnPanelLayout);
+        returnPanelLayout.setHorizontalGroup(
+            returnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, returnPanelLayout.createSequentialGroup()
+                .addContainerGap(44, Short.MAX_VALUE)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(17, 17, 17))
+        );
+        returnPanelLayout.setVerticalGroup(
+            returnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(returnPanelLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(18, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(returnPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 350, 180, 70));
+
+        jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jLabel7.setText("Shop By Category ");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 430, 140, 30));
+
+        pnlElectronics.setBackground(new java.awt.Color(153, 204, 255));
+
+        jLabel8.setText("Electronics");
+
+        javax.swing.GroupLayout pnlElectronicsLayout = new javax.swing.GroupLayout(pnlElectronics);
+        pnlElectronics.setLayout(pnlElectronicsLayout);
+        pnlElectronicsLayout.setHorizontalGroup(
+            pnlElectronicsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlElectronicsLayout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addComponent(jLabel8)
+                .addContainerGap(21, Short.MAX_VALUE))
+        );
+        pnlElectronicsLayout.setVerticalGroup(
+            pnlElectronicsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlElectronicsLayout.createSequentialGroup()
+                .addGap(36, 36, 36)
+                .addComponent(jLabel8)
+                .addContainerGap(37, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(pnlElectronics, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 120, 90));
+
+        pnlcomputer.setBackground(new java.awt.Color(153, 204, 255));
+
+        jLabel9.setText("Computers");
+
+        javax.swing.GroupLayout pnlcomputerLayout = new javax.swing.GroupLayout(pnlcomputer);
+        pnlcomputer.setLayout(pnlcomputerLayout);
+        pnlcomputerLayout.setHorizontalGroup(
+            pnlcomputerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlcomputerLayout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addComponent(jLabel9)
+                .addContainerGap(28, Short.MAX_VALUE))
+        );
+        pnlcomputerLayout.setVerticalGroup(
+            pnlcomputerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlcomputerLayout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addComponent(jLabel9)
+                .addContainerGap(38, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(pnlcomputer, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 470, 120, -1));
+
+        fashionPanel.setBackground(new java.awt.Color(153, 204, 255));
+
+        jLabel10.setText("Fashion");
+
+        javax.swing.GroupLayout fashionPanelLayout = new javax.swing.GroupLayout(fashionPanel);
+        fashionPanel.setLayout(fashionPanelLayout);
+        fashionPanelLayout.setHorizontalGroup(
+            fashionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(fashionPanelLayout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addComponent(jLabel10)
+                .addContainerGap(38, Short.MAX_VALUE))
+        );
+        fashionPanelLayout.setVerticalGroup(
+            fashionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(fashionPanelLayout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addComponent(jLabel10)
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(fashionPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 470, -1, -1));
+
+        homePanel.setBackground(new java.awt.Color(153, 204, 255));
+
+        jLabel11.setText("Home");
+
+        javax.swing.GroupLayout homePanelLayout = new javax.swing.GroupLayout(homePanel);
+        homePanel.setLayout(homePanelLayout);
+        homePanelLayout.setHorizontalGroup(
+            homePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(homePanelLayout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addComponent(jLabel11)
+                .addContainerGap(53, Short.MAX_VALUE))
+        );
+        homePanelLayout.setVerticalGroup(
+            homePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, homePanelLayout.createSequentialGroup()
+                .addContainerGap(39, Short.MAX_VALUE)
+                .addComponent(jLabel11)
+                .addGap(34, 34, 34))
+        );
+
+        getContentPane().add(homePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 470, 120, -1));
+
+        sportsPanel.setBackground(new java.awt.Color(153, 204, 255));
+
+        jLabel12.setText("Sports");
+
+        javax.swing.GroupLayout sportsPanelLayout = new javax.swing.GroupLayout(sportsPanel);
+        sportsPanel.setLayout(sportsPanelLayout);
+        sportsPanelLayout.setHorizontalGroup(
+            sportsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sportsPanelLayout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addComponent(jLabel12)
+                .addContainerGap(49, Short.MAX_VALUE))
+        );
+        sportsPanelLayout.setVerticalGroup(
+            sportsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sportsPanelLayout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addComponent(jLabel12)
+                .addContainerGap(39, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(sportsPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 470, 120, -1));
+
+        bagpanel.setBackground(new java.awt.Color(153, 204, 255));
+
+        jLabel13.setText("Bags");
+
+        javax.swing.GroupLayout bagpanelLayout = new javax.swing.GroupLayout(bagpanel);
+        bagpanel.setLayout(bagpanelLayout);
+        bagpanelLayout.setHorizontalGroup(
+            bagpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(bagpanelLayout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addComponent(jLabel13)
+                .addContainerGap(50, Short.MAX_VALUE))
+        );
+        bagpanelLayout.setVerticalGroup(
+            bagpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(bagpanelLayout.createSequentialGroup()
+                .addGap(36, 36, 36)
+                .addComponent(jLabel13)
+                .addContainerGap(37, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(bagpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 470, 120, -1));
+
+        pnlOffers.setBackground(new java.awt.Color(20, 57, 105));
+        pnlOffers.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblBestOffers.setBackground(new java.awt.Color(255, 195, 75));
+        lblBestOffers.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblBestOffers.setForeground(new java.awt.Color(51, 153, 255));
+        lblBestOffers.setText(" BEST OFFERS");
+        pnlOffers.add(lblBestOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 110, 30));
+
+        lblOffers.setFont(new java.awt.Font("Arial", 1, 65)); // NOI18N
+        lblOffers.setForeground(new java.awt.Color(255, 255, 255));
+        lblOffers.setText("OFFERS");
+        pnlOffers.add(lblOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 30, -1, -1));
+
+        btnCheckOffers.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnCheckOffers.setText("Check it now");
+        btnCheckOffers.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlOffers.add(btnCheckOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 60, -1, -1));
+
+        lblStar.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        lblStar.setForeground(new java.awt.Color(255, 255, 255));
+        lblStar.setText("✦");
+        pnlOffers.add(lblStar, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 0, -1, -1));
+
+        getContentPane().add(pnlOffers, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 570, 770, 120));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void homeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_homeButtonActionPerformed
+
+    private void aboutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aboutButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_aboutButtonActionPerformed
+
+    private void searchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchFieldActionPerformed
+
+    private void notificationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_notificationButtonActionPerformed
+
+    private void AccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AccountButtonActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -88,7 +695,51 @@ public class LoadingPage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AccountButton;
+    private javax.swing.JButton CtegoriesButton;
+    private javax.swing.JLabel LPttextLabel;
+    private javax.swing.JButton ShopNowButton;
+    private javax.swing.JButton ViewoffersButton;
+    private javax.swing.JButton aboutButton;
+    private javax.swing.JPanel bagpanel;
+    private javax.swing.JButton btnCheckOffers;
+    private javax.swing.JButton dealButton;
+    private javax.swing.JPanel deliverypnl;
+    private javax.swing.JPanel fashionPanel;
     private javax.swing.JPanel headPanel;
+    private javax.swing.JButton homeButton;
+    private javax.swing.JPanel homePanel;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JSpinner jSpinner1;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel lblBestOffers;
+    private javax.swing.JLabel lblOffers;
+    private javax.swing.JLabel lblStar;
     private javax.swing.JLabel logoLabel;
+    private javax.swing.JButton notificationButton;
+    private javax.swing.JPanel paymentPanel;
+    private javax.swing.JPanel pnlElectronics;
+    private javax.swing.JPanel pnlOffers;
+    private javax.swing.JPanel pnlcomputer;
+    private javax.swing.JPanel returnPanel;
+    private javax.swing.JTextField searchField;
+    private javax.swing.JPanel sportsPanel;
+    private javax.swing.JPanel supportPanel;
     // End of variables declaration//GEN-END:variables
 }
