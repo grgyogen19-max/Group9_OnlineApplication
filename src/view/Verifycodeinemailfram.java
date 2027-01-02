@@ -29,9 +29,22 @@ public class Verifycodeinemailfram extends javax.swing.JFrame {
         initComponents();
         controller = new VerifyEmailOTPController(this);
           setLocationRelativeTo(null);
+          ResendcodeButton.addActionListener(this::ResendcodeButtonActionPerformed);
+          ChangeemailButton.addActionListener(this::ChangeemailButtonActionPerformed);
+          LoginButton.addActionListener(this::LoginButtonActionPerformed);
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
  }
+private void ResendcodeButtonActionPerformed(java.awt.event.ActionEvent evt) {
+    controller.resendCode();
+}
 
+private void ChangeemailButtonActionPerformed(java.awt.event.ActionEvent evt) {
+    controller.changeEmail();
+}
+
+private void LoginButtonActionPerformed(java.awt.event.ActionEvent evt) {
+    controller.openLogin();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -143,7 +156,7 @@ public class Verifycodeinemailfram extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void VerifyCodeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VerifyCodeButtonActionPerformed
-        // TODO add your handling code here:
+         controller.verifyCode();// TODO add your handling code here:
        
     }//GEN-LAST:event_VerifyCodeButtonActionPerformed
 
@@ -151,30 +164,6 @@ public class Verifycodeinemailfram extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_code4FieldActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Verifycodeinemailfram().setVisible(true));
-    }
    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton ChangeemailButton;
